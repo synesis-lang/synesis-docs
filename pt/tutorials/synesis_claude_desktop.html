@@ -100,6 +100,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Procurar"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -259,22 +262,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#o-que-você-precisa" id="toc-o-que-você-precisa" class="nav-link active" data-scroll-target="#o-que-você-precisa">O que você precisa</a></li>
-  <li><a href="#instalar-a-skill-uma-vez" id="toc-instalar-a-skill-uma-vez" class="nav-link" data-scroll-target="#instalar-a-skill-uma-vez">1. Instalar a Skill (uma vez)</a></li>
-  <li><a href="#abrir-a-primeira-sessão" id="toc-abrir-a-primeira-sessão" class="nav-link" data-scroll-target="#abrir-a-primeira-sessão">2. Abrir a primeira sessão</a></li>
-  <li><a href="#o-que-o-claude-faz" id="toc-o-que-o-claude-faz" class="nav-link" data-scroll-target="#o-que-o-claude-faz">3. O que o Claude faz</a></li>
-  <li><a href="#colocar-as-suas-fontes" id="toc-colocar-as-suas-fontes" class="nav-link" data-scroll-target="#colocar-as-suas-fontes">Colocar as suas fontes</a></li>
-  <li><a href="#visao-do-projeto" id="toc-visao-do-projeto" class="nav-link" data-scroll-target="#visao-do-projeto">Acompanhar o trabalho: a visão do projeto</a>
+  <li><a href="#o-synesis-em-um-minuto" id="toc-o-synesis-em-um-minuto" class="nav-link active" data-scroll-target="#o-synesis-em-um-minuto">O Synesis em um minuto</a>
+  <ul class="collapse">
+  <li><a href="#quem-faz-o-quê" id="toc-quem-faz-o-quê" class="nav-link" data-scroll-target="#quem-faz-o-quê">Quem faz o quê</a></li>
+  <li><a href="#o-caminho" id="toc-o-caminho" class="nav-link" data-scroll-target="#o-caminho">O caminho</a></li>
+  <li><a href="#as-palavras-que-você-vai-ouvir" id="toc-as-palavras-que-você-vai-ouvir" class="nav-link" data-scroll-target="#as-palavras-que-você-vai-ouvir">As palavras que você vai ouvir</a></li>
+  </ul></li>
+  <li><a href="#antes-de-começar" id="toc-antes-de-começar" class="nav-link" data-scroll-target="#antes-de-começar">Antes de começar</a></li>
+  <li><a href="#passo-1.-instalar-a-skill-uma-vez" id="toc-passo-1.-instalar-a-skill-uma-vez" class="nav-link" data-scroll-target="#passo-1.-instalar-a-skill-uma-vez">Passo 1. Instalar a Skill (uma vez)</a></li>
+  <li><a href="#passo-2.-abrir-a-primeira-sessão" id="toc-passo-2.-abrir-a-primeira-sessão" class="nav-link" data-scroll-target="#passo-2.-abrir-a-primeira-sessão">Passo 2. Abrir a primeira sessão</a></li>
+  <li><a href="#colocar-as-suas-fontes" id="toc-colocar-as-suas-fontes" class="nav-link" data-scroll-target="#colocar-as-suas-fontes">Passo 3. Entregar as suas fontes</a></li>
+  <li><a href="#passo-4.-desenhar-o-estudo-com-o-claude" id="toc-passo-4.-desenhar-o-estudo-com-o-claude" class="nav-link" data-scroll-target="#passo-4.-desenhar-o-estudo-com-o-claude">Passo 4. Desenhar o estudo com o Claude</a></li>
+  <li><a href="#passo-5.-codificar-as-fontes" id="toc-passo-5.-codificar-as-fontes" class="nav-link" data-scroll-target="#passo-5.-codificar-as-fontes">Passo 5. Codificar as fontes</a>
+  <ul class="collapse">
+  <li><a href="#por-dentro-como-ficam-os-seus-arquivos" id="toc-por-dentro-como-ficam-os-seus-arquivos" class="nav-link" data-scroll-target="#por-dentro-como-ficam-os-seus-arquivos">Por dentro: como ficam os seus arquivos</a></li>
+  </ul></li>
+  <li><a href="#visao-do-projeto" id="toc-visao-do-projeto" class="nav-link" data-scroll-target="#visao-do-projeto">Passo 6. Acompanhar na visão do projeto</a></li>
+  <li><a href="#conferir-uma-amostra" id="toc-conferir-uma-amostra" class="nav-link" data-scroll-target="#conferir-uma-amostra">Passo 7. Conferir uma amostra</a></li>
+  <li><a href="#ver-os-resultados" id="toc-ver-os-resultados" class="nav-link" data-scroll-target="#ver-os-resultados">Passo 8. Ver os resultados</a></li>
+  <li><a href="#quando-você-volta-ao-projeto" id="toc-quando-você-volta-ao-projeto" class="nav-link" data-scroll-target="#quando-você-volta-ao-projeto">Quando você volta ao projeto</a>
   <ul class="collapse">
   <li><a href="#projetos-grandes" id="toc-projetos-grandes" class="nav-link" data-scroll-target="#projetos-grandes">Projetos grandes</a></li>
   </ul></li>
-  <li><a href="#o-que-a-skill-gera" id="toc-o-que-a-skill-gera" class="nav-link" data-scroll-target="#o-que-a-skill-gera">O que a Skill gera</a></li>
-  <li><a href="#conferir-uma-amostra" id="toc-conferir-uma-amostra" class="nav-link" data-scroll-target="#conferir-uma-amostra">4. Conferir uma amostra</a></li>
-  <li><a href="#ver-os-resultados" id="toc-ver-os-resultados" class="nav-link" data-scroll-target="#ver-os-resultados">5. Ver os resultados</a></li>
   <li><a href="#testar-com-o-nosso-exemplo" id="toc-testar-com-o-nosso-exemplo" class="nav-link" data-scroll-target="#testar-com-o-nosso-exemplo">Testar com o nosso exemplo</a></li>
   <li><a href="#custos" id="toc-custos" class="nav-link" data-scroll-target="#custos">Custos</a></li>
   <li><a href="#sigilo-dos-dados" id="toc-sigilo-dos-dados" class="nav-link" data-scroll-target="#sigilo-dos-dados">Sigilo dos dados</a></li>
   <li><a href="#o-que-fica-na-pasta-do-projeto" id="toc-o-que-fica-na-pasta-do-projeto" class="nav-link" data-scroll-target="#o-que-fica-na-pasta-do-projeto">O que fica na pasta do projeto</a></li>
+  <li><a href="#perguntas-frequentes" id="toc-perguntas-frequentes" class="nav-link" data-scroll-target="#perguntas-frequentes">Perguntas frequentes</a></li>
   <li><a href="#se-algo-der-errado" id="toc-se-algo-der-errado" class="nav-link" data-scroll-target="#se-algo-der-errado">Se algo der errado</a></li>
   <li><a href="#próximos-passos" id="toc-próximos-passos" class="nav-link" data-scroll-target="#próximos-passos">Próximos passos</a></li>
   </ul>
@@ -286,7 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Synesis no Claude Desktop</h1>
-<p class="subtitle lead">A Skill para os primeiros passos: instalar e codificar suas fontes com a ajuda do Claude</p>
+<p class="subtitle lead">Seu primeiro projeto Synesis, conduzido pelo Claude, das fontes brutas à análise conferida</p>
 </div>
 
 
@@ -303,33 +317,153 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Esta Skill ensina o Claude a conduzir um projeto Synesis com você. Ela instala as ferramentas, conversa sobre o seu estudo, escreve o template, roda a codificação, confere as citações, sorteia uma amostra para você conferir e mostra os resultados em páginas que abrem no seu computador.</p>
-<p>A divisão de papéis é a mesma do resto do Synesis: <strong>a IA propõe, o compilador confere, o pesquisador decide</strong>. O Claude conduz a conversa e prepara os arquivos. As perguntas de pesquisa, as categorias e a aprovação do template continuam sendo suas.</p>
-<p>A Skill tem um papel <strong>didático e de conferência</strong>: ela ensina a linguagem e o método e ajuda a revisar os dados. Ela não substitui o trabalho direto com as ferramentas do Synesis (o compilador, as exportações, a <a href="../tutorials/synesis_explorer_tutorial.html">extensão do VS Code</a>); quando uma tarefa é pesada, o Claude mostra como fazê-la com elas.</p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/i19RR7xNXfA" title="Synesis no Claude Desktop (vídeo de 2 min 28 s)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
-<p><span class="text-muted small">O vídeo é o episódio E06 do <a href="../explanation/curso_synesis_101.html#sec-m2-e06">Curso Synesis 101</a>.</span></p>
+<p>Se esta é a sua primeira página sobre o Synesis, você está no lugar certo. Aqui você vai entender o que é o Synesis, instalar a Skill e fazer o seu primeiro projeto com a ajuda do Claude, sem programar.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Situação
+Versão 0.4.0 · em testes com pesquisadores
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A versão atual é a <strong>0.4.0</strong>: projetos grandes, conferência em equipe e resultados pelas ferramentas do Synesis. A Skill foi testada de ponta a ponta com projetos de prova e está em <strong>fase de testes com pesquisadores</strong>. O seu retorno ajuda a melhorá-la (veja <a href="#se-algo-der-errado">Se algo der errado</a>).</p>
+<p>A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Novidades desta versão: projetos grandes, conferência em equipe e resultados pelas ferramentas do Synesis. O seu retorno ajuda a melhorá-la (veja <a href="#se-algo-der-errado">Se algo der errado</a>).</p>
 </div>
 </div>
-<section id="o-que-você-precisa" class="level2">
-<h2 class="anchored" data-anchor-id="o-que-você-precisa">O que você precisa</h2>
+<section id="o-synesis-em-um-minuto" class="level2">
+<h2 class="anchored" data-anchor-id="o-synesis-em-um-minuto">O Synesis em um minuto</h2>
+<p>O <strong>Synesis</strong> é uma linguagem para registrar análise qualitativa em arquivos de texto. Pense no que você faz ao estudar um material: marca trechos com marca-texto, escreve uma nota na margem e agrupa as ideias em conceitos. O Synesis guarda exatamente isso, de forma organizada:</p>
 <ul>
-<li><strong>Claude Desktop</strong> (Windows ou macOS), numa conta com acesso à aba <strong>Code</strong>.</li>
-<li><strong>Uma pasta</strong> no seu computador para o projeto, e as suas fontes. Não é preciso organizá-las antes: a Skill mostra onde colocá-las e em que formato (veja <a href="#colocar-as-suas-fontes">Colocar as suas fontes</a>).</li>
-<li><strong>Internet</strong> na primeira vez, para instalar as ferramentas.</li>
-<li><strong>Cerca de uma hora</strong> para a primeira sessão.</li>
+<li>as <strong>fontes</strong>: as suas entrevistas, documentos ou artigos;</li>
+<li>os <strong>itens</strong>: cada trecho marcado, com a sua nota e os seus códigos;</li>
+<li>a <strong>ontologia</strong>: os conceitos do estudo, cada um com a sua definição.</li>
 </ul>
-<p>Você <strong>não</strong> precisa instalar Python nem saber programar. O VS Code é opcional.</p>
+<p>Um programa, o <strong>compilador</strong>, lê esses arquivos e confere se estão coerentes: se cada código tem definição, se cada trecho citado existe de fato na fonte, se as regras que você definiu foram seguidas. O resultado pode virar planilha, grafo ou página de consulta.</p>
+<p>A <strong>Skill</strong> é um assistente que roda dentro do Claude Desktop. Ela faz com você a parte técnica: instala as ferramentas, prepara os arquivos, roda a codificação com um modelo de IA e mostra o resultado em páginas que abrem no seu navegador.</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/i19RR7xNXfA" title="Synesis no Claude Desktop (vídeo de 2 min 28 s)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><span class="text-muted small">O vídeo é o episódio E06 do <a href="../explanation/curso_synesis_101.html#sec-m2-e06">Curso Synesis 101</a>.</span></p>
+<section id="quem-faz-o-quê" class="level3">
+<h3 class="anchored" data-anchor-id="quem-faz-o-quê">Quem faz o quê</h3>
+<p>A divisão de papéis é a mesma em todo o Synesis: <strong>a IA propõe, o compilador confere, você decide</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quem</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Você</strong></td>
+<td>define as perguntas de pesquisa, aprova o template, confere as anotações e decide o que entra no projeto</td>
+</tr>
+<tr class="even">
+<td><strong>O Claude</strong></td>
+<td>conversa com você, prepara os arquivos, roda as ferramentas e explica o que elas dizem</td>
+</tr>
+<tr class="odd">
+<td><strong>O modelo de IA</strong> (o <em>coder</em>)</td>
+<td>lê cada fonte e propõe as anotações, seguindo as instruções do template</td>
+</tr>
+<tr class="even">
+<td><strong>O compilador Synesis</strong></td>
+<td>confere tudo: estrutura, conceitos e se cada citação está, palavra por palavra, na fonte</td>
+</tr>
+</tbody>
+</table>
+<p>A Skill tem um papel <strong>didático e de conferência</strong>: ela ensina a linguagem e o método enquanto o trabalho acontece, e ajuda a revisar os dados. Ela não substitui as ferramentas do Synesis. Quando uma tarefa é pesada, o Claude mostra como fazê-la diretamente com elas.</p>
+</section>
+<section id="o-caminho" class="level3">
+<h3 class="anchored" data-anchor-id="o-caminho">O caminho</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  A["Suas fontes&lt;br/&gt;(entrevistas, artigos)"] --&gt; B["Template&lt;br/&gt;(o que extrair)"]
+  B --&gt; C["Codificação&lt;br/&gt;(uma fonte por vez)"]
+  C --&gt; D["Conferência&lt;br/&gt;(você julga uma amostra)"]
+  D --&gt; E["Resultados"]
+  C -. "visão do projeto,&lt;br/&gt;o tempo todo" .-&gt; F["Navegador"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="as-palavras-que-você-vai-ouvir" class="level3">
+<h3 class="anchored" data-anchor-id="as-palavras-que-você-vai-ouvir">As palavras que você vai ouvir</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palavra</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Projeto</strong> (<code>.synp</code>)</td>
+<td>o arquivo que reúne tudo e registra as suas perguntas de pesquisa</td>
+</tr>
+<tr class="even">
+<td><strong>Template</strong> (<code>.synt</code>)</td>
+<td>o seu livro de códigos: os campos de cada anotação e as instruções para preenchê-los</td>
+</tr>
+<tr class="odd">
+<td><strong>Anotação</strong> ou <strong>item</strong></td>
+<td>um trecho da fonte, copiado palavra por palavra, com a nota e os códigos</td>
+</tr>
+<tr class="even">
+<td><strong>Código</strong></td>
+<td>um rótulo curto para uma ideia do trecho, como <code>confianca_no_atendimento</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Cadeia</strong></td>
+<td>uma relação entre dois conceitos que a fonte afirma, como <code>exame_fisico -&gt; HABILITA -&gt; confianca_no_atendimento</code></td>
+</tr>
+<tr class="even">
+<td><strong>Ontologia</strong> (<code>.syno</code>)</td>
+<td>a lista dos conceitos, cada um com a sua definição</td>
+</tr>
+</tbody>
+</table>
+<p>Você não precisa decorar nada: a visão do projeto explica cada palavra quando você passa o mouse sobre ela.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quer só experimentar antes?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use a nossa <a href="#testar-com-o-nosso-exemplo">pasta de exemplo</a>, com três entrevistas fictícias. Você vê tudo funcionando sem usar os seus dados.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="antes-de-começar" class="level2">
+<h2 class="anchored" data-anchor-id="antes-de-começar">Antes de começar</h2>
+<p>Você vai precisar de:</p>
+<ul>
+<li><strong>Claude Desktop</strong> (Windows ou macOS), numa conta com acesso à aba <strong>Code</strong>;</li>
+<li><strong>uma pasta</strong> no seu computador para o projeto, e as suas fontes. Não é preciso organizá-las antes;</li>
+<li><strong>internet</strong> na primeira vez, para instalar as ferramentas;</li>
+<li><strong>cerca de uma hora</strong> para a primeira sessão.</li>
+</ul>
+<p>Você <strong>não</strong> precisa instalar Python, saber programar nem usar o VS Code.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -343,11 +477,24 @@ Só na aba Code
 <p>A Skill precisa de um terminal e do seu disco. Ela funciona na aba <strong>Code</strong> do Claude Desktop (uma sessão local), e <strong>não</strong> no chat do claude.ai nem no Cowork.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Seus dados
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tudo o que o Claude lê vai para a Anthropic. Se as suas fontes têm dados sigilosos, leia <a href="#sigilo-dos-dados">Sigilo dos dados</a> antes da primeira sessão. O Claude pergunta sobre isso antes de abrir qualquer arquivo.</p>
+</div>
+</div>
 </section>
-<section id="instalar-a-skill-uma-vez" class="level2">
-<h2 class="anchored" data-anchor-id="instalar-a-skill-uma-vez">1. Instalar a Skill (uma vez)</h2>
+<section id="passo-1.-instalar-a-skill-uma-vez" class="level2">
+<h2 class="anchored" data-anchor-id="passo-1.-instalar-a-skill-uma-vez">Passo 1. Instalar a Skill (uma vez)</h2>
 <ol type="1">
-<li>Baixe o arquivo da Skill: <a href="../../downloads/synesis-skill.zip">synesis-skill.zip</a>.</li>
+<li>Baixe o arquivo da Skill: <a href="../../downloads/synesis-skill.zip">synesis-skill.zip</a> (versão 0.4.0).</li>
 <li>No Claude Desktop, abra <strong>Customize → Plugins</strong> e use <strong>Add</strong> para enviar o arquivo.</li>
 <li>O Desktop avisa para instalar apenas plugins em que você confia. Este é o plugin do projeto Synesis.</li>
 </ol>
@@ -366,45 +513,28 @@ Já instalou uma versão anterior?
 </div>
 </div>
 </section>
-<section id="abrir-a-primeira-sessão" class="level2">
-<h2 class="anchored" data-anchor-id="abrir-a-primeira-sessão">2. Abrir a primeira sessão</h2>
+<section id="passo-2.-abrir-a-primeira-sessão" class="level2">
+<h2 class="anchored" data-anchor-id="passo-2.-abrir-a-primeira-sessão">Passo 2. Abrir a primeira sessão</h2>
 <ol type="1">
 <li><p>Abra a aba <strong>Code</strong> e escolha a <strong>pasta do projeto</strong>.</p></li>
-<li><p>Escolha o modo de permissão <strong>Manual</strong>. O Claude passa a pedir a sua aprovação antes de cada comando, e você vê o que será instalado.</p></li>
-<li><p>Digite <code>/synesis</code> e descreva o que quer fazer. Por exemplo:</p>
+<li><p>Escolha o modo de permissão <strong>Manual</strong>. Assim o Claude pede a sua aprovação antes de cada comando, e você vê o que vai acontecer.</p></li>
+<li><p>Digite <code>/synesis</code> e descreva, com as suas palavras, o que quer fazer. Por exemplo:</p>
 <blockquote class="blockquote">
 <p><code>/synesis</code> Quero codificar minhas três entrevistas sobre telemedicina com o Synesis. As transcrições estão na pasta <code>fontes</code>.</p>
 </blockquote></li>
 </ol>
-<p>Se quiser só experimentar, use a <a href="#testar-com-o-nosso-exemplo">pasta de exemplo</a>.</p>
-</section>
-<section id="o-que-o-claude-faz" class="level2">
-<h2 class="anchored" data-anchor-id="o-que-o-claude-faz">3. O que o Claude faz</h2>
-<p>Em ordem:</p>
-<ol type="1">
-<li><strong>Pergunta sobre sigilo</strong> antes de abrir qualquer arquivo (veja <a href="#sigilo-dos-dados">Sigilo dos dados</a>).</li>
-<li><strong>Instala as ferramentas</strong> do Synesis e mostra um relatório. Isso acontece uma vez por computador.</li>
-<li><strong>Recebe as suas fontes:</strong> cria uma pasta, diz o que é cada arquivo e recomenda um formato. Você decide.</li>
-<li><strong>Conversa sobre o estudo:</strong> as suas perguntas de pesquisa, o que extrair das fontes, se você quer categorias livres ou fechadas, relações de causa ou escalas.</li>
-<li><strong>Escreve o template</strong> (a descrição do que será codificado) e mostra um exemplo. <strong>Você aprova o template.</strong></li>
-<li><strong>Codifica cada fonte</strong>, uma por vez, e monta a ontologia dos conceitos.</li>
-<li><strong>Valida e confere as citações no texto original.</strong></li>
-<li><strong>Sorteia uma amostra das anotações para você conferir</strong> (veja <a href="#conferir-uma-amostra">Conferir uma amostra</a>) e mostra os <a href="#ver-os-resultados">resultados</a>.</li>
-</ol>
-<p>Quando você volta a um projeto que já existe, o Claude primeiro mede o tamanho dele, em um segundo e sem ler os seus arquivos, e oferece uma lista numerada do que dá para fazer: conhecer o projeto, ler mais a fundo, conferir uma amostra, ver os resultados, descobrir o que o projeto pode responder, resolver problemas, continuar, exportar.</p>
-<p>Durante todo o trabalho, você acompanha o projeto numa página que abre no navegador: a <a href="#visao-do-projeto">visão do projeto</a>.</p>
-<p>No fim, o Claude resume o resultado: erros e avisos do compilador, quantas citações foram encontradas nas fontes, quantos conceitos a ontologia tem, e uma lista de <strong>pontos que valem a sua conferência</strong>.</p>
+<p>O Claude então pergunta sobre o sigilo dos seus dados e instala as ferramentas do Synesis (só na primeira vez em cada computador). Ele conversa na língua em que você escreve.</p>
 </section>
 <section id="colocar-as-suas-fontes" class="level2">
-<h2 class="anchored" data-anchor-id="colocar-as-suas-fontes">Colocar as suas fontes</h2>
-<p>Na primeira sessão, o Claude cria a pasta <code>entrada/</code> e abre a página <strong>Suas fontes</strong>. Copie os arquivos para lá, do jeito que estão, e avise o Claude.</p>
+<h2 class="anchored" data-anchor-id="colocar-as-suas-fontes">Passo 3. Entregar as suas fontes</h2>
+<p>O Claude cria a pasta <code>entrada/</code> e abre a página <strong>Suas fontes</strong>. Copie os arquivos para lá, do jeito que estão, e avise o Claude.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../images/skill_suas_fontes.png" class="img-fluid figure-img" alt="Página Suas fontes da Skill do Synesis, com os passos e o inventário da pasta de entrada"></p>
 <figcaption>A página Suas fontes</figcaption>
 </figure>
 </div>
-<p>Um programa examina os arquivos <strong>no seu computador</strong> e diz o que fazer com cada um. Os originais nunca são alterados.</p>
+<p>Um programa examina os arquivos <strong>no seu computador</strong> e diz o que dá para fazer com cada um. Os originais nunca são alterados. Você decide como cada tipo será usado.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -421,7 +551,7 @@ Já instalou uma versão anterior?
 <tbody>
 <tr class="odd">
 <td>artigos, numa revisão de literatura</td>
-<td><code>.bib</code> com resumos (Zotero, Mendeley, Scopus, Web of Science)</td>
+<td><code>.bib</code> com resumos (exportado do Zotero, Mendeley, Scopus, Web of Science)</td>
 <td>só o resumo de cada referência</td>
 </tr>
 <tr class="even">
@@ -432,7 +562,7 @@ Já instalou uma versão anterior?
 <tr class="odd">
 <td>formulários, respostas abertas, posts, notícias, currículos</td>
 <td><code>.toml</code>, um registro por arquivo</td>
-<td>as seções que o template indica</td>
+<td>as partes que o template indicar</td>
 </tr>
 </tbody>
 </table>
@@ -463,9 +593,111 @@ Dados pessoais
 </div>
 </div>
 </section>
+<section id="passo-4.-desenhar-o-estudo-com-o-claude" class="level2">
+<h2 class="anchored" data-anchor-id="passo-4.-desenhar-o-estudo-com-o-claude">Passo 4. Desenhar o estudo com o Claude</h2>
+<p>Antes de codificar qualquer coisa, o Claude conversa com você sobre o estudo:</p>
+<ul>
+<li>quais são as suas <strong>perguntas de pesquisa</strong>;</li>
+<li>o que você quer <strong>extrair</strong> de cada fonte;</li>
+<li>se as categorias são <strong>livres</strong> (surgem dos dados) ou <strong>fechadas</strong> (uma lista que você já tem);</li>
+<li>se interessam <strong>relações</strong> entre conceitos (o que causa, o que dificulta) ou <strong>escalas</strong> (intensidade, frequência).</li>
+</ul>
+<p>Com isso, ele escreve o <strong>template</strong> e mostra um exemplo de anotação. <strong>Você aprova o template</strong> antes de seguir. É nele que está o seu método: cada campo traz instruções claras, com exemplos do que é certo e do que é errado.</p>
+</section>
+<section id="passo-5.-codificar-as-fontes" class="level2">
+<h2 class="anchored" data-anchor-id="passo-5.-codificar-as-fontes">Passo 5. Codificar as fontes</h2>
+<p>O Claude codifica <strong>uma fonte por vez</strong>. Para cada uma, o modelo de IA lê o texto e propõe as anotações seguindo o template; o compilador confere o resultado; e o Claude só segue para a próxima depois que a anterior foi aceita. No fim, ele monta a ontologia: a definição de cada conceito usado.</p>
+<p>Há dois modos de codificar, e o Claude explica os dois antes de começar (veja <a href="#custos">Custos</a>).</p>
+<section id="por-dentro-como-ficam-os-seus-arquivos" class="level3">
+<h3 class="anchored" data-anchor-id="por-dentro-como-ficam-os-seus-arquivos">Por dentro: como ficam os seus arquivos</h3>
+<p>Os exemplos abaixo vêm de uma sessão real com as entrevistas fictícias da <a href="#testar-com-o-nosso-exemplo">pasta de exemplo</a>. São arquivos de texto comuns: você pode abri-los em qualquer editor. As palavras em MAIÚSCULAS são da linguagem e ficam sempre em inglês; o resto é o seu projeto, na sua língua.</p>
+<div class="grid">
+<div class="g-col-12">
+<div class="card h-100">
+<div class="card-header">
+<p><strong>Uma anotação (<code>anotacoes/</code>)</strong></p>
+</div>
+<div class="card-body">
+<p>Primeiro a fonte é descrita (<code>SOURCE</code>); depois vem cada trecho marcado (<code>ITEM</code>).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SOURCE</span> <span class="fu">@entrevista_dona_maria</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">descricao:</span> Entrevista fictícia com agricultora de 62 anos, moradora de comunidade rural, sobre o uso de consulta por vídeo.</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">SOURCE</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ITEM</span> <span class="fu">@entrevista_dona_maria</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">trecho:</span> O doutor não me tocou, não olhou a minha perna de perto. Para mim, médico bom é aquele que põe a mão na gente. Se não pode examinar, eu fico achando que ele não viu direito.</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nota:</span> A fonte afirma que a ausência de toque e exame físico gera desconfiança sobre a qualidade do atendimento; sugere barreira de natureza cultural e de confiança, distinta da técnica.</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">codigos:</span> exame_fisico, confianca_no_atendimento</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cadeia:</span> exame_fisico <span class="op">-&gt;</span> HABILITA <span class="op">-&gt;</span> confianca_no_atendimento</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">ITEM</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Como ler:</strong> <code>trecho</code> é a fala copiada palavra por palavra (o compilador confere se ela está mesmo na entrevista); <code>nota</code> é a interpretação; <code>codigos</code> são os conceitos presentes; <code>cadeia</code> registra uma relação que a própria fonte afirma: o exame físico favorece a confiança.</p>
+</div>
+</div>
+</div>
+<div class="g-col-12">
+<div class="card h-100 hang-12">
+<div class="card-header">
+<p><strong>O template (<code>template.synt</code>)</strong></p>
+</div>
+<div class="card-body">
+<p>Cada campo da anotação é definido aqui, com instruções (<code>GUIDELINES</code>) para o modelo. Os exemplos são de outro tema, para o modelo não copiar das suas fontes.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FIELD</span> trecho <span class="kw">TYPE</span> QUOTATION</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SCOPE</span> <span class="kw">ITEM</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DESCRIPTION</span> Trecho copiado literalmente da fala do entrevistado</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">GUIDELINES</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        Copie de uma a três frases contínuas, exatamente como aparecem na fonte.</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        Copie apenas falas do entrevistado, nunca as perguntas do entrevistador.</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        Não corrija, não resuma, não junte frases distantes.</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Correto:</span> <span class="st">"Depois que pintaram a faixa, comecei a ir de bicicleta todo dia."</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Errado:</span> <span class="st">"A moradora passou a usar a bicicleta diariamente após a faixa."</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">END</span> <span class="kw">GUIDELINES</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">FIELD</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Como ler:</strong> o campo <code>trecho</code> é do tipo <code>QUOTATION</code> (citação literal), pertence a cada <code>ITEM</code>, e as instruções dizem ao modelo exatamente o que copiar, com um exemplo certo e um errado.</p>
+</div>
+</div>
+</div>
+<div class="g-col-12">
+<div class="card h-100">
+<div class="card-header">
+<p><strong>Um conceito da ontologia (<code>ontologia/</code>)</strong></p>
+</div>
+<div class="card-body">
+<div class="sourceCode" id="cb3"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ONTOLOGY</span> exame_fisico</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">definicao:</span> Avaliação clínica direta do corpo do paciente por meio de toque, inspeção e palpação durante o atendimento, percebida pelos entrevistados como sinal de que o médico examinou de fato. Aplica-se quando a fonte menciona a presença, a ausência ou a necessidade desse contato físico no atendimento; não se aplica a conversa ou observação apenas por vídeo sem referência ao exame.</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">grupo:</span> pratica_clinica</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">ONTOLOGY</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Como ler:</strong> cada código usado nas anotações ganha uma definição com critério de aplicação (quando usar e quando não usar) e um grupo temático.</p>
+</div>
+</div>
+</div>
+<div class="g-col-12">
+<div class="card h-100">
+<div class="card-header">
+<p><strong>O projeto (<code>telemedicina.synp</code>)</strong></p>
+</div>
+<div class="card-body">
+<div class="sourceCode" id="cb4"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">PROJECT</span> telemedicina_rural</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">TEMPLATE</span> <span class="st">"template.synt"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">BIBLIOGRAPHY</span> <span class="st">"referencias.bib"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">ANNOTATIONS</span> <span class="st">"anotacoes"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">ONTOLOGY</span> <span class="st">"ontologia"</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>QUESTIONS</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q1:</span> Que barreiras ao uso da telemedicina os entrevistados relatam?</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q2:</span> Que benefícios da telemedicina os entrevistados percebem?</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q3:</span> Que relações causais entre fatores os entrevistados afirmam?</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> QUESTIONS</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">PROJECT</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Como ler:</strong> o projeto aponta para o template, as referências, as anotações e a ontologia, e registra as perguntas de pesquisa.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
 <section id="visao-do-projeto" class="level2">
-<h2 class="anchored" data-anchor-id="visao-do-projeto">Acompanhar o trabalho: a visão do projeto</h2>
-<p>A Skill mantém a página <code>view/index.html</code>, que abre com dois cliques, sem internet. Ela é só de leitura e se atualiza a cada etapa. <a href="../../downloads/exemplo-telemedicina/resultado/view/index.html">Abra a visão do projeto de exemplo</a>.</p>
+<h2 class="anchored" data-anchor-id="visao-do-projeto">Passo 6. Acompanhar na visão do projeto</h2>
+<p>Durante todo o trabalho, a Skill mantém uma página que abre com dois cliques, sem internet: <code>view/index.html</code>. Ela é só de leitura e se atualiza a cada etapa. É o jeito mais fácil de ler o que o Synesis escreveu. <a href="../../downloads/exemplo-telemedicina/resultado/view/index.html">Abra a visão do projeto de exemplo</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../images/skill_visao_projeto.png" class="img-fluid figure-img" alt="Resumo da visão do projeto, com questões de pesquisa, números do corpus e matriz de conceitos por fonte"></p>
@@ -473,16 +705,105 @@ Dados pessoais
 </figure>
 </div>
 <ul>
-<li><strong>Resumo:</strong> as questões de pesquisa, o tamanho do corpus, o que precisa de atenção e a matriz de conceitos por fonte. Clique numa célula para ler os trechos.</li>
+<li><strong>Resumo:</strong> as perguntas de pesquisa, o tamanho do corpus, o que precisa de atenção e a matriz de conceitos por fonte. Clique numa célula para ler os trechos.</li>
 <li><strong>Por onde começar:</strong> os próximos passos do seu projeto.</li>
-<li><strong>Os arquivos:</strong> cada bloco é um cartão, com a sua origem e os seus problemas em linguagem simples. Passe o mouse sobre as palavras em azul para entender a linguagem.</li>
+<li><strong>Os arquivos:</strong> cada bloco aparece como um cartão, com a sua origem e os seus problemas explicados em linguagem simples. Passe o mouse sobre as palavras em azul para entender a linguagem.</li>
 <li><strong>Pedir ao Claude:</strong> copia um pedido pronto sobre aquele bloco, para você colar na conversa. O Claude explica e propõe, e espera a sua aprovação.</li>
 <li><strong>Possibilidades:</strong> parte do que você quer investigar (comparar, conectar, organizar, sustentar uma interpretação) e mostra o recurso do Synesis que faz isso.</li>
 </ul>
 <p>A página fala a língua do seu projeto: português, inglês, espanhol, francês, alemão, italiano ou chinês.</p>
+</section>
+<section id="conferir-uma-amostra" class="level2">
+<h2 class="anchored" data-anchor-id="conferir-uma-amostra">Passo 7. Conferir uma amostra</h2>
+<p>O modelo de IA erra, e é você quem decide se o resultado serve. Por isso o Claude sorteia uma amostra das anotações (30 por padrão, espalhadas pelo projeto) e monta a página de <strong>conferência</strong>: <code>review/index.html</code>. <a href="../../downloads/exemplo-telemedicina/resultado/review/index.html">Abra a conferência de exemplo</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/skill_conferencia.png" class="img-fluid figure-img" alt="Página de conferência da Skill do Synesis: uma anotação com o trecho na fonte, os códigos e os botões Aprovada, Reprovada e Dúvida"></p>
+<figcaption>A página de conferência</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>Escreva seu nome ou iniciais.</li>
+<li>Leia o trecho e o que foi codificado. O computador já conferiu que o trecho está na fonte; abra <em>O trecho na fonte</em> para ler o que vem antes e depois.</li>
+<li>Escolha <strong>Aprovada</strong>, <strong>Reprovada</strong> ou <strong>Dúvida</strong> (teclas 1, 2, 3). Ao reprovar ou ficar em dúvida, escolha o motivo e, se quiser, escreva uma nota ou <strong>proponha uma correção</strong>: o bloco como você acha que deveria ficar.</li>
+<li>Clique em <strong>Exportar para o coordenador</strong>. Sai um arquivo <code>.md</code> com as suas respostas e correções; entregue-o ao Claude na conversa.</li>
+</ol>
+<p>A amostra fica fixa no sorteio: você julga as anotações como estavam naquele momento. A página não mostra qual modelo produziu cada anotação, para não influenciar o seu julgamento. Ela mostra a reprovação <strong>observada na amostra</strong>; como a amostra dá mais peso aos grupos pequenos, o Claude informa à parte uma estimativa para o projeto inteiro.</p>
+<p><strong>Quando algo está errado</strong>, o Claude não sai corrigindo à mão. Primeiro ele classifica o problema com você: uma instrução ambígua no template (que pede um template melhor e uma nova codificação), uma falha pontual do modelo, um texto-fonte mal convertido ou uma diferença legítima de interpretação.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Em equipe
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O coordenador envia a página de conferência a cada pesquisador (ela traz trechos das fontes: envie só a quem pode lê-los). Cada um julga no seu computador, com o seu nome, e envia o arquivo exportado ao coordenador, que entrega todos ao Claude. O Claude informa o quanto vocês concordam (kappa de Cohen, alfa de Krippendorff) e põe lado a lado as correções propostas. Uma correção só entra no projeto quando o coordenador aprova.</p>
+</div>
+</div>
+</section>
+<section id="ver-os-resultados" class="level2">
+<h2 class="anchored" data-anchor-id="ver-os-resultados">Passo 8. Ver os resultados</h2>
+<p>A página de resultados fica em <code>dashboard/dashboard.html</code> e também abre com dois cliques. <a href="../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html">Abra os resultados de exemplo</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aba</th>
+<th>O que mostra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fontes</strong></td>
+<td>cada trecho codificado, com a citação, a nota e os códigos; a citação aparece como <em>encontrada</em>, <em>não encontrada</em> ou <em>não verificável</em> no texto original</td>
+</tr>
+<tr class="even">
+<td><strong>Códigos</strong></td>
+<td>cada código, com a definição e todas as evidências</td>
+</tr>
+<tr class="odd">
+<td><strong>Relações</strong> e <strong>Questões</strong></td>
+<td>as relações entre conceitos e onde estão as evidências de cada pergunta de pesquisa</td>
+</tr>
+<tr class="even">
+<td><strong>Conferência</strong></td>
+<td>o resultado de cada conferência: aprovadas, reprovadas, dúvidas, motivos, correções propostas, concordância</td>
+</tr>
+<tr class="odd">
+<td><strong>Qualidade</strong></td>
+<td>o que ainda precisa de atenção</td>
+</tr>
+<tr class="even">
+<td><strong>Método</strong></td>
+<td>o template completo e como o resultado foi produzido</td>
+</tr>
+</tbody>
+</table>
+<p>No fim, o Claude resume tudo: erros e avisos do compilador, quantas citações foram encontradas nas fontes, quantos conceitos a ontologia tem e o que vale a sua atenção.</p>
+</section>
+<section id="quando-você-volta-ao-projeto" class="level2">
+<h2 class="anchored" data-anchor-id="quando-você-volta-ao-projeto">Quando você volta ao projeto</h2>
+<p>Num outro dia, abra a mesma pasta na aba <strong>Code</strong> e digite <code>/synesis</code>. O Claude mede o tamanho do projeto, em um segundo e sem ler os seus arquivos, e oferece uma lista numerada do que dá para fazer:</p>
+<ol type="1">
+<li>conhecer o projeto;</li>
+<li>ler mais a fundo;</li>
+<li>conferir uma amostra das anotações;</li>
+<li>ver os resultados;</li>
+<li>descobrir o que o projeto pode responder;</li>
+<li>resolver problemas;</li>
+<li>continuar (novas fontes, codificar, ontologia);</li>
+<li>exportar.</li>
+</ol>
+<p>Você escolhe uma ou mais opções.</p>
 <section id="projetos-grandes" class="level3">
 <h3 class="anchored" data-anchor-id="projetos-grandes">Projetos grandes</h3>
-<p>Um projeto com milhares de anotações não cabe numa página que o navegador abra depressa. A visão trabalha então em <em>amplitude e profundidade</em>, como em Big Qual (Weller et al., 2023): os números, a matriz (por grupo: as pastas das anotações ou uma categoria das fontes) e os problemas valem sempre para o projeto inteiro, mas os cartões mostrados são uma seleção.</p>
+<p>Um projeto com milhares de anotações não cabe numa página que o navegador abra depressa. A visão do projeto passa a trabalhar em <em>amplitude e profundidade</em>, como em Big Qual (Weller et al., 2023): os números, a matriz (por grupo: as pastas das anotações ou uma categoria das fontes) e os problemas valem sempre para o projeto inteiro, mas os cartões mostrados são uma seleção.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -509,191 +830,22 @@ Dados pessoais
 </tr>
 </tbody>
 </table>
-<p>Um aviso no alto da página diz o que ela mostra e tem botões para pedir mais ao Claude, com o tempo que a visão completa leva. Blocos com problema aparecem mesmo fora da seleção (até 40). No maior projeto de teste (958 fontes, 3.943 anotações), a página caiu de 47 MB para 2,3 MB.</p>
-</section>
-</section>
-<section id="o-que-a-skill-gera" class="level2">
-<h2 class="anchored" data-anchor-id="o-que-a-skill-gera">O que a Skill gera</h2>
-<p>Os exemplos abaixo vêm de uma sessão real com as três entrevistas fictícias da <a href="#testar-com-o-nosso-exemplo">pasta de exemplo</a>. São arquivos de texto comuns do Synesis; você pode abri-los em qualquer editor.</p>
-<div class="grid">
-<div class="g-col-12">
-<div class="card h-100">
-<div class="card-header">
-<p><strong>Projeto (<code>telemedicina.synp</code>)</strong></p>
-</div>
-<div class="card-body">
-<p>O projeto reúne os arquivos e registra as perguntas de pesquisa.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">PROJECT</span> telemedicina_rural</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">TEMPLATE</span> <span class="st">"template.synt"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">BIBLIOGRAPHY</span> <span class="st">"referencias.bib"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">ANNOTATIONS</span> <span class="st">"anotacoes"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INCLUDE</span> <span class="kw">ONTOLOGY</span> <span class="st">"ontologia"</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>QUESTIONS</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q1:</span> Que barreiras ao uso da telemedicina os entrevistados relatam?</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q2:</span> Que benefícios da telemedicina os entrevistados percebem?</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Q3:</span> Que relações causais entre fatores os entrevistados afirmam?</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> QUESTIONS</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">PROJECT</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<div class="g-col-12">
-<div class="card h-100 hang-12">
-<div class="card-header">
-<p><strong>Template (<code>template.synt</code>)</strong></p>
-</div>
-<div class="card-body">
-<p>Cada campo tem instruções (GUIDELINES) com exemplos de outro tema, para o modelo não copiar das suas fontes.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FIELD</span> trecho <span class="kw">TYPE</span> QUOTATION</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SCOPE</span> <span class="kw">ITEM</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DESCRIPTION</span> Trecho copiado literalmente da fala do entrevistado</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">GUIDELINES</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        Copie de uma a três frases contínuas, exatamente como aparecem na fonte.</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        Copie apenas falas do entrevistado, nunca as perguntas do entrevistador.</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        Não corrija, não resuma, não junte frases distantes.</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Correto:</span> <span class="st">"Depois que pintaram a faixa, comecei a ir de bicicleta todo dia."</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Errado:</span> <span class="st">"A moradora passou a usar a bicicleta diariamente após a faixa."</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">END</span> <span class="kw">GUIDELINES</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">FIELD</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<div class="g-col-12">
-<div class="card h-100">
-<div class="card-header">
-<p><strong>Anotações (<code>anotacoes/</code>)</strong></p>
-</div>
-<div class="card-body">
-<p>Cada trecho vira um ITEM: a citação literal, a nota, os códigos e, quando a fonte afirma, uma cadeia.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SOURCE</span> <span class="fu">@entrevista_dona_maria</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">descricao:</span> Entrevista fictícia com agricultora de 62 anos, moradora de comunidade rural, sobre o uso de consulta por vídeo.</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">SOURCE</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ITEM</span> <span class="fu">@entrevista_dona_maria</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">trecho:</span> O doutor não me tocou, não olhou a minha perna de perto. Para mim, médico bom é aquele que põe a mão na gente. Se não pode examinar, eu fico achando que ele não viu direito.</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nota:</span> A fonte afirma que a ausência de toque e exame físico gera desconfiança sobre a qualidade do atendimento; sugere barreira de natureza cultural e de confiança, distinta da técnica.</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">codigos:</span> exame_fisico, confianca_no_atendimento</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cadeia:</span> exame_fisico <span class="op">-&gt;</span> HABILITA <span class="op">-&gt;</span> confianca_no_atendimento</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">ITEM</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<div class="g-col-12">
-<div class="card h-100">
-<div class="card-header">
-<p><strong>Ontologia (<code>ontologia/</code>)</strong></p>
-</div>
-<div class="card-body">
-<p>Cada conceito ganha uma definição com critério de aplicação e um tema.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ONTOLOGY</span> exame_fisico</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">definicao:</span> Avaliação clínica direta do corpo do paciente por meio de toque, inspeção e palpação durante o atendimento, percebida pelos entrevistados como sinal de que o médico examinou de fato. Aplica-se quando a fonte menciona a presença, a ausência ou a necessidade desse contato físico no atendimento; não se aplica a conversa ou observação apenas por vídeo sem referência ao exame.</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">grupo:</span> pratica_clinica</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">ONTOLOGY</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="conferir-uma-amostra" class="level2">
-<h2 class="anchored" data-anchor-id="conferir-uma-amostra">4. Conferir uma amostra</h2>
-<p>O Claude sorteia uma amostra das anotações (30 por padrão, espalhadas pelos grupos do projeto) e monta a página de <strong>conferência</strong> em <code>review/index.html</code>. <a href="../../downloads/exemplo-telemedicina/resultado/review/index.html">Abra a conferência de exemplo</a>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../../images/skill_conferencia.png" class="img-fluid figure-img" alt="Página de conferência da Skill do Synesis: uma anotação com o trecho na fonte, os códigos e os botões Aprovada, Reprovada e Dúvida"></p>
-<figcaption>A página de conferência</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li>Escreva seu nome ou iniciais.</li>
-<li>Leia o trecho (o computador já conferiu que ele está na fonte; abra <em>O trecho na fonte</em> para ler em volta) e o que foi codificado.</li>
-<li>Escolha <strong>Aprovada</strong>, <strong>Reprovada</strong> ou <strong>Dúvida</strong> (teclas 1, 2, 3). Ao reprovar ou ficar em dúvida, escolha um motivo e, se quiser, escreva uma nota ou <strong>proponha uma correção</strong>: o bloco como você acha que deveria ficar.</li>
-<li>Clique em <strong>Exportar para o coordenador</strong>. Sai um arquivo <code>.md</code> com as suas respostas, as suas correções e instruções para a IA que vai lê-lo.</li>
-</ol>
-<p>A amostra fica fixa no sorteio: você julga as anotações como estavam naquele momento. A página não mostra qual modelo produziu cada anotação, para não influenciar você, e mostra a reprovação <strong>observada na amostra</strong>; como a amostra dá mais peso aos grupos pequenos, o Claude informa à parte uma estimativa para o projeto inteiro.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Em equipe
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>O coordenador envia a página de conferência a cada pesquisador (ela traz trechos das fontes: envie só a quem pode lê-los). Cada um julga no seu computador, com o seu nome, e envia o arquivo exportado ao coordenador, que entrega todos ao Claude. O Claude informa o quanto vocês concordam (kappa de Cohen, alfa de Krippendorff) e põe lado a lado as correções propostas. Uma correção só entra no projeto quando o coordenador aprova.</p>
-</div>
-</div>
-</section>
-<section id="ver-os-resultados" class="level2">
-<h2 class="anchored" data-anchor-id="ver-os-resultados">5. Ver os resultados</h2>
-<p>A página de resultados fica em <code>dashboard/dashboard.html</code>. Ela abre com dois cliques, sem internet e sem servidor.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Aba</th>
-<th>O que mostra</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Fontes</strong></td>
-<td>cada trecho codificado, com a citação, a nota e os códigos. A citação aparece como <em>encontrada</em>, <em>não encontrada</em> ou <em>não verificável</em> no texto original</td>
-</tr>
-<tr class="even">
-<td><strong>Códigos</strong></td>
-<td>cada código, com a definição e todas as evidências</td>
-</tr>
-<tr class="odd">
-<td><strong>Relações</strong> e <strong>Questões</strong></td>
-<td>as relações entre conceitos e onde estão as evidências de cada pergunta de pesquisa</td>
-</tr>
-<tr class="even">
-<td><strong>Conferência</strong></td>
-<td>o resultado de cada conferência: aprovadas, reprovadas, dúvidas, motivos, correções propostas, concordância</td>
-</tr>
-<tr class="odd">
-<td><strong>Qualidade</strong></td>
-<td>o que ainda precisa de atenção</td>
-</tr>
-<tr class="even">
-<td><strong>Método</strong></td>
-<td>o template completo e como o resultado foi produzido</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Projetos grandes
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Num projeto grande, o Claude não monta esta página: ela demoraria para ser feita e pesaria para abrir. Ele mostra como ler os resultados com as ferramentas do Synesis, o que também ensina a usá-las:</p>
+<p>Um aviso no alto da página diz o que ela mostra e tem botões para pedir mais ao Claude. Blocos com problema aparecem mesmo fora da seleção (até 40). No maior projeto de teste (958 fontes, 3.943 anotações), a página caiu de 47 MB para 2,3 MB.</p>
+<p>Num projeto grande, o Claude também não monta a página de resultados: ela demoraria para ser feita e pesaria para abrir. Ele mostra como ler os resultados com as ferramentas do Synesis, o que também ensina a usá-las:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">synesis</span> compile projeto.synp <span class="at">--xls</span> resultados.xlsx   <span class="co"># uma planilha, em segundos (também --csv ou --json)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">synesis</span> export projeto.synp                         <span class="co"># as exportações que o projeto declara</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Ou use a <a href="../tutorials/synesis_explorer_tutorial.html">extensão do Synesis para o VS Code</a>. A visão do projeto e a conferência funcionam em qualquer tamanho.</p>
-</div>
-</div>
-<p>Quando algo estiver errado, o Claude não corrige o trecho à mão. Ele classifica o problema com você antes de agir: instrução ambígua no template, falha pontual, texto-fonte mal convertido ou divergência legítima de interpretação.</p>
+<p>Ou use a <a href="../tutorials/synesis_explorer_tutorial.html">extensão do Synesis para o VS Code</a>.</p>
+</section>
 </section>
 <section id="testar-com-o-nosso-exemplo" class="level2">
 <h2 class="anchored" data-anchor-id="testar-com-o-nosso-exemplo">Testar com o nosso exemplo</h2>
 <p>Quer ver a Skill funcionando sem usar as suas fontes? Baixe a <a href="../../downloads/exemplo-telemedicina.zip">pasta de exemplo</a>. Ela traz:</p>
 <ul>
-<li><p><strong><code>fontes/</code></strong>: três entrevistas fictícias sobre telemedicina em comunidades rurais, prontas para a Skill codificar. Copie a pasta para um lugar novo, abra-a na aba <strong>Code</strong> e digite:</p>
+<li><p><strong><code>fontes/</code></strong>: três entrevistas fictícias sobre telemedicina em comunidades rurais. Copie a pasta para um lugar novo, abra-a na aba <strong>Code</strong> e digite:</p>
 <blockquote class="blockquote">
 <p><code>/synesis</code> Quero codificar minhas três entrevistas sobre telemedicina. As transcrições estão em fontes.</p>
 </blockquote></li>
-<li><p><strong><code>resultado/</code></strong>: o que a Skill gerou numa sessão real com essas entrevistas, para você comparar com o seu: projeto, template, anotações, ontologia e as três páginas. Para vê-las agora: a <a href="../../downloads/exemplo-telemedicina/resultado/view/index.html">visão do projeto</a>, a <a href="../../downloads/exemplo-telemedicina/resultado/review/index.html">conferência</a> e os <a href="../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html">resultados</a>.</p></li>
+<li><p><strong><code>resultado/</code></strong>: o que a Skill gerou numa sessão real com essas entrevistas, para você comparar com o seu. Veja agora: a <a href="../../downloads/exemplo-telemedicina/resultado/view/index.html">visão do projeto</a>, a <a href="../../downloads/exemplo-telemedicina/resultado/review/index.html">conferência</a> e os <a href="../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html">resultados</a>.</p></li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -711,7 +863,6 @@ Nota
 </section>
 <section id="custos" class="level2">
 <h2 class="anchored" data-anchor-id="custos">Custos</h2>
-<p>Há dois modos de codificação, e o Claude explica os dois antes de começar:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -754,12 +905,33 @@ Chaves de API
 </section>
 <section id="sigilo-dos-dados" class="level2">
 <h2 class="anchored" data-anchor-id="sigilo-dos-dados">Sigilo dos dados</h2>
-<p>Tudo o que o Claude lê sai do seu computador e vai para a Anthropic (e, no modo API, para o provedor escolhido). Por isso o Claude pergunta antes de abrir as fontes e propõe uma modalidade:</p>
-<ul>
-<li><strong>A. Nuvem:</strong> o Claude lê as fontes. Use quando não houver dados sigilosos.</li>
-<li><strong>B. Exposição reduzida:</strong> o Claude trabalha só com o método e com exemplos inventados; a codificação roda num modelo local (Ollama). Não é um processamento inteiramente local.</li>
-<li><strong>C. Local:</strong> o Claude não participa. Para dados sob sigilo legal ou ético estrito, use o Synesis no VS Code com um modelo local.</li>
-</ul>
+<p>Tudo o que o Claude lê sai do seu computador e vai para a Anthropic (e, no modo API, para o provedor escolhido). Por isso o Claude pergunta antes de abrir as fontes e propõe uma de três modalidades:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Modalidade</th>
+<th>Quando usar</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A. Nuvem</strong></td>
+<td>não há dados sigilosos</td>
+<td>o Claude lê as fontes</td>
+</tr>
+<tr class="even">
+<td><strong>B. Exposição reduzida</strong></td>
+<td>há dados sensíveis, mas o método pode ser discutido</td>
+<td>o Claude trabalha só com o método e com exemplos inventados; a codificação roda num modelo no seu computador (Ollama). Não é um processamento inteiramente local</td>
+</tr>
+<tr class="odd">
+<td><strong>C. Local</strong></td>
+<td>sigilo legal ou ético estrito</td>
+<td>o Claude não participa; use o Synesis no <a href="../tutorials/synesis_explorer_tutorial.html">VS Code</a> com um modelo local</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="o-que-fica-na-pasta-do-projeto" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-fica-na-pasta-do-projeto">O que fica na pasta do projeto</h2>
@@ -785,7 +957,7 @@ Chaves de API
 </tr>
 <tr class="odd">
 <td><code>*.bib</code></td>
-<td>as fontes bibliográficas</td>
+<td>as referências bibliográficas</td>
 </tr>
 <tr class="even">
 <td><code>entrada/</code></td>
@@ -805,11 +977,18 @@ Chaves de API
 </tr>
 <tr class="even">
 <td><code>view/</code>, <code>review/</code>, <code>dashboard/</code>, <code>saida/</code></td>
-<td>arquivos gerados, que podem ser refeitos a qualquer momento (as respostas da conferência ficam em <code>runs/</code> depois de importadas)</td>
+<td>páginas e arquivos gerados, que podem ser refeitos a qualquer momento</td>
 </tr>
 </tbody>
 </table>
-<p>Guarde a pasta inteira; ao compartilhar, deixe de fora o <code>.env</code> e a <code>entrada/</code>. Com ela, qualquer pessoa reconstrói os seus resultados e as suas páginas. Os arquivos são os mesmos do Synesis: você pode abri-los no <a href="../tutorials/synesis_explorer_tutorial.html">VS Code</a> quando quiser.</p>
+<p>Guarde a pasta inteira; ao compartilhar, deixe de fora o <code>.env</code> e a <code>entrada/</code>. Com ela, qualquer pessoa reconstrói os seus resultados. Rodar a codificação de novo dá um resultado <em>parecido</em> (o modelo não é determinístico); o registro em <code>runs/</code> permite reconstruir <em>exatamente</em> estes resultados.</p>
+</section>
+<section id="perguntas-frequentes" class="level2">
+<h2 class="anchored" data-anchor-id="perguntas-frequentes">Perguntas frequentes</h2>
+<p><strong>Preciso saber programar?</strong> Não. O Claude roda os comandos e explica o que eles fazem. Com o modo Manual, você aprova cada um.</p>
+<p><strong>O Claude decide por mim?</strong> Não. Ele propõe e explica; as perguntas de pesquisa, o template, as conferências e as correções são decisões suas.</p>
+<p><strong>Posso trabalhar em português?</strong> Sim. O Claude conversa na sua língua e escreve o seu projeto nela. Só as palavras da linguagem (<code>ITEM</code>, <code>FIELD</code>…) ficam em inglês.</p>
+<p><strong>E se eu quiser fazer tudo à mão depois?</strong> Os arquivos são do Synesis, não da Skill. Você pode continuar no <a href="../tutorials/synesis_explorer_tutorial.html">VS Code</a> ou na linha de comando quando quiser.</p>
 </section>
 <section id="se-algo-der-errado" class="level2">
 <h2 class="anchored" data-anchor-id="se-algo-der-errado">Se algo der errado</h2>
@@ -822,10 +1001,12 @@ Chaves de API
 </section>
 <section id="próximos-passos" class="level2">
 <h2 class="anchored" data-anchor-id="próximos-passos">Próximos passos</h2>
+<p>Depois do primeiro projeto, escolha por onde aprofundar:</p>
 <ul>
-<li><a href="../tutorials/getting-started.html">Getting Started</a>: o primeiro projeto à mão, sem a Skill.</li>
-<li><a href="../explanation/curso_synesis_101.html">Curso Synesis 101</a>: vídeos curtos sobre a linguagem.</li>
-<li><a href="../howto/synesis_coder.html">Codificação com IA (synesis-coder)</a>: o que a Skill usa para codificar.</li>
+<li><strong>Entender a linguagem:</strong> o <a href="../explanation/curso_synesis_101.html">Curso Synesis 101</a> (vídeos curtos) e o <a href="../tutorials/guia_pesquisadores.html">Guia para Pesquisadores</a>.</li>
+<li><strong>Fazer à mão:</strong> o <a href="../tutorials/getting-started.html">Getting Started</a> monta o primeiro projeto sem a Skill.</li>
+<li><strong>Trabalhar no VS Code:</strong> o <a href="../tutorials/synesis_explorer_tutorial.html">Tutorial Synesis Explorer</a>.</li>
+<li><strong>Saber como a IA codifica:</strong> <a href="../howto/synesis_coder.html">Codificação com IA (synesis-coder)</a>.</li>
 </ul>
 
 
