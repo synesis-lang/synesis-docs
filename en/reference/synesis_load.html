@@ -64,6 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../../images/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -111,6 +112,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/mark.svg" alt="Synesis" class="navbar-logo">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Synesis Language</span>
     </a>
@@ -802,6 +806,7 @@ Chains: 2</code></pre>
 </tr>
 </tbody>
 </table>
+<p>All export methods require a successful compilation: when <code>success</code> is <code>False</code> (any error, including template errors), the <code>to_*</code> methods return an empty result and <code>to_dataframe()</code> raises <code>ValueError</code>. Check <code>result.has_errors()</code> and <code>result.get_diagnostics()</code> first. <code>linked_project</code> stays available for editors even when there are errors.</p>
 <section id="to_json_dict" class="level3" data-number="1.6.1">
 <h3 data-number="1.6.1" class="anchored" data-anchor-id="to_json_dict"><span class="header-section-number">1.6.1</span> <code>to_json_dict()</code></h3>
 <div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> result.to_json_dict()</span>
@@ -951,20 +956,12 @@ chains      bibref, from_code, relation, to_code, source_file, source_line, sour
 </section>
 <section id="cell-2-read-the-project-files" class="level3" data-number="1.9.2">
 <h3 data-number="1.9.2" class="anchored" data-anchor-id="cell-2-read-the-project-files"><span class="header-section-number">1.9.2</span> Cell 2: Read the Project Files</h3>
-<div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> Path(<span class="st">"my_project"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>read <span class="op">=</span> <span class="kw">lambda</span> p: p.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> synesis.load(</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    project_content<span class="op">=</span>read(base <span class="op">/</span> <span class="st">"project.synp"</span>),</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    template_content<span class="op">=</span>read(base <span class="op">/</span> <span class="st">"template.synt"</span>),</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    annotation_contents<span class="op">=</span>{p.name: read(p) <span class="cf">for</span> p <span class="kw">in</span> base.glob(<span class="st">"*.syn"</span>)},</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    ontology_contents<span class="op">=</span>{p.name: read(p) <span class="cf">for</span> p <span class="kw">in</span> base.glob(<span class="st">"*.syno"</span>)},</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    bibliography_content<span class="op">=</span>read(base <span class="op">/</span> <span class="st">"references.bib"</span>),</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Success: </span><span class="sc">{</span>result<span class="sc">.</span>success<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> synesis.read_project(<span class="st">"my_project/project.synp"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(files.get_diagnostics())   <span class="co"># missing or unreadable INCLUDEs, if any</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> files.load()            <span class="co"># same rules as `synesis compile`</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Success: </span><span class="sc">{</span>result<span class="sc">.</span>success<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>synesis.read_project()</code> reads the files exactly as the compiler does: it follows the <code>INCLUDE</code> lines of the <code>.synp</code> (ignoring commented ones), keeps files with the same name in different folders apart (keys are paths relative to the <code>.synp</code>), and reports a missing <code>INCLUDE</code> as an error instead of skipping it. It returns a <code>ProjectFiles</code> object with <code>template_path</code>, <code>template_content</code>, <code>project_content</code>, <code>annotation_contents</code>, <code>ontology_contents</code>, <code>bibliography_contents</code> (<code>None</code> when the project declares no <code>.bib</code>) and <code>includes</code>; <code>files.load()</code> passes them to <code>synesis.load()</code> and merges the reading errors into the result. It also loads <code>INCLUDE DATASET</code> into <code>dataset_index</code>. Prefer it over globbing the folder by hand.</p>
 </section>
 <section id="cell-3-analyse" class="level3" data-number="1.9.3">
 <h3 data-number="1.9.3" class="anchored" data-anchor-id="cell-3-analyse"><span class="header-section-number">1.9.3</span> Cell 3: Analyse</h3>

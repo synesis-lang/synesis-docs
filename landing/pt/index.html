@@ -1,752 +1,945 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synesis — Compile Seu Pensamento</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
-  <style>
-    /* ═══════════════════════════════════════════
-       SYNESIS — Landing Page Enhancements
-       Structural improvements inspired by Redomedia
-    ═══════════════════════════════════════════ */
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synesis: conecte conhecimento e computação</title>
+<meta name="description" content="Synesis é uma linguagem declarativa de mediação epistêmica entre o conhecimento em linguagem natural e os sistemas que o representam, exploram e verificam. Código aberto.">
+<meta property="og:title" content="Synesis: conecte conhecimento e computação">
+<meta property="og:description" content="Linguagem declarativa que transforma conhecimento em linguagem natural em estruturas computacionais rastreáveis, validadas e interoperáveis.">
+<meta property="og:image" content="https://synesis-lang.org/landing/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EE3B24">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://synesis-lang.org/landing/pt/">
+<link rel="alternate" hreflang="pt-BR" href="https://synesis-lang.org/landing/pt/">
+<link rel="alternate" hreflang="en" href="https://synesis-lang.org/landing/">
+<style>
+/* ---------- fontes (hospedadas localmente) ---------- */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../assets/fonts/archivo-wdth-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../assets/fonts/archivo-wdth-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-greek.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-    /* ─── Eco-card: inset highlight (Redomedia pattern) ─── */
-    .eco-card {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 1px 3px rgba(26, 58, 92, 0.04);
-    }
+/* ---------- sistema: concretismo ---------- */
+:root{
+  --red:#EE3B24;           /* campo de marca */
+  --ink:#0B0B0C;
+  --tile:#F6F6F3;          /* branco de leitura */
+  --blue:#1D2BD6;          /* ação e estado, só sobre branco */
+  --rule:2px solid var(--ink);
+  --hair:1px solid color-mix(in oklab,var(--ink) 28%,transparent);
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --disp:"Archivo","Arial Narrow",sans-serif;
+  --read:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--tile)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--read);font-size:1.125rem;line-height:1.6;color:var(--ink);background:var(--tile);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--tile)}
+.on-ink ::selection,.on-ink::selection{background:var(--red);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.on-red :focus-visible,.on-ink :focus-visible{outline-color:var(--tile)}
+a{color:inherit}
+.read a{color:var(--blue);text-underline-offset:3px}
+.read a:hover{background:var(--blue);color:var(--tile)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--pad);top:-4rem;background:var(--ink);color:var(--tile);padding:.6rem 1rem;font:700 .95rem var(--disp);z-index:10}
+.skip:focus{top:.75rem}
 
-    .eco-card:hover {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        var(--shadow-hover);
-    }
+/* tipografia */
+.d{overflow-wrap:break-word;hyphens:auto;font-family:var(--disp);font-stretch:125%;font-weight:800;letter-spacing:-.015em;line-height:.98;text-wrap:balance}
+h2.d{font-size:clamp(2rem,5.2vw,4.25rem)}
+h3.d{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.1;letter-spacing:0}
+.ui{font-family:var(--disp);font-stretch:112%;font-weight:700}
+.read{max-width:62ch}
+.read p+p{margin-top:1em}
+.mono{font-family:var(--mono);font-size:.92rem;line-height:1.7}
 
-    /* ─── Pipeline Frame ("Como Funciona" anchor visual) ─── */
-    .pipeline-frame {
-      max-width: 820px;
-      margin: var(--space-lg) auto 0;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(247, 244, 239, 0.12);
-      border-top: 2px solid rgba(200, 150, 58, 0.5);
-      overflow: hidden;
-    }
+/* seções */
+section{scroll-margin-top:3.6rem;position:relative;padding:clamp(4rem,9vw,8rem) var(--pad)}
+.wrap{max-width:1360px;margin-inline:auto}
+.on-red{background:var(--red)}
+.on-ink{background:var(--ink);color:var(--tile)}
+.on-ink a{color:var(--tile)}
 
-    .pipeline-frame__inner {
-      padding: 2rem 2.5rem 1.75rem;
-    }
+/* grade de 12 colunas */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.75rem,1.6vw,1.5rem)}
 
-    .pipeline-frame__tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(200, 150, 58, 0.7);
-      margin-bottom: 1.5rem;
-    }
+/* ---------- navegação ---------- */
+.nav{position:sticky;top:0;z-index:5;background:var(--red);border-bottom:var(--rule);display:flex;align-items:center;gap:1.5rem;padding:.7rem var(--pad)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:900 1.05rem var(--disp);font-stretch:125%;letter-spacing:.02em}
+.brand svg{width:30px;height:30px;display:block}
+.menu{display:none;position:relative}
+.menu summary{font:700 .88rem var(--disp);font-stretch:112%;border:var(--rule);padding:.4rem .8rem;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu ul{position:absolute;right:0;top:calc(100% + .5rem);background:var(--ink);color:var(--tile);list-style:none;padding:.4rem;min-width:13rem;display:flex;flex-direction:column;gap:0;margin:0}
+.menu a{display:block;color:var(--tile);text-decoration:none;font:600 1rem var(--disp);padding:.7rem .8rem}
+.menu a:hover{background:var(--red);color:var(--ink)}
+.mainnav{margin-left:auto}
+.mainnav ul{list-style:none;padding:0;display:flex;gap:1.4rem;margin-left:0}
+.nav a.l{font:600 .92rem var(--disp);font-stretch:112%;text-decoration:none;padding:.35rem 0;border-bottom:2px solid transparent}
+.nav a.l:hover{border-bottom-color:var(--ink)}
+.nav .btn-s{font:700 .88rem var(--disp);font-stretch:112%;border:var(--rule);padding:.4rem .8rem;text-decoration:none}
+.nav .btn-s:hover{background:var(--ink);color:var(--red)}
+@media (max-width:900px){.mainnav ul li:not(.keep){display:none}.mainnav ul{gap:.75rem}.menu{display:block}}
+@media (max-width:700px){.mainnav{display:none}.menu{margin-left:auto}}
+@media (min-width:701px){.menu{margin-left:.75rem}}
 
-    .pipeline-diagram {
-      width: 100%;
-      overflow: visible;
-    }
+/* ---------- herói: o diagrama ---------- */
+.hero{padding:0;min-height:calc(100svh - 56px);display:flex;flex-direction:column;overflow:hidden}
+.gl{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.gl i{border-left:1px solid rgb(11 11 12/.09)}
+.gl i:first-child{border-left:0}
+.hero-in{position:relative;flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.75rem,1.6vw,1.5rem);align-items:center;padding:clamp(1.2rem,3vh,2.2rem) var(--pad)}
+.hero-copy{grid-column:1/6;display:flex;flex-direction:column;gap:1.5rem;position:relative;z-index:1;background:var(--red)}
+.hero-copy h1{font-size:clamp(2rem,3.5vw,3.3rem);hyphens:manual;overflow-wrap:normal}
+.hero-copy p{font:500 1.12rem/1.55 var(--disp);max-width:42ch}
+.hero-copy p.def{padding-top:.9rem;border-top:2px solid var(--ink)}
+.plate{background:var(--tile);border:var(--rule);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.9rem;max-width:46ch}
+.plate p{max-width:none}
+.hero-copy .act{display:flex;flex-direction:column;gap:.7rem;max-width:22rem;margin-top:.4rem}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.15rem;text-decoration:none;font:800 1.05rem var(--disp);font-stretch:118%;border:var(--rule);transition:background .25s var(--ease),color .25s var(--ease)}
+.btn.main{background:var(--ink);color:var(--tile)}
+.btn.main:hover{background:var(--tile);color:var(--ink)}
+.btn.alt{background:var(--tile);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--tile)}
+.btn .ar{flex:none;transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
 
-    .pipeline-frame__steps-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      border-top: 1px solid rgba(247, 244, 239, 0.1);
-      margin-top: 1.25rem;
-    }
+.diagram{grid-column:6/13;position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch}
+.dg-row{display:grid;gap:0;border:var(--rule);background:var(--tile)}
+.dg-link{position:relative;height:2rem;width:0;border-left:4px solid var(--ink);align-self:center}
+.dg-link::after{content:"";position:absolute;left:-11px;bottom:-3px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid var(--ink)}
+.dg-link.dash{border-left-style:dashed}
+.ac{text-transform:none}
+.dg-cap{font:700 .78rem/1 var(--disp);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .8rem;border-bottom:var(--rule)}
+.dg-cells{display:grid}
+.dg-cells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dg-cells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dg-cells.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dg-cells.c2>*:nth-child(odd){border-left:0}
+.dg-cells.c2>*:nth-child(n+3){border-top:var(--rule)}
+.dg-cells.c1{grid-template-columns:1fr}
+.dg-cells.c1>*{border-left:0;border-top:2px dashed var(--ink)}
+.dg-cells.c1>*:first-child{border-top:0}
+.dg-split,.dg-links2{display:grid;grid-template-columns:1.45fr 1fr;column-gap:.9rem}
+.dg-split{align-items:stretch}
+.dg-split>.dg-row{display:flex;flex-direction:column}
+.dg-split>.dg-formal{align-self:start}
+.dg-split .dg-cells{flex:1;align-content:stretch}
+.dg-split .dg-cells.c2>*{display:flex;flex-direction:column;justify-content:center}
+.dg-links2 .dg-link{justify-self:end;margin-right:1.4rem}
+.dg-cells>*{padding:1rem .95rem;border-left:var(--rule);font:800 clamp(.85rem,1.12vw,1.1rem)/1.1 var(--disp);font-stretch:125%;list-style:none}
+.dg-cells>*:first-child{border-left:0}
+.dg-cells small{display:block;margin-top:.4rem;font:500 .85rem/1.3 var(--disp);font-stretch:100%;text-transform:none}
+.dg-mid{padding:1.05rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.dg-mid b{font:800 clamp(1rem,1.4vw,1.25rem) var(--disp);font-stretch:125%}
+.dg-mid span{font:500 .82rem var(--disp)}
+.dg-core{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+.dg-core .head{padding:1.3rem 1.1rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.dg-core .name{font:900 clamp(2.2rem,4.2vw,3.7rem)/1 var(--disp);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase}
+.dg-core .sub{font:500 .95rem var(--disp);color:var(--tile)}
+.dg-core .dg-cells>*{border-left:2px solid var(--tile);border-top:2px solid var(--tile)}
+.dg-core .dg-cells>*:first-child{border-left:0}
+.dg-formal{border:2px dashed var(--ink);background:var(--tile)}
+.dg-formal .dg-cap{border-bottom:2px dashed var(--ink)}
+.dg-formal .dg-cells>*{font-size:clamp(.95rem,1.25vw,1.12rem);letter-spacing:.02em;padding:.7rem .95rem}
+.dg-formal .dg-cells small{font-size:.85rem;letter-spacing:0}
+@media (max-width:1100px){.hero-copy{grid-column:1/6}.diagram{grid-column:6/13}}
+@media (max-width:900px){
+  .gl{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gl i:nth-child(n+5){display:none}
+  .hero-in{grid-template-columns:1fr;row-gap:2rem;padding-block:1.5rem 2.2rem}
+  .diagram,.hero-copy{grid-column:1/-1}
+  .hero-copy .act{max-width:none}
+  .dg-cells.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dg-cells.c4>*:nth-child(3){border-left:0}
+  .dg-cells.c4>*:nth-child(n+3){border-top:var(--rule)}
+  .dg-cells>*{padding:.7rem .8rem}
+  .dg-link{height:1.5rem}
+  .dg-mid{padding:.7rem .8rem}
+  .dg-core .head{padding:.9rem .8rem .7rem}
+  .dg-core .name{font-size:1.8rem}
+  .hero-copy .act{gap:.5rem}
+  .btn{padding:.8rem 1rem}
+  .dg-core .dg-cells.c3{grid-template-columns:1fr}
+  .dg-core .dg-cells.c3>*{border-left:0;border-top:2px solid var(--tile);font-size:.88rem;padding:.55rem .8rem}
+  .dg-core .dg-cells.c3>*{border-left:0;font-size:.9rem}
+  .dg-split,.dg-links2{grid-template-columns:1fr;row-gap:.9rem}
+  .dg-links2 .dg-link.dash{display:none}
+  .dg-formal .dg-cells.c1{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dg-formal .dg-cells.c1>*{border-top:0;border-left:2px dashed var(--ink)}
+  .dg-formal .dg-cells.c1>*:first-child{border-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dg-row,.dg-link{animation:flow .8s var(--ease) both}
+  .diagram>:nth-child(1){animation-delay:.05s}.diagram>:nth-child(3){animation-delay:.2s}.diagram>:nth-child(5){animation-delay:.35s}.diagram>:nth-child(7){animation-delay:.5s}.diagram>:nth-child(9){animation-delay:.65s}
+  .diagram>.dg-link{animation-delay:.1s}
+  .hero-copy h1,.hero-copy p,.hero-copy .act{animation:flow .8s var(--ease) both}
+  .hero-copy h1{animation-delay:0s}.hero-copy p{animation-delay:.1s}.hero-copy .act{animation-delay:.2s}
+  @keyframes flow{from{clip-path:inset(0 0 100% 0);transform:translateY(.6em)}to{clip-path:inset(0 0 0 0);transform:none}}
+}
 
-    .pipeline-frame__step-label {
-      padding: 0.75rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: rgba(247, 244, 239, 0.45);
-      letter-spacing: 0.04em;
-      border-right: 1px solid rgba(247, 244, 239, 0.08);
-    }
-    .pipeline-frame__step-label:last-child { border-right: none; }
-    .pipeline-frame__step-label span {
-      color: rgba(200, 150, 58, 0.6);
-      margin-right: 0.5em;
-    }
+/* ---------- demonstração curta ---------- */
+.peek{border-top:var(--rule);padding-block:clamp(3rem,6vw,5rem)}
+.peek h2{font-size:clamp(1.8rem,3.8vw,3.1rem);max-width:20ch}
+.flow{list-style:none;padding:0;margin:clamp(1.6rem,3vw,2.4rem) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.2rem)}
+.flow>li{position:relative;border:var(--rule);display:flex;flex-direction:column;min-width:0}
+.flow>li:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(clamp(1.4rem,2.4vw,2.2rem) / -1 - 2px);width:clamp(1.4rem,2.4vw,2.2rem);height:0;border-top:2px solid var(--ink)}
+.flow>li:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 6px);right:calc(clamp(1.4rem,2.4vw,2.2rem) / -1 - 2px);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid var(--ink);transform:translateX(0);z-index:1;margin-right:-2px}
+.flow h3{font:800 .95rem/1 var(--disp);font-stretch:118%;padding:.8rem .95rem;border-bottom:var(--rule)}
+.flow .n{font:900 1.05rem var(--disp);font-stretch:125%;margin-right:.55rem}
+.flow .body{padding:.95rem;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.flow blockquote{font:400 1.4rem/1.4 var(--read);font-style:italic}
+.flow small{font:500 .85rem/1.35 var(--disp)}
+.flow .code{background:#0D1622;color:#C8D6E5}
+.flow .code h3{border-bottom-color:rgb(200 214 229/.22)}
+.flow .code pre{margin:0;font:400 .78rem/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.flow .code small{color:#9AAEC2}
+.flow .code .kw{color:#D67C68;font-weight:700}.flow .code .lb{color:#C48560}.flow .code .st{color:#B58900}.flow .code .op{color:#AEB4BA;font-weight:700}.flow .code .cs{color:#D17AA6}
+.flow .red{background:var(--red)}
+.flow .red svg{display:block;width:100%;height:auto}
+.peek .more{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.peek .more .btn{min-width:18rem}
+.peek .more p{font:500 .9rem/1.4 var(--disp)}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow>li::before,.flow>li::after{display:none!important}}
+@media (max-width:640px){.flow{grid-template-columns:1fr;gap:1.9rem}.flow>li:not(:last-child)::after{display:block!important;top:auto;bottom:-1.9rem;right:auto;left:calc(50% - 1px);width:0;height:1.9rem;border-top:0;border-left:2px solid var(--ink)}.flow>li:not(:last-child)::before{display:block!important;top:auto;bottom:-1.9rem;right:auto;left:calc(50% - 6px);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0;margin:0}.peek .more .btn{min-width:0;width:100%}}
 
-    /* ─── Connector between pipeline frame and step cards ─── */
-    .pipeline-bridge {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      padding: 0 3rem;
-      height: 28px;
-      align-items: flex-start;
-    }
+/* ---------- o desafio ---------- */
+.statement{font-size:clamp(1.8rem,6.4vw,5.2rem)}
+.statement em{font-style:normal;background:var(--red);padding:0 .12em}
+.challenge{border-top:var(--rule)}
+.challenge .g{row-gap:2rem;margin-top:clamp(2rem,5vw,4rem)}
+.challenge .read{grid-column:1/7}
+.challenge .pull{grid-column:8/13;align-self:end;font:800 clamp(1.2rem,2vw,1.7rem)/1.15 var(--disp);font-stretch:118%;border-top:var(--rule);padding-top:1rem}
+@media (max-width:900px){.challenge .read,.challenge .pull{grid-column:1/-1}}
 
-    .pipeline-bridge__line {
-      width: 1px;
-      height: 28px;
-      background: linear-gradient(
-        to bottom,
-        rgba(200, 150, 58, 0.35),
-        rgba(200, 150, 58, 0.08)
-      );
-    }
+/* ---------- a IA interpreta ---------- */
+.ia h2{max-width:18ch}
+.ia .g{margin-top:clamp(2rem,5vw,4rem);row-gap:2.5rem}
+.ia .ia-a,.ia .ia-b{grid-column:span 6;border-top:2px solid var(--tile);padding-top:1.2rem}
+.ia h3{font:800 clamp(1.6rem,3vw,2.6rem)/1 var(--disp);font-stretch:125%;margin-bottom:.9rem}
+.ia .ia-a h3{color:var(--red)}
+.ia p{max-width:48ch}
+.ia .keys{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;gap:.6rem 2rem;font:700 1rem var(--disp);font-stretch:118%;text-transform:lowercase;border-top:2px solid var(--tile);padding-top:1rem}
+@media (max-width:760px){.ia .ia-a,.ia .ia-b{grid-column:1/-1}}
 
-    /* Steps: override to connect visually to the frame above */
-    .steps--pipeline {
-      max-width: 820px;
-      margin: 0 auto;
-      border-top: none;
-    }
+/* ---------- o método mora no template ---------- */
+.method .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.75rem,1.6vw,1.5rem);row-gap:1.4rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.method h2{grid-column:1/9}
+.method .read{grid-column:1/7}
+.status-table{width:100%;border-collapse:collapse;border-top:var(--rule)}
+.status-table th,.status-table td{text-align:left;vertical-align:baseline;padding:1rem .75rem 1rem 0;border-bottom:var(--hair)}
+.status-table tr.dash th,.status-table tr.dash td{border-bottom:2px dashed var(--ink)}
+.status-table tr.grp th{font:700 .8rem/1 var(--disp);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;width:auto;padding:1.6rem 0 .6rem;border-bottom:0}
+.status-table th{font:800 clamp(1.15rem,2.2vw,1.75rem)/1.05 var(--disp);font-stretch:125%;width:38%}
+.status-table td{font-size:1rem;line-height:1.5}
+.method .foot{margin-top:1.5rem;font-size:.98rem;max-width:70ch}
+@media (max-width:760px){.status-table th{width:auto;display:block;padding-bottom:.2rem;border-bottom:0}.status-table tr{display:block;border-bottom:var(--hair);padding:.6rem 0}.status-table td{display:block;padding:.15rem 0;border:0}.status-table tr.dash{border-bottom:2px dashed var(--ink)}.status-table tr.dash th,.status-table tr.dash td{border-bottom:0}.status-table tr.grp{border-bottom:0}.method h2,.method .read{grid-column:1/-1}}
 
-    .steps--pipeline .step {
-      border-top: 2px solid rgba(200, 150, 58, 0.2);
-    }
+/* ---------- como funciona ---------- */
+.method{border-top:var(--rule)}
+.how h2{margin-bottom:clamp(2rem,4vw,3.5rem);max-width:20ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--rule);border-left:var(--rule)}
+.steps li{border-right:var(--rule);border-bottom:var(--rule);padding:1.3rem 1.2rem 1.6rem;display:flex;flex-direction:column;gap:.8rem;min-height:15rem}
+.steps .n{font:900 3.2rem/1 var(--disp);font-stretch:125%}
+.steps h3{font:800 1.25rem/1.1 var(--disp);font-stretch:118%}
+.steps p{font:500 .98rem/1.5 var(--disp)}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.steps li{min-height:0}}
+.outputs{margin-top:clamp(3.5rem,7vw,6rem)}
+.outputs h3.d{font-size:clamp(1.8rem,3.8vw,3.1rem);max-width:18ch}
+.outputs .lead{margin-top:.9rem;max-width:60ch;font:500 1.05rem/1.55 var(--disp)}
+.deck{margin-top:2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem)}
+.deck-note{margin-top:1.1rem;font:500 .9rem/1.4 var(--disp)}
+.card{perspective:1700px;min-width:0}
+.card-in{display:grid;min-height:34rem;height:100%}
+.face{grid-area:1/1;display:flex;flex-direction:column;min-width:0;border:var(--rule);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .85s var(--ease),visibility 0s;overflow:hidden}
+.card .front{transform:rotateY(0)}
+.card .back{transform:rotateY(180deg);visibility:hidden;background:#0D1622;color:#C8D6E5;transition:transform .85s var(--ease),visibility 0s .42s}
+.card.is-back .front{transform:rotateY(-180deg);visibility:hidden;transition:transform .85s var(--ease),visibility 0s .42s}
+.card.is-back .back{transform:rotateY(0);visibility:visible;transition:transform .85s var(--ease),visibility 0s}
+.f-code{background:#0D1622;color:#C8D6E5}
+.f-red{background:var(--red);color:var(--ink)}
+.f-tile{background:var(--tile);color:var(--ink)}
+.f-ink{background:var(--ink);color:var(--tile)}
+.f-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 1.1rem .8rem}
+.f-head h4{font:800 clamp(1.15rem,1.7vw,1.5rem)/1 var(--disp);font-stretch:125%}
+.f-head>span{font:500 .78rem/1.3 var(--mono);white-space:nowrap}
+.f-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 1.1rem 1rem}
+.f-body svg{display:block;width:100%;height:auto;margin:auto 0}
+.card .back .f-head{border-bottom:1px solid rgb(200 214 229/.22)}
+.b-note{padding:.9rem 1.1rem 0;font:500 .95rem/1.5 var(--disp);color:#E4ECF4}
+.card pre{margin:0;padding:.9rem 1.1rem 1rem;font:400 .8rem/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;flex:1}
+.f-code pre{padding-top:.4rem}
+.card-act{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem;border-top:var(--rule);font:800 .9rem/1 var(--disp);font-stretch:118%;transition:background .25s var(--ease),color .25s var(--ease)}
+.card-act svg{flex:none;transition:transform .5s var(--ease)}
+.f-red .card-act:hover,.f-tile .card-act:hover{background:var(--ink);color:var(--tile)}
+.f-code .card-act:hover,.f-ink .card-act:hover,.back .card-act:hover{background:var(--tile);color:var(--ink)}
+.card-act:hover svg{transform:rotate(180deg)}
+.card-act:focus-visible{outline:3px solid var(--blue);outline-offset:-6px}
+.f-red .card-act:focus-visible,.f-ink .card-act:focus-visible,.f-code .card-act:focus-visible,.back .card-act:focus-visible{outline-color:var(--tile)}
+.front{cursor:pointer}
+.front pre,.front table{cursor:auto}
+/* realce oficial (synesis.xml): matizes e categorias oficiais; luminosidade elevada onde o contraste sobre o fundo escuro ficava abaixo de 4,5:1 */
+.card .kw{color:#D67C68;font-weight:700}
+.card .ty{color:#6FB3B6;font-weight:700}
+.card .lb{color:#C48560}
+.card .st{color:#B58900}
+.card .op{color:#AEB4BA;font-weight:700}
+.card .fn{color:#7FA3D9;font-style:italic}
+.card .cs{color:#D17AA6}
+.card .cm{color:#909599;font-style:italic}
+.card .gd{display:block;background:rgb(200 214 229/.08);margin:.3rem -1.1rem;padding:.45rem 1.1rem}
+/* grafo */
+.gsvg text{font-family:var(--disp);font-weight:800;font-stretch:112%}
+/* ficha de tesauro */
+.ficha{display:flex;flex-direction:column;gap:.85rem;flex:1;justify-content:space-between}
+.ficha .term{font:900 clamp(2.2rem,4vw,3.2rem)/.95 var(--disp);font-stretch:125%;letter-spacing:-.02em}
+.ficha dl{display:grid;grid-template-columns:5.6rem 1fr;gap:.55rem .8rem;margin:0}
+.ficha dt{font:800 .8rem/1.4 var(--disp);font-stretch:112%;text-transform:uppercase;letter-spacing:.05em}
+.ficha dd{margin:0;font:500 1.04rem/1.45 var(--disp)}
+.ficha .tree{list-style:none;margin:.2rem 0 0;padding:1rem 0 .4rem;border-top:2px solid var(--ink);font:600 1rem/1.4 var(--disp)}
+.ficha .tree ul{list-style:none;margin:.35rem 0 0;padding-left:1.1rem}
+.ficha .tree li{position:relative;padding:.12rem 0 .12rem .95rem}
+.ficha .tree ul li::before{content:"";position:absolute;left:0;top:.62rem;width:.55rem;height:2px;background:var(--ink)}
+.ficha .tree .you{font-weight:800}
+.ficha .tree .you::after{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--red);margin-left:.5rem}
+/* planilha */
+.sheet{display:flex;flex-direction:column;border:2px solid var(--ink);background:var(--tile);margin:auto 0;padding:.45rem}
+.sheet .tabs{display:flex;flex-wrap:wrap;font:700 .78rem/1 var(--disp);font-stretch:112%}
+.sheet .tabs::after{content:"";flex:1;border-bottom:2px solid var(--ink)}
+.sheet .tabs span{padding:.55rem .75rem;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sheet .tabs span.on{background:var(--ink);color:var(--tile)}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font:500 .82rem/1.45 var(--disp)}
+.sheet th,.sheet td{padding:.75rem .6rem;border-right:1px solid color-mix(in oklab,var(--ink) 22%,var(--tile));border-bottom:1px solid color-mix(in oklab,var(--ink) 22%,var(--tile));text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet th{background:color-mix(in oklab,var(--ink) 8%,var(--tile));font-weight:800;font-stretch:112%}
+.sheet th:first-child,.sheet td:first-child{width:2.2rem;text-align:center;background:color-mix(in oklab,var(--ink) 8%,var(--tile));font-weight:700}
+.sheet tr:last-child td{border-bottom:0}
+.cols{list-style:none;margin:.6rem 0 0;padding:0;font:400 .8rem/1.6 var(--mono);color:#C8D6E5}
+.cols li{padding:.55rem 0;border-bottom:1px solid rgb(200 214 229/.18)}
+.cols li:last-child{border-bottom:0}
+.cols b{display:block;color:#D67C68;font-weight:700;margin-bottom:.15rem}
+/* json */
+.jsvg text{font-family:var(--mono);font-weight:500}
+/* alpaca */
+.alp{display:flex;flex-direction:column;gap:0;margin:auto 0}
+.alp div{border:2px solid var(--ink);padding:.7rem .85rem;background:var(--red)}
+.alp div+div{border-top:0}
+.alp b{display:block;font:800 .74rem/1 var(--disp);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.alp p{font:500 .95rem/1.4 var(--mono);margin:0}
+.alp .o{background:var(--ink);color:var(--tile)}
+@media (prefers-reduced-motion:reduce){.face,.card-act svg{transition:none}}
+@media (max-width:1000px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.deck{grid-template-columns:1fr}.card-in{min-height:31rem}}
 
-    .steps--pipeline .step:hover {
-      border-top-color: rgba(200, 150, 58, 0.5);
-    }
+/* ---------- agentes ---------- */
+.agents h2{max-width:22ch}
+.agtag{margin-top:1.1rem;font:800 clamp(1.1rem,2vw,1.6rem)/1.15 var(--disp);font-stretch:118%;color:var(--red)}
+.agents .g{margin-top:clamp(2rem,4vw,3.5rem);row-gap:2.5rem}
+.agents .lede{grid-column:1/7;max-width:52ch}
+.agents ul.facts{grid-column:7/13;list-style:none;padding:0;border-top:2px solid var(--tile)}
+.agents ul.facts li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid #3a3a3d;font-size:1rem;line-height:1.45}
+.agents ul.facts b.p{font-family:var(--disp);font-stretch:118%;font-size:1rem}
+.agents ul.facts b{font:800 .95rem/1.2 var(--mono);color:var(--red);font-weight:700;overflow-wrap:anywhere}
+@media (max-width:900px){.agents .lede,.agents ul.facts{grid-column:1/-1}.agents ul.facts li{grid-template-columns:1fr;gap:.2rem}}
 
-    /* ─── Explorer Spotlight (image → 3 feature cards) ─── */
-    .explorer-spotlight {
-      margin-top: var(--space-lg);
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--color-paper-tint);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: #fff;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 4px 24px rgba(26, 58, 92, 0.08);
-      transition: box-shadow 0.3s ease;
-    }
+/* ---------- portfólio ---------- */
+.work h2{max-width:20ch}
+.work .sub{margin-top:1rem;max-width:58ch}
+.panels{margin-top:clamp(2rem,4vw,3.5rem);border-top:var(--rule)}
+.panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.75rem,1.6vw,1.5rem);align-items:baseline;padding:1.6rem 0;border-bottom:var(--rule);text-decoration:none;position:relative}
+.panel .inst{grid-column:1/3;font:700 1rem var(--disp);font-stretch:118%}
+.panel .name{grid-column:3/9;font:900 clamp(1.7rem,4.2vw,3.4rem)/1 var(--disp);font-stretch:125%}
+.panel .what{grid-column:9/12;font-size:1rem;line-height:1.45}
+.panel .go{grid-column:12/13;justify-self:end;width:30px;height:15px;transition:transform .25s var(--ease)}
+.panel:hover{background:var(--red)}
+.panel:hover .go{transform:translateX(6px)}
+.panel:focus-visible{outline-offset:-3px}
+@media (max-width:900px){.panel{grid-template-columns:1fr auto;row-gap:.4rem}.panel .inst,.panel .name,.panel .what{grid-column:1/2}.panel .go{grid-column:2/3;grid-row:2}}
+/* ---------- ecossistema + arquitetura ---------- */
+.eco{background:var(--tile)}
+.eco .g{row-gap:3rem}
+.eco .files{grid-column:1/6}
+.eco .mods{grid-column:7/13}
+.eco h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-bottom:1.4rem}
+.files dl{border-top:var(--rule)}
+.files .row{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:var(--hair);align-items:baseline}
+.files dt{font:700 1.15rem var(--mono);color:var(--blue)}
+.files dd{font-size:1rem;line-height:1.45}
+.mods ul{list-style:none;padding:0;border-top:var(--rule)}
+.mods li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.85rem 0;border-bottom:var(--hair);align-items:baseline}
+.mods b{font:800 1.1rem var(--disp);font-stretch:118%}
+.mods p{grid-column:1/-1;font-size:.98rem;line-height:1.45}
+@media (max-width:900px){.eco .files,.eco .mods{grid-column:1/-1}}
 
-    .explorer-spotlight:hover {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 8px 40px rgba(26, 58, 92, 0.14);
-    }
+/* ---------- limites ---------- */
+.limits{background:var(--tile);border-top:var(--rule)}
+.limits .g{row-gap:1.5rem}
+.limits h2{grid-column:1/8;font-size:clamp(1.8rem,3.8vw,3.2rem)}
+.limits .read{grid-column:1/7}
+.limits ul{grid-column:8/13;grid-row:1/3;list-style:none;padding:0;align-self:start}
+.limits li{padding:.7rem 0;border-bottom:var(--hair);font:600 1rem/1.35 var(--disp);font-stretch:108%}
+@media (max-width:900px){.limits h2,.limits .read,.limits ul{grid-column:1/-1;grid-row:auto}}
 
-    .explorer-spotlight__header {
-      padding: 2rem 2.5rem 1.5rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-    }
-
-    .explorer-spotlight__icon {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
-    .explorer-spotlight__icon svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .explorer-spotlight__text { flex: 1; }
-
-    .explorer-spotlight__title {
-      font-family: var(--font-serif);
-      font-optical-sizing: auto;
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .explorer-spotlight__body {
-      font-family: var(--font-sans);
-      font-size: 0.9375rem;
-      line-height: 1.65;
-      color: var(--color-ref-mid);
-      max-width: 640px;
-    }
-
-    .explorer-spotlight__body code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      color: var(--color-navy);
-      background: rgba(26, 58, 92, 0.06);
-      padding: 0.1em 0.35em;
-      border-radius: 3px;
-    }
-
-    .explorer-spotlight__screenshot {
-      border-top: 1px solid var(--color-paper-tint);
-      line-height: 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .explorer-spotlight__screenshot img {
-      width: 100%;
-      display: block;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .explorer-spotlight:hover .explorer-spotlight__screenshot img {
-      transform: scale(1.015);
-    }
-
-    /* The "unfolding" — three feature cards below the image */
-    .explorer-spotlight__features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 2px solid rgba(26, 58, 92, 0.07);
-    }
-
-    .explorer-feature {
-      padding: 1.5rem 2rem;
-      background: rgba(26, 58, 92, 0.02);
-      border-right: 1px solid var(--color-paper-tint);
-      position: relative;
-      transition: background 0.25s ease;
-    }
-
-    .explorer-feature:last-child { border-right: none; }
-
-    .explorer-feature:hover {
-      background: rgba(26, 58, 92, 0.045);
-    }
-
-    /* Amber top accent appears on hover, connecting visually back to the image */
-    .explorer-feature::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--color-amber);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .explorer-feature:hover::before { opacity: 1; }
-
-    .explorer-feature__number {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--color-amber);
-      margin-bottom: 0.6rem;
-    }
-
-    .explorer-feature__title {
-      font-family: var(--font-serif);
-      font-optical-sizing: auto;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .explorer-feature__body {
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      line-height: 1.6;
-      color: var(--color-ref-mid);
-    }
-
-    /* ─── Eco-grid: tier separation ─────────────── */
-    .eco-grid--secondary {
-      margin-top: 1.5rem;
-    }
-
-    /* ─── Responsive ─────────────────────────────── */
-    @media (max-width: 820px) {
-      .pipeline-frame__inner { padding: 1.5rem; }
-      .pipeline-frame__steps-row { display: none; }
-      .pipeline-bridge { display: none; }
-
-      .explorer-spotlight__header {
-        padding: 1.5rem;
-        flex-direction: column;
-      }
-
-      .explorer-spotlight__features {
-        grid-template-columns: 1fr;
-      }
-
-      .explorer-feature {
-        border-right: none;
-        border-bottom: 1px solid var(--color-paper-tint);
-      }
-
-      .explorer-feature:last-child { border-bottom: none; }
-    }
-
-    @media (max-width: 480px) {
-      .pipeline-frame { display: none; }
-    }
-  </style>
+/* ---------- fecho ---------- */
+.close{padding-bottom:clamp(3rem,6vw,5rem)}
+.close h2{font-size:clamp(1.9rem,8vw,6rem);max-width:12ch}
+.close p{margin-top:1.2rem;max-width:56ch;font:500 1.1rem/1.5 var(--disp)}
+.close .acts{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.close .btn{min-width:15rem}
+footer{background:var(--ink);color:var(--tile);padding:2.2rem var(--pad) 2.6rem;font:500 .95rem/1.6 var(--disp)}
+footer .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.75rem,1.6vw,1.5rem);row-gap:1.2rem}
+footer .gk{grid-column:1/5;font:400 1.6rem/1.1 var(--read);color:var(--red)}
+footer .gk small{display:block;font:500 .85rem var(--disp);color:var(--tile);margin-top:.3rem}
+footer .nav2{grid-column:5/9;display:flex;flex-direction:column}
+footer .lic{grid-column:9/13}
+footer a{color:var(--tile);text-underline-offset:3px}
+footer a:hover{color:var(--red)}
+@media (max-width:900px){footer .gk,footer .nav2,footer .lic{grid-column:1/-1}}
+</style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="./" class="nav__logo" aria-label="Synesis início">
-        <svg class="nav__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="8" cy="8"  r="3" fill="#1A3A5C"/>
-          <circle cx="8" cy="24" r="3" fill="#1A3A5C"/>
-          <circle cx="24" cy="16" r="3" fill="#C8963A"/>
-          <line x1="11" y1="9.5"  x2="21" y2="14.5" stroke="#1A3A5C" stroke-width="1.5"/>
-          <line x1="11" y1="22.5" x2="21" y2="17.5" stroke="#1A3A5C" stroke-width="1.5"/>
-        </svg>
-        <span class="nav__logo-wordmark"><span class="nav__logo-s">S</span>YNESIS</span>
+<header class="nav on-red">
+  <a class="brand" href="#topo" aria-label="Synesis, início">
+    <!-- logomarca provisória: colchetes e núcleo (fonte | mediação | sistema). Substituir pela versão gerada. -->
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0B0B0C" d="M15 2H2V30H15V24.5H7.5V7.5H15Z"/><path fill="#0B0B0C" d="M17 2H30V30H17V24.5H24.5V7.5H17Z"/><rect x="12" y="12" width="8" height="8" fill="#F6F6F3"/></svg>
+    SYNESIS
+  </a>
+  <nav aria-label="Principal" class="mainnav">
+    <ul>
+      <li><a class="l" href="#aplicacoes">Aplicações</a></li>
+      <li><a class="l" href="#metodo">Método</a></li>
+      <li><a class="l" href="#como">Como funciona</a></li>
+      <li><a class="l" href="#agentes">Agentes</a></li>
+      <li><a class="l" href="#ecossistema">Ecossistema</a></li>
+      <li class="keep"><a class="btn-s" href="../../pt/">Documentação</a></li>
+      <li class="keep"><a class="l" href="../" lang="en" hreflang="en">EN</a></li>
+    </ul>
+  </nav>
+  <details class="menu"><summary>Menu</summary><ul>
+    <li><a href="#aplicacoes">Aplicações</a></li><li><a href="#metodo">Método</a></li><li><a href="#como">Como funciona</a></li><li><a href="#agentes">Agentes</a></li><li><a href="#ecossistema">Ecossistema</a></li>
+    <li><a href="../../pt/">Documentação</a></li><li><a href="../" lang="en" hreflang="en">English</a></li>
+  </ul></details>
+</header>
+
+<main id="conteudo">
+<!-- ================= HERÓI ================= -->
+<section class="hero on-red" id="topo" aria-labelledby="h1">
+  <div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1 id="h1" class="d">Conecte conhecimento e computação.</h1>
+      <div class="plate">
+        <p>Organize evidências, interpretações e relações em uma base rastreável. A Synesis verifica as regras do seu projeto e gera estruturas para análise, grafos e aplicações de IA.</p>
+        <p class="def">Synesis é uma linguagem declarativa para o conhecimento produzido por pessoas ou por IA.</p>
+      </div>
+      <div class="act">
+        <a class="btn main" href="../../pt/tutorials/getting-started.html">Comece agora <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn alt" href="https://github.com/synesis-lang">GitHub <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </div>
+
+    <figure class="diagram" aria-label="Arquitetura: fontes de conhecimento, interpretação e extração, camada Synesis de representação, validação e integração, sistemas de destino e formalização">
+      <div class="dg-row">
+        <div class="dg-cap">fontes de conhecimento</div>
+        <ul class="dg-cells c4" style="padding:0;margin:0">
+          <li>Entrevistas</li><li>Documentos</li><li>Artigos</li><li>Registros</li>
+        </ul>
+      </div>
+      <div class="dg-link" aria-hidden="true"></div>
+      <div class="dg-row dg-mid"><b>Interpretação e extração</b><span>especialistas · LLMs · agentes</span></div>
+      <div class="dg-link" aria-hidden="true"></div>
+      <div class="dg-row dg-core">
+        <div class="head"><span class="name">Synesis</span><span class="sub">camada de mediação epistêmica</span></div>
+        <ul class="dg-cells c3" style="padding:0;margin:0">
+          <li>Representação</li><li>Validação</li><li>Integração</li>
+        </ul>
+      </div>
+      <div class="dg-links2" aria-hidden="true"><span class="dg-link"></span><span class="dg-link dash"></span></div>
+      <div class="dg-split">
+        <div class="dg-row">
+          <div class="dg-cap">sistemas de destino</div>
+          <ul class="dg-cells c2" style="padding:0;margin:0">
+            <li>Grafos<small lang="en">knowledge graphs</small></li><li>Ontologias<small>SKOS e vocabulários</small></li><li><span style="white-space:nowrap">Agentes <span class="ac">IA</span></span><small>MCP · GraphRAG</small></li><li>Data science<small>análise e ajuste fino</small></li>
+          </ul>
+        </div>
+        <div class="dg-row dg-formal">
+          <div class="dg-cap">formalização e raciocínio</div>
+          <ul class="dg-cells c1" style="padding:0;margin:0">
+            <li><span class="ac">OWL</span><small>ontologias formais</small></li><li><span class="ac">CNA</span><small lang="en">coincidence analysis</small></li><li><span class="ac">ESA</span><small lang="en">event structure analysis</small></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= DEMONSTRAÇÃO CURTA ================= -->
+<section class="peek" id="exemplo" aria-labelledby="t-peek">
+  <div class="wrap">
+    <h2 id="t-peek" class="d">Do trecho à saída rastreável.</h2>
+    <ol class="flow">
+      <li>
+        <h3><span class="n" aria-hidden="true">1</span>Trecho</h3>
+        <div class="body"><blockquote>“O custo inicial é proibitivo para nossa escala de operação.”</blockquote><small>Entrevista fictícia</small></div>
+      </li>
+      <li class="code">
+        <h3><span class="n" aria-hidden="true">2</span>Anotação</h3>
+        <div class="body"><pre><span class="lb">quote:</span> <span class="st">"O custo inicial é proibitivo…"</span>
+<span class="lb">code:</span> custo, adocao_de_ia
+<span class="lb">chain:</span> custo <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> adocao_de_ia</pre></div>
+      </li>
+      <li class="red">
+        <h3><span class="n" aria-hidden="true">3</span>Relação</h3>
+        <div class="body"><svg viewBox="0 0 260 150" role="img" aria-label="custo inibe adoção de IA" focusable="false"><g stroke="#0B0B0C" stroke-opacity=".16"><path d="M0 30H260M0 75H260M0 120H260M65 0V150M130 0V150M195 0V150"/></g><rect x="6" y="52" width="72" height="46" fill="#0B0B0C"/><rect x="148" y="52" width="106" height="46" fill="#0B0B0C"/><path d="M78 75H130" stroke="#0B0B0C" stroke-width="8"/><path d="M148 75L128 63V87Z" fill="#0B0B0C"/><rect x="76" y="24" width="68" height="26" fill="#F6F6F3" stroke="#0B0B0C" stroke-width="2"/><g font-family="Archivo,sans-serif" font-weight="800" text-anchor="middle"><text x="110" y="42" font-size="13" fill="#0B0B0C">INIBE</text><text x="42" y="80" font-size="13" fill="#F6F6F3">custo</text><text x="201" y="80" font-size="12.5" fill="#F6F6F3">adocao_de_ia</text></g></svg></div>
+      </li>
+      <li class="code">
+        <h3><span class="n" aria-hidden="true">4</span>Saída rastreável</h3>
+        <div class="body"><pre>{ <span class="lb">"from"</span>: <span class="st">"custo"</span>,
+  <span class="lb">"relation"</span>: <span class="cs">"INIBE"</span>,
+  <span class="lb">"to"</span>: <span class="st">"adocao_de_ia"</span>,
+  <span class="lb">"location"</span>: {
+    <span class="lb">"file"</span>: <span class="st">"annotations.syn"</span>,
+    <span class="lb">"line"</span>: 8 } }</pre><small>Cada relação aponta para o arquivo e a linha de origem (aqui, a linha da relação).</small></div>
+      </li>
+    </ol>
+    <div class="more">
+      <a class="btn alt" href="#saidas">Explore o exemplo completo <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <p>Exemplo ilustrativo; a saída é um recorte real de um projeto compilado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APLICAÇÕES / PORTFÓLIO ================= -->
+<section class="work" id="aplicacoes" aria-labelledby="t-work">
+  <div class="wrap">
+    <h2 id="t-work" class="d">Aplicada em projetos de pesquisa de três universidades.</h2>
+    <p class="sub read">Painéis públicos construídos sobre bases Synesis, com a trilha de cada afirmação até a fonte. Abra um e navegue pelos conceitos.</p>
+    <div class="panels">
+      <a class="panel" href="https://face85-web.srv1940185.hstgr.cloud">
+        <span class="inst">UFMG</span><span class="name">Face85</span>
+        <span class="what">Base de conhecimento do projeto Face85, da FACE/UFMG.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </a>
-      <ul class="nav__links">
-        <li><a href="#por-que">Por que Synesis</a></li>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#ecossistema">Ecossistema</a></li>
-        <li><a href="../../pt/" class="nav__link--docs">Documentação →</a></li>
-        <li><a href="../" style="font-size:0.8rem; color: var(--color-ref-mid);">EN</a></li>
+      <a class="panel" href="https://onto-dash.daurora.inf.ufg.br/">
+        <span class="inst">UFG</span><span class="name">Fraudes digitais</span>
+        <span class="what">Literatura sobre phishing e fraudes digitais, organizada em conceitos e relações.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      <a class="panel" href="https://social-acceptance.srv1940185.hstgr.cloud">
+        <span class="inst">USP</span><span class="name">Social Acceptance</span>
+        <span class="what">Aceitação social de tecnologias de transição energética, com evidência empírica.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= O DESAFIO ================= -->
+<section class="challenge" id="desafio" aria-labelledby="t-desafio">
+  <div class="wrap">
+    <h2 id="t-desafio" class="d statement">Nunca produzimos tanto conhecimento. Precisamos de melhores formas de <em>estruturá-lo</em>.</h2>
+    <div class="g">
+      <div class="read">
+        <p>Artigos científicos, legislações, documentos técnicos e registros históricos formam um vasto patrimônio, quase todo em linguagem natural. A inteligência artificial ampliou nossa capacidade de acessá-lo, interpretá-lo e produzi-lo.</p>
+        <p>Continuam em aberto: preservar a relação com as fontes, explicitar estruturas conceituais, estabelecer relações semânticas e integrar conhecimentos produzidos em contextos diferentes. Não basta recuperar informação. É preciso estruturá-la de modo que possa ser examinada, revisada, compartilhada e reutilizada.</p>
+      </div>
+      <p class="pull">Em vez de prender o conhecimento a uma plataforma, a Synesis o representa numa estrutura independente, declarativa e configurável.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= O MÉTODO MORA NO TEMPLATE ================= -->
+<section class="method" id="metodo" aria-labelledby="t-metodo">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="t-metodo" class="d">O método mora no template, não na linguagem.</h2>
+      <div class="read">
+        <p>A Synesis não impõe uma teoria, uma metodologia ou uma ontologia. Cada projeto declara em seu template os campos, as relações, as restrições e as diretrizes de interpretação que o seu método exige. O núcleo permanece o mesmo; muda o que se declara.</p>
+        <p>Os templates articulam estrutura, restrições e diretrizes interpretativas: operacionalizam o método para estruturar conhecimento, sem substituí-lo. É essa combinação, validada por um compilador, que distingue a Synesis de prompts avulsos, esquemas JSON ou ontologias usados isoladamente. Ela convive com eles.</p>
+      </div>
+    </div>
+    <table class="status-table" role="table">
+      <caption class="sr">Métodos e formatos</caption>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader">Análise qualitativa clássica</th><td role="cell">Do início ao fim: fontes, codificação, relações entre conceitos e ontologia. A Teoria Fundamentada e outras tradições qualitativas se praticam definindo no template os campos, as relações e as diretrizes.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Formatos de saída</th><td role="cell">Excel, CSV, JSON, Alpaca e Alpaca enriquecido, para análise, ciência de dados e ajuste fino de modelos de linguagem.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Vocabulários <span class="ac">SKOS</span></th><td role="cell">Exportação de vocabulários controlados para sistemas de organização do conhecimento.</td></tr>
+        <tr class="grp" role="row"><th scope="colgroup" colspan="2" role="columnheader">Formalização e raciocínio</th></tr>
+        <tr class="dash" role="row"><th scope="row" role="rowheader"><span class="ac">CNA</span></th><td role="cell">Coincidence Analysis: condições que, combinadas, explicam um resultado em um conjunto de casos.</td></tr>
+        <tr class="dash" role="row"><th scope="row" role="rowheader"><span class="ac">ESA</span></th><td role="cell">Event Structure Analysis: a estrutura dos eventos e a dependência entre eles.</td></tr>
+        <tr class="dash" role="row"><th scope="row" role="rowheader"><span class="ac">OWL</span></th><td role="cell">Web Ontology Language: a linguagem de ontologias formais da web semântica.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= A IA INTERPRETA ================= -->
+<section class="ia on-ink" id="ia" aria-labelledby="t-ia">
+  <div class="wrap">
+    <h2 id="t-ia" class="d">A inteligência artificial interpreta. A Synesis estrutura e valida.</h2>
+    <div class="g">
+      <div class="ia-a">
+        <h3>Interpretar</h3>
+        <p>Modelos de linguagem extraem e interpretam muito bem, mas suas respostas não são, por si mesmas, representações persistentes, padronizadas ou verificáveis. Especialistas, modelos e agentes podem produzir a interpretação, juntos ou separados.</p>
+      </div>
+      <div class="ia-b">
+        <h3>Estruturar e validar</h3>
+        <p>Você define de antemão as estruturas e as diretrizes. O synesis-coder as transforma em instruções para o modelo, e o compilador verifica o resultado contra as regras declaradas. O que sai pode ser inspecionado, corrigido, versionado e reutilizado.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="how" id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <h2 id="t-como" class="d">Da linguagem natural ao conhecimento computacional.</h2>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><h3>Defina a estrutura</h3><p>Categorias, tipos de relação, campos, restrições e diretrizes. Cada domínio define o seu modelo de representação.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Estruture o conhecimento</h3><p>Transforme conteúdos em representações explícitas, preservando fontes e contextos. Especialistas, modelos de IA, ou ambos.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Compile e valide</h3><p>O compilador verifica a conformidade estrutural, a integridade referencial e as restrições do projeto antes que as falhas se propaguem.</p></li>
+      <li><span class="n" aria-hidden="true">4</span><h3>Integre e explore</h3><p>Grafos, ontologias, agentes de IA, ambientes analíticos e aplicações. Uma base de conhecimento, várias formas de explorá-la.</p></li>
+    </ol>
+    <div class="outputs" id="saidas">
+      <h3 class="d">Uma anotação. Várias saídas.</h3>
+      <p class="lead">Cada cartão vira. A frente ilustra a saída; o verso explica e traz um recorte real, compilado de um projeto de exemplo.</p>
+      <div class="deck">
+      <article class="card" id="card-0">
+        <div class="card-in">
+          <div class="face front f-code" id="front-0">
+            <div class="f-head"><h4>Item anotado</h4><span>annotations.syn</span></div>
+            <div class="f-body">
+<pre tabindex="0"><span class="kw">ITEM</span> <span class="fn">@entrevista_joao2026</span>
+    <span class="lb">quote:</span> <span class="st">"O custo inicial é proibitivo para nossa escala de operação"</span>
+    <span class="lb">memo:</span> O entrevistado apresenta uma barreira econômica à adoção de IA
+    <span class="lb">code:</span> custo, adocao_de_ia
+    <span class="lb">chain:</span> custo <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> adocao_de_ia
+<span class="kw">END</span> <span class="kw">ITEM</span>
+
+<span class="kw">ITEM</span> <span class="fn">@entrevista_maria2026</span>
+    <span class="lb">quote:</span> <span class="st">"Se fosse mais barato, a gente testaria. A tecnologia parece boa"</span>
+    <span class="lb">memo:</span> Reconhece a utilidade, mas o custo limita a decisão
+    <span class="lb">code:</span> custo, utilidade_percebida
+    <span class="lb">chain:</span> custo <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> adocao_de_ia
+    <span class="lb">chain:</span> utilidade_percebida <span class="op">-&gt;</span> <span class="cs">FAVORECE</span> <span class="op">-&gt;</span> adocao_de_ia
+<span class="kw">END</span> <span class="kw">ITEM</span></pre>
+            </div>
+            <button type="button" class="card-act" aria-label="Ver o template, virar cartão: Item anotado e template"><span>Ver o template</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-0" aria-hidden="true" inert>
+            <div class="f-head"><h4>Template com <span class="ac">GUIDELINES</span></h4><span>analise.synt</span></div>
+            <p class="b-note">O template declara os campos, os tipos e as instruções de preenchimento (GUIDELINES) para quem anota, pessoa ou IA.</p>
+<pre tabindex="0"><span class="kw">ITEM</span> <span class="kw">FIELDS</span>
+    <span class="kw">REQUIRED</span> quote, memo, code
+    <span class="kw">OPTIONAL</span> chain
+<span class="kw">END</span> <span class="kw">ITEM</span> <span class="kw">FIELDS</span>
+
+<span class="kw">FIELD</span> quote <span class="kw">TYPE</span> <span class="ty">QUOTATION</span>
+    <span class="kw">SCOPE</span> <span class="kw">ITEM</span>
+    <span class="kw">DESCRIPTION</span> Citação literal extraída da fonte<span class="gd">    <span class="kw">GUIDELINES</span>
+        Copie de uma a três frases, exatamente como aparecem na fonte.
+        Não corrija nem resuma.
+    <span class="kw">END</span> <span class="kw">GUIDELINES</span></span><span class="kw">END</span> <span class="kw">FIELD</span>
+
+<span class="cm"># memo, code e chain seguem o mesmo molde</span></pre>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: Item anotado e template"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="card-1">
+        <div class="card-in">
+          <div class="face front f-red" id="front-1">
+            <div class="f-head"><h4>Grafo</h4><span>synesis-graph</span></div>
+            <div class="f-body">
+<svg class="gsvg" viewBox="0 0 400 340" role="img" aria-label="Grafo: custo inibe adoção de IA, com duas evidências; utilidade percebida favorece adoção de IA, com uma" focusable="false">
+              <g stroke="#0B0B0C" stroke-opacity=".16" stroke-width="1"><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M40 0V340M80 0V340M120 0V340M160 0V340M200 0V340M240 0V340M280 0V340M320 0V340M360 0V340"/></g>
+              <g stroke="#0B0B0C" fill="none"><path d="M95 76 L143 217" stroke-width="9"/><path d="M295 76 L253.5 225" stroke-width="4.5"/></g>
+              <g fill="#0B0B0C"><path d="M150 238 L132.6 220.5 L153.4 213.5Z"/><path d="M250 238 L248 222.9 L259.6 226.1Z"/></g>
+              <g fill="#0B0B0C"><rect x="20" y="20" width="150" height="56"/><rect x="205" y="20" width="175" height="56"/><rect x="105" y="240" width="190" height="76"/></g>
+              <g fill="#F6F6F3" font-size="17" text-anchor="middle"><text x="95" y="55">custo</text><text x="292" y="55" font-size="15">utilidade_percebida</text><text x="200" y="285">adocao_de_ia</text></g>
+              <g stroke="#0B0B0C" stroke-width="2" fill="#F6F6F3"><rect x="12" y="168" width="104" height="30"/><rect x="278" y="168" width="118" height="30"/></g>
+              <g font-size="14" fill="#0B0B0C" text-anchor="middle"><text x="64" y="188" font-size="14">INIBE ×2</text><text x="337" y="188" font-size="14">FAVORECE ×1</text></g>
+            </svg>
+            </div>
+            <button type="button" class="card-act" aria-label="Como é por dentro, virar cartão: Grafo"><span>Como é por dentro</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-1" aria-hidden="true" inert>
+            <div class="f-head"><h4>Grafo</h4><span>synesis-graph</span></div>
+            <p class="b-note">Cada relação anotada vira uma aresta que guarda a trilha até a anotação de origem. O grafo vive em um banco de grafos, para consulta e análise de redes.</p>
+            <pre tabindex="0"><span class="fn">custo</span> <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> <span class="fn">adocao_de_ia</span>
+    evidências: 2 (joao2026, maria2026)
+
+<span class="fn">utilidade_percebida</span> <span class="op">-&gt;</span> <span class="cs">FAVORECE</span> <span class="op">-&gt;</span> <span class="fn">adocao_de_ia</span>
+    evidências: 1 (maria2026)
+
+<span class="cm"># derivado do exemplo; desenho ilustrativo</span></pre>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: Grafo"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="card-2">
+        <div class="card-in">
+          <div class="face front f-tile" id="front-2">
+            <div class="f-head"><h4>Ficha de tesauro</h4><span>SKOS</span></div>
+            <div class="f-body">
+<div class="ficha">
+                <div class="term">Custo</div>
+                <dl>
+                  <dt>Usado para</dt><dd>preço · investimento inicial</dd>
+                  <dt>Definição</dt><dd>Fatores econômicos ligados ao preço e ao investimento necessário</dd>
+                  <dt>Termo geral</dt><dd>Fatores de adoção</dd>
+                </dl>
+                <ul class="tree" aria-label="Posição na hierarquia">
+                  <li>Fatores de adoção
+                    <ul><li class="you">Custo</li><li>Facilidade de uso</li><li>Utilidade percebida</li></ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="card-act" aria-label="Ver o arquivo, virar cartão: Ficha de tesauro"><span>Ver o arquivo</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-2" aria-hidden="true" inert>
+            <div class="f-head"><h4>SKOS em Turtle</h4><span>vocabulario.ttl</span></div>
+            <p class="b-note">A ontologia do projeto sai como vocabulário SKOS: rótulos preferidos e alternativos, definição e hierarquia, prontos para ferramentas de vocabulário.</p>
+            <pre tabindex="0"><span class="fn">&lt;…/concept/custo&gt;</span>
+    <span class="lb">a</span> skos:Concept ;
+    <span class="lb">skos:prefLabel</span> <span class="st">"Custo"@pt-BR</span> ;
+    <span class="lb">skos:altLabel</span> <span class="st">"investimento inicial"@pt-BR</span> ,
+        <span class="st">"preço"@pt-BR</span> ;
+    <span class="lb">skos:definition</span> <span class="st">"Fatores econômicos ligados ao preço
+        e ao investimento necessário"@pt-BR</span> ;
+    <span class="lb">skos:broader</span> <span class="fn">&lt;…/concept/fatores_de_adocao&gt;</span> .
+
+<span class="cm"># recorte de vocabulario.ttl (IRIs abreviados)</span></pre>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: Ficha de tesauro"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="card-3">
+        <div class="card-in">
+          <div class="face front f-tile" id="front-3">
+            <div class="f-head"><h4>Planilha</h4><span>Excel</span></div>
+            <div class="f-body">
+<div class="sheet" role="group" aria-label="Planilha Excel com a aba items">
+                <div class="tabs" aria-hidden="true"><span class="on">items</span><span>chains</span><span>ontologies</span><span>code_frequency</span></div>
+                <table>
+                  <thead><tr><th></th><th>bibref</th><th>quote</th><th>memo</th><th>code</th></tr></thead>
+                  <tbody>
+                    <tr><td>2</td><td>@entrevista_joao2026</td><td>"O custo inicial é proibitivo para nossa escala de operação"</td><td>O entrevistado apresenta uma barreira econômica à adoção de IA</td><td>custo;adocao_de_ia</td></tr>
+                    <tr><td>3</td><td>@entrevista_joao2026</td><td>"Parece muito complexo, não temos gente que saiba fazer"</td><td>A falta de capacitação técnica aparece como obstáculo</td><td>facilidade_de_uso</td></tr>
+                    <tr><td>4</td><td>@entrevista_maria2026</td><td>"Se fosse mais barato, a gente testaria. A tecnologia parece boa"</td><td>Reconhece a utilidade, mas o custo limita a decisão</td><td>custo;utilidade_percebida</td></tr>
+                    <tr aria-hidden="true"><td>5</td><td></td><td></td><td></td><td></td></tr>
+                    <tr aria-hidden="true"><td>6</td><td></td><td></td><td></td><td></td></tr>
+                    <tr aria-hidden="true"><td>7</td><td></td><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <button type="button" class="card-act" aria-label="Ver as abas, virar cartão: Planilha Excel"><span>Ver as abas</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-3" aria-hidden="true" inert>
+            <div class="f-head"><h4>Excel</h4><span>analise.xlsx</span></div>
+            <p class="b-note">Cada resultado vira uma aba. Os caminhos de origem (arquivo e linha) acompanham cada linha, para conferir na fonte.</p>
+            <ul class="cols" style="padding:.9rem 1.1rem 1rem;flex:1">
+              <li><b>items</b><span>bibref · quote · memo · code · chain · source_file · source_line</span></li>
+              <li><b>chains</b><span>bibref · from_code · relation · to_code · source_file · source_line</span></li>
+              <li><b>ontologies</b><span>code · descricao · grupo · source_file · source_line</span></li>
+              <li><b>code_frequency</b><span>concept · usage_count · sources</span></li>
+            </ul>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: Planilha Excel"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="card-4">
+        <div class="card-in">
+          <div class="face front f-ink" id="front-4">
+            <div class="f-head"><h4>JSON</h4><span>analise.json</span></div>
+            <div class="f-body">
+<svg class="jsvg" viewBox="0 0 400 300" role="img" aria-label="Objeto JSON com os campos id, source_ref, data e traceability" focusable="false">
+              <g fill="none" stroke="#EE3B24" stroke-width="14" stroke-linecap="square"><path d="M70 30 H46 V130 H22 V150 H46 V250 H70"/><path d="M330 30 H354 V130 H378 V150 H354 V250 H330"/></g>
+              <g font-size="17" fill="#F6F6F3"><text x="104" y="76">"id"</text><text x="104" y="126">"source_ref"</text><text x="104" y="176">"data"</text><text x="104" y="226">"traceability"</text></g>
+              <g fill="#EE3B24"><rect x="250" y="62" width="40" height="14"/><rect x="250" y="112" width="40" height="14"/><rect x="250" y="162" width="40" height="14"/><rect x="250" y="212" width="40" height="14"/></g>
+              <g fill="#F6F6F3" opacity=".55"><rect x="296" y="62" width="24" height="14"/><rect x="296" y="112" width="12" height="14"/><rect x="296" y="162" width="30" height="14"/><rect x="296" y="212" width="18" height="14"/></g>
+            </svg>
+            </div>
+            <button type="button" class="card-act" aria-label="Ver o objeto, virar cartão: JSON"><span>Ver o objeto</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-4" aria-hidden="true" inert>
+            <div class="f-head"><h4>JSON compilado</h4><span>analise.json</span></div>
+            <p class="b-note">A saída canônica para integrar: o item, os conceitos, as relações e a trilha até o arquivo e a linha da anotação.</p>
+            <pre tabindex="0">{
+  <span class="lb">"id"</span>: <span class="st">"entrevista_joao2026_item0001"</span>,
+  <span class="lb">"source_ref"</span>: <span class="st">"@entrevista_joao2026"</span>,
+  <span class="lb">"data"</span>: {
+    <span class="lb">"quote"</span>: <span class="st">"\"O custo inicial é proibitivo…\""</span>,
+    <span class="lb">"code"</span>: [<span class="st">"custo"</span>, <span class="st">"adocao_de_ia"</span>],
+    <span class="lb">"chain"</span>: [{ <span class="lb">"from"</span>: <span class="st">"custo"</span>, <span class="lb">"relation"</span>: <span class="cs">"INIBE"</span>,
+               <span class="lb">"to"</span>: <span class="st">"adocao_de_ia"</span> }]
+  },
+  <span class="lb">"traceability"</span>: { <span class="lb">"file"</span>: <span class="st">"annotations.syn"</span>, <span class="lb">"line"</span>: 4 }
+}
+
+<span class="cm"># recorte de analise.json</span></pre>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: JSON"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="card-5">
+        <div class="card-in">
+          <div class="face front f-red" id="front-5">
+            <div class="f-head"><h4>Alpaca</h4><span>ajuste fino</span></div>
+            <div class="f-body">
+<div class="alp">
+                <div><b>instruction</b><p>Identify the causal mechanism or relationship illustrated in the passage below. (Relação causal entre conceitos, quando o trecho a afirma)</p></div>
+                <div><b>input</b><p>"O custo inicial é proibitivo para nossa escala de operação"</p></div>
+                <div class="o"><b>output</b><p>custo -&gt; INIBE -&gt; adocao_de_ia</p></div>
+              </div>
+            </div>
+            <button type="button" class="card-act" aria-label="Ver a linha, virar cartão: Alpaca"><span>Ver a linha</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="face back" id="back-5" aria-hidden="true" inert>
+            <div class="f-head"><h4>Alpaca (JSONL)</h4><span>dataset.jsonl</span></div>
+            <p class="b-note">Cada anotação vira um par de instrução, entrada e saída, pronto para o ajuste fino de modelos de linguagem. Existe também o Alpaca enriquecido, que amplia o conjunto.</p>
+            <pre tabindex="0">{<span class="lb">"instruction"</span>: <span class="st">"Identify the causal mechanism or relationship illustrated in the passage below. (Relação causal entre conceitos, quando o trecho a afirma)"</span>,
+ <span class="lb">"input"</span>: <span class="st">"\"O custo inicial é proibitivo para nossa escala de operação\""</span>,
+ <span class="lb">"output"</span>: <span class="st">"custo -&gt; INIBE -&gt; adocao_de_ia"</span>}
+
+<span class="cm"># uma linha do arquivo JSONL (17 pares neste exemplo)</span></pre>
+            <button type="button" class="card-act" aria-label="Voltar à frente do cartão: Alpaca"><span>Voltar</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 1 2.2 5.1M3 16v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </article>
+      </div>
+      <p class="deck-note">Projeto de exemplo, com entrevistados e trechos fictícios. As frentes são ilustrações; os recortes do verso são das saídas reais do compilador.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENTES ================= -->
+<section class="agents on-ink" id="agentes" aria-labelledby="t-agentes">
+  <div class="wrap">
+    <h2 id="t-agentes" class="d">Agentes não só consultam. Operam o pipeline.</h2>
+    <p class="agtag">Interpretação probabilística. Validação determinística.</p>
+    <div class="g">
+      <div class="lede read">
+        <p>Compilador, coder e Skill foram desenhados para serem conduzidos por agentes com controle fino: cada módulo declara o que aceita, o que devolve e quando falha, em formatos que uma máquina lê sem adivinhar.</p>
+        <p>O compilador continua sendo quem verifica. O agente interpreta e propõe; a conformidade é decidida pelas regras do projeto.</p>
+      </div>
+      <ul class="facts">
+        <li><b>synesis-coder mcp</b><span>Agentes executam extrações em lote por MCP, com limite de gasto definido por você.</span></li>
+        <li><b class="p">esquemas JSON</b><span>Saídas com esquema publicado, que um agente lê sem adivinhar.</span></li>
+        <li><b class="p">erros estruturados</b><span>Erros e diagnósticos em JSON, com código e dica de correção.</span></li>
+        <li><b class="p">colaboração entre agentes</b><span>Um agente pode responder no lugar do modelo, por fila de arquivos.</span></li>
+        <li><b class="p">Skill</b><span>Conduz o projeto passo a passo: ensina a linguagem, mostra a visão do projeto e organiza a conferência em equipe.</span></li>
       </ul>
     </div>
-  </nav>
+  </div>
+</section>
 
-  <header class="hero">
-    <div class="hero__grid-bg" aria-hidden="true"></div>
-
-    <div class="hero__inner">
-      <div class="hero__eyebrow">
-        <span class="tag">v0.5 beta</span>
-        <span class="tag tag--mono">.bib &nbsp;·&nbsp;.synp &nbsp;·&nbsp; .synt &nbsp;·&nbsp; .syno &nbsp;·&nbsp; .syn</span>
-      </div>
-
-      <h1 class="hero__headline">
-        Compile<br />
-        <em>seu pensamento.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Synesis é uma linguagem de domínio específico e compilador que transforma
-        anotações interpretativas em estruturas de conhecimento formalmente validadas —
-        auditáveis, portáteis e prontas para qualquer ecossistema analítico.
-      </p>
-
-      <div class="hero__cta-group">
-        <a href="../../pt/" class="btn btn--primary">
-          Ler a documentação
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a href="synesis-cheatsheet.html" class="btn btn--secondary" target="_blank" rel="noopener">
-          Guia Rápido
-        </a>
-        <a href="https://github.com/synesis-lang" class="btn btn--secondary">
-          Ver no GitHub
-        </a>
-      </div>
-
-      <div class="hero__code-block">
-        <div class="code-block__header">
-          <div class="code-block__controls">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--yellow"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__filename">biocombustiveis-algas.syn</span>
-        </div>
-        <pre class="code-block__body"><code><span class="syn-keyword">SOURCE</span> <span class="syn-ref">@autor2026</span>
-    description:     <span class="syn-string">Biocombustíveis de algas: análise macro-ambiental.</span>
-    epistemic_model: <span class="syn-string">Gestão estratégica, PESTEL</span>
-    method:          <span class="syn-string">Análise conceitual, revisão de literatura</span>
-<span class="syn-keyword">END SOURCE</span>
-
-<span class="syn-keyword">ITEM</span> <span class="syn-ref">@autor2026</span>
-    text: <span class="syn-string">A aceitação social determina a viabilidade do setor
-        além de restrições puramente tecnológicas.</span>
-
-    note: <span class="syn-string">Fatores não-tecnológicos impulsionam a adoção
-        através da via da aceitação social.</span>
-
-    chain: <span class="syn-ref">Aceitacao_Social</span> <span class="syn-op">-&gt;</span> <span class="syn-value">DETERMINA</span> <span class="syn-op">-&gt;</span> <span class="syn-ref">Viabilidade_Setor</span>
-<span class="syn-keyword">END ITEM</span></code></pre>
-        <div class="code-block__output">
-          <span class="output__icon">✓</span>
-          <span class="output__text">Compilado · 1 fonte · 1 item · 1 chain · 0 erros</span>
-        </div>
-      </div>
+<!-- ================= ECOSSISTEMA ================= -->
+<section class="eco" id="ecossistema" aria-labelledby="t-eco">
+  <div class="wrap g">
+    <div class="files">
+      <h2 id="t-eco" class="d">Cinco tipos de arquivo separam fontes, regras e conhecimento.</h2>
+      <dl>
+        <div class="row"><dt>.bib</dt><dd>Fontes: as origens documentais.</dd></div>
+        <div class="row"><dt>.synt</dt><dd>Template: campos, relações, restrições e diretrizes do método.</dd></div>
+        <div class="row"><dt>.syn</dt><dd>Representações: evidências, interpretações e relações.</dd></div>
+        <div class="row"><dt>.syno</dt><dd>Ontologias: domínios conceituais e suas propriedades.</dd></div>
+        <div class="row"><dt>.synp</dt><dd>Projeto: coordena os componentes de uma base.</dd></div>
+      </dl>
     </div>
-  </header>
-
-  <section class="section section--light" id="por-que">
-    <div class="section__inner">
-      <div class="section__label">O problema</div>
-      <h2 class="section__headline">Você já tem os insights.<br />Falta uma linguagem aberta que os formalize.</h2>
-      <p class="section__body">
-        Aplicativos de notas otimizam captura — mas não verificam integridade entre anotações.
-        Gerenciadores de referências organizam citações com precisão, mas tratam o significado
-        como texto livre. Plataformas de pesquisa qualitativa oferecem codificação visual poderosa,
-        mas mantêm os dados em formatos proprietários que isolam o conhecimento dos ecossistemas
-        onde a análise se desdobra.
-      </p>
-      <p class="section__body">
-        O problema fundamental não é armazenamento. É <strong>formalização</strong>.
-        Não uma nova ferramenta que substitua as outras — mas uma camada de representação
-        que as conecte: legível por humanos, processável por máquinas, auditável por design.
-        Uma linguagem onde a interpretação humana pode ser escrita por pesquisadores,
-        gerada por IA, e verificada por qualquer um.
-      </p>
-
-      <div class="compare-grid">
-        <div class="compare-grid__col compare-grid__col--them">
-          <div class="compare-grid__head">Outras ferramentas</div>
-          <ul class="compare-grid__list">
-            <li>Cada ferramenta produz seu próprio silo</li>
-            <li>Anotações como texto livre — sem estrutura consultável</li>
-            <li>Relações visuais, não formalizadas — não exportáveis como dados</li>
-            <li>Sem servidor de linguagem — sem validação inline ao escrever</li>
-            <li>Assinaturas caras ou licenças custosas</li>
-          </ul>
-        </div>
-        <div class="compare-grid__col compare-grid__col--us">
-          <div class="compare-grid__head">Synesis</div>
-          <ul class="compare-grid__list">
-            <li>Texto puro · Nativo para Git</li>
-            <li>Chains tipadas e qualificadas entre códigos — legíveis por máquina</li>
-            <li>LSP para VS Code — validação inline, autocompletar, dicas de erro</li>
-            <li>Exporta para bancos de grafos, Jupyter, agentes MCP</li>
-            <li>Compatível com Zotero, CAQDAS e IA — escala para BigQual</li>
-            <li>Código aberto · Licença MIT · gratuito para sempre</li>
-          </ul>
-        </div>
-      </div>
+    <div class="mods">
+      <h2 class="d">Módulos que trocam conhecimento entre si.</h2>
+      <ul>
+        <li><b>Compiler</b><p>Interpretação, validação e transformação. Exporta JSON, CSV, Excel, Alpaca, OKF e SKOS.</p></li>
+        <li><b>Coder</b><p>Processamento documental assistido por IA, orientado pelos templates.</p></li>
+        <li><b>Skill</b><p>Ensina a linguagem e conduz a conferência do projeto, dentro do Claude.</p></li>
+        <li><b>Graph</b><p>Materializa o conhecimento em bancos de grafos para consulta e análise de redes.</p></li>
+        <li><b>Explorer</b><p>Edição, validação, navegação conceitual e visualização de relações.</p></li>
+        <li><b>Zotero</b><p>Fontes, destaques e anotações entram no fluxo de formalização.</p></li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══════════════════════════════════════════
-       COMO FUNCIONA — Pipeline visual → 3 cards
-  ═══════════════════════════════════════════ -->
-  <section class="section section--dark" id="como-funciona">
-    <div class="section__inner">
-      <div class="section__label section__label--light">Como funciona</div>
-      <h2 class="section__headline section__headline--light">
-        Escreva. Compile. Exporte.<br />
-        <em>Conhecimento como código.</em>
-      </h2>
-
-      <!-- THE PIPELINE "IMAGE" — the anchor visual that unfolds into the 3 step cards below -->
-      <div class="pipeline-frame" aria-label="Diagrama do pipeline de compilação Synesis">
-        <div class="pipeline-frame__inner">
-          <div class="pipeline-frame__tag">Pipeline de compilação</div>
-
-          <!-- SVG pipeline diagram: 3 zones matching the 3 steps below -->
-          <svg class="pipeline-diagram" viewBox="0 0 760 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama mostrando: arquivos .syn/.synt/.bib → compilador Synesis → saídas JSON, Neo4j, CSV/Excel">
-
-            <!-- ── Zone 01: INPUT (Write) ─────────────────────────── -->
-            <!-- .syn file -->
-            <rect x="20" y="36" width="46" height="58" rx="3" stroke="rgba(247,244,239,0.55)" stroke-width="1.5"/>
-            <line x1="30" y1="52" x2="56" y2="52" stroke="rgba(247,244,239,0.3)" stroke-width="1"/>
-            <line x1="30" y1="60" x2="56" y2="60" stroke="rgba(247,244,239,0.3)" stroke-width="1"/>
-            <line x1="30" y1="68" x2="48" y2="68" stroke="rgba(247,244,239,0.3)" stroke-width="1"/>
-            <text x="43" y="107" fill="rgba(247,244,239,0.55)" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace">.syn</text>
-
-            <!-- .synt file (slightly behind/offset) -->
-            <rect x="72" y="28" width="44" height="54" rx="3" stroke="rgba(247,244,239,0.3)" stroke-width="1.5"/>
-            <line x1="81" y1="42" x2="107" y2="42" stroke="rgba(247,244,239,0.18)" stroke-width="1"/>
-            <line x1="81" y1="50" x2="107" y2="50" stroke="rgba(247,244,239,0.18)" stroke-width="1"/>
-            <text x="94" y="97" fill="rgba(247,244,239,0.35)" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace">.synt</text>
-
-            <!-- .bib file -->
-            <rect x="20" y="106" width="44" height="32" rx="3" stroke="rgba(247,244,239,0.25)" stroke-width="1.5"/>
-            <text x="42" y="127" fill="rgba(247,244,239,0.3)" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace">.bib</text>
-
-            <!-- Step 01 indicator -->
-            <text x="68" y="18" fill="rgba(200,150,58,0.65)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" letter-spacing="0.05em">01 ─ ENTRADA</text>
-
-            <!-- ── Arrow from input to compiler ───────────────────── -->
-            <line x1="124" y1="74" x2="244" y2="74" stroke="rgba(247,244,239,0.2)" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <polygon points="240,70 250,74 240,78" fill="rgba(247,244,239,0.2)"/>
-
-            <!-- ── Zone 02: COMPILER (Compile) ────────────────────── -->
-            <!-- Synesis logo graph (reuses the brand mark) -->
-            <circle cx="300" cy="58" r="10" fill="rgba(26,58,92,0.7)" stroke="rgba(247,244,239,0.4)" stroke-width="1.5"/>
-            <circle cx="300" cy="90" r="10" fill="rgba(26,58,92,0.7)" stroke="rgba(247,244,239,0.4)" stroke-width="1.5"/>
-            <circle cx="344" cy="74" r="10" fill="#C8963A" stroke="rgba(200,150,58,0.6)" stroke-width="1.5"/>
-            <line x1="310" y1="61.5" x2="334" y2="70.5" stroke="rgba(247,244,239,0.65)" stroke-width="1.5"/>
-            <line x1="310" y1="86.5" x2="334" y2="77.5" stroke="rgba(247,244,239,0.65)" stroke-width="1.5"/>
-            <!-- Compiler label -->
-            <text x="322" y="116" fill="rgba(247,244,239,0.6)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">synesis</text>
-            <text x="322" y="130" fill="rgba(247,244,239,0.35)" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono, monospace">compile</text>
-
-            <!-- Step 02 indicator -->
-            <text x="322" y="18" fill="rgba(200,150,58,0.65)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" letter-spacing="0.05em">02 ─ COMPILAÇÃO</text>
-
-            <!-- ── Arrow from compiler to output ─────────────────── -->
-            <line x1="358" y1="74" x2="468" y2="74" stroke="rgba(247,244,239,0.2)" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <polygon points="464,70 474,74 464,78" fill="rgba(247,244,239,0.2)"/>
-
-            <!-- ── Zone 03: OUTPUTS (Export) ─────────────────────── -->
-            <!-- JSON -->
-            <rect x="480" y="26" width="70" height="30" rx="3" stroke="rgba(247,244,239,0.5)" stroke-width="1.5"/>
-            <text x="515" y="46" fill="rgba(247,244,239,0.6)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">JSON / CSV</text>
-
-            <!-- Neo4j / Graph -->
-            <rect x="480" y="68" width="70" height="30" rx="3" stroke="rgba(247,244,239,0.5)" stroke-width="1.5"/>
-            <text x="515" y="88" fill="rgba(247,244,239,0.6)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">Neo4j</text>
-
-            <!-- Excel / MCP -->
-            <rect x="480" y="110" width="70" height="30" rx="3" stroke="rgba(200,150,58,0.5)" stroke-width="1.5"/>
-            <text x="515" y="130" fill="rgba(200,150,58,0.6)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">MCP / Excel</text>
-
-            <!-- Branching lines from arrow to three output boxes -->
-            <path d="M474,74 L474,41 L480,41" stroke="rgba(247,244,239,0.18)" stroke-width="1.5"/>
-            <path d="M474,74 L474,83 L480,83" stroke="rgba(247,244,239,0.18)" stroke-width="1.5"/>
-            <path d="M474,74 L474,125 L480,125" stroke="rgba(200,150,58,0.18)" stroke-width="1.5"/>
-
-            <!-- Step 03 indicator -->
-            <text x="560" y="18" fill="rgba(200,150,58,0.65)" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" letter-spacing="0.05em">03 ─ SAÍDA</text>
-
-            <!-- Vertical separator lines between zones -->
-            <line x1="186" y1="16" x2="186" y2="140" stroke="rgba(247,244,239,0.07)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="446" y1="16" x2="446" y2="140" stroke="rgba(247,244,239,0.07)" stroke-width="1" stroke-dasharray="3 4"/>
-          </svg>
-        </div>
-
-        <!-- Labels at the bottom of the frame align with the 3 step cards below -->
-        <div class="pipeline-frame__steps-row" aria-hidden="true">
-          <div class="pipeline-frame__step-label"><span>01</span>Escreva em .syn</div>
-          <div class="pipeline-frame__step-label"><span>02</span>Compile e valide</div>
-          <div class="pipeline-frame__step-label"><span>03</span>Exporte para qualquer lugar</div>
-        </div>
-      </div>
-
-      <!-- Visual bridge — amber gradient lines descending from frame to cards -->
-      <div class="pipeline-bridge" aria-hidden="true">
-        <div class="pipeline-bridge__line"></div>
-        <div class="pipeline-bridge__line"></div>
-        <div class="pipeline-bridge__line"></div>
-      </div>
-
-      <!-- THE 3 STEP CARDS — visually "unfolded" from the pipeline frame above -->
-      <div class="steps steps--pipeline">
-        <div class="step">
-          <div class="step__number">01</div>
-          <div class="step__content">
-            <h3 class="step__title">Escreva em .syn</h3>
-            <p class="step__body">
-              Declare fontes, recortes significativos, relações e anotações em uma DSL de texto puro.
-              Qualquer editor. Qualquer sistema operacional. Totalmente sob controle de versão.
-            </p>
-          </div>
-        </div>
-        <div class="step__arrow" aria-hidden="true">→</div>
-        <div class="step">
-          <div class="step__number">02</div>
-          <div class="step__content">
-            <h3 class="step__title">Compile e valide</h3>
-            <p class="step__body">
-              O compilador Synesis verifica integridade referencial, aplica restrições de template
-              e sinaliza declarações sem âncora antes que se propaguem.
-            </p>
-          </div>
-        </div>
-        <div class="step__arrow" aria-hidden="true">→</div>
-        <div class="step">
-          <div class="step__number">03</div>
-          <div class="step__content">
-            <h3 class="step__title">Exporte para qualquer lugar</h3>
-            <p class="step__body">
-              Saída para bancos de grafos, Jupyter Lab, agentes de IA compatíveis com MCP,
-              JSON, MS-Excel ou CSV. Inteligência estruturada, interoperável por design.
-            </p>
-          </div>
-        </div>
-      </div>
+<!-- ================= LIMITES ================= -->
+<section class="limits" aria-labelledby="t-lim">
+  <div class="wrap g">
+    <h2 id="t-lim" class="d">Conformidade formal não é validade epistêmica.</h2>
+    <div class="read">
+      <p>Um documento Synesis corretamente compilado pode conter uma interpretação equivocada da fonte. A vantagem está em tornar essa interpretação explícita, estruturada e passível de auditoria, por pessoas e por máquinas.</p>
+      <p>A Synesis não substitui bancos de dados, ferramentas de pesquisa ou sistemas de IA. Estabelece uma linguagem intermediária que facilita a integração entre eles.</p>
     </div>
-  </section>
+    <ul>
+      <li>rastreabilidade de cada afirmação até a fonte</li>
+      <li>interpretação explícita e auditável</li>
+      <li>conformidade com as regras do projeto</li>
+      <li>dados em formatos abertos</li>
+    </ul>
+  </div>
+</section>
 
-  <!-- ═══════════════════════════════════════════
-       ECOSSISTEMA — Explorer spotlight + eco-grid
-  ═══════════════════════════════════════════ -->
-  <section class="section section--light" id="ecossistema">
-    <div class="section__inner">
-      <div class="section__label">Ecossistema</div>
-      <h2 class="section__headline">Conhecimento estruturado,<br />onde você trabalha.</h2>
-
-      <!-- ── EXPLORER SPOTLIGHT: image → 3 feature cards ──────────── -->
-      <!-- The screenshot of Synesis Explorer is the "image";
-           the three feature cards below unfold from it,
-           each explaining one distinct area visible in the screenshot. -->
-      <div class="explorer-spotlight">
-
-        <div class="explorer-spotlight__header">
-          <div class="explorer-spotlight__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="4" width="16" height="22" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="9" x2="16" y2="9" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="13" x2="16" y2="13" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="17" x2="11" y2="17" stroke="#1A3A5C" stroke-width="1.5"/><rect x="17" y="14" width="12" height="14" rx="1.5" fill="rgba(26,58,92,0.07)" stroke="#1A3A5C" stroke-width="1.5"/><line x1="20" y1="18" x2="26" y2="18" stroke="#1A3A5C" stroke-width="1.5"/><line x1="20" y1="21" x2="26" y2="21" stroke="#1A3A5C" stroke-width="1.5"/><line x1="20" y1="24" x2="23" y2="24" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="24" cy="8" r="4" fill="#C8963A" fill-opacity="0.15" stroke="#C8963A" stroke-width="1.5"/><polyline points="22,8 24,10 27,6" stroke="#C8963A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="explorer-spotlight__text">
-            <h3 class="explorer-spotlight__title">Synesis Explorer (VS Code)</h3>
-            <p class="explorer-spotlight__body">Language Server Protocol nativo para <code>.syn</code>. Validação inline, autocompletar e navegação em grandes arquivos — References, Codes e Relations em painéis dedicados, com Graph Viewer integrado.</p>
-          </div>
-        </div>
-
-        <!-- THE IMAGE -->
-        <div class="explorer-spotlight__screenshot">
-          <img
-            src="../../images/10_full_view.png"
-            alt="Synesis Explorer: arquivo .syn aberto no VS Code com painéis de References, Codes e Relations à esquerda, editor central e Graph Viewer"
-            loading="lazy"
-          />
-        </div>
-
-        <!-- THE 3 FEATURE CARDS — unfolding from the screenshot above -->
-        <div class="explorer-spotlight__features">
-          <div class="explorer-feature">
-            <div class="explorer-feature__number">PAINÉIS</div>
-            <h4 class="explorer-feature__title">References, Codes &amp; Relations</h4>
-            <p class="explorer-feature__body">Tree views dedicados para cada dimensão analítica do projeto — navegue por fontes, códigos e relações sem sair do editor.</p>
-          </div>
-          <div class="explorer-feature">
-            <div class="explorer-feature__number">EDITOR</div>
-            <h4 class="explorer-feature__title">Validação inline e autocompletar</h4>
-            <p class="explorer-feature__body">Diagnósticos em tempo real, dicas de tipo de campo, hover com metadados de bibref e go-to-definition diretamente no arquivo <code>.syn</code>.</p>
-          </div>
-          <div class="explorer-feature">
-            <div class="explorer-feature__number">GRAPH VIEWER</div>
-            <h4 class="explorer-feature__title">Visualização de relações</h4>
-            <p class="explorer-feature__body">Grafo interativo Mermaid.js mostrando chains e relações do projeto — sem sair do VS Code, sem ferramentas externas.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── REMAINING ECO-CARDS ────────────────────────────────────── -->
-      <div class="eco-grid eco-grid--secondary">
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><circle cx="8" cy="8" r="3" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="24" cy="8" r="3" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="8" cy="24" r="3" fill="#C8963A"/><circle cx="24" cy="24" r="3" stroke="#1A3A5C" stroke-width="1.5"/><line x1="11" y1="8" x2="21" y2="8" stroke="#1A3A5C" stroke-width="1.5"/><line x1="8" y1="11" x2="8" y2="21" stroke="#1A3A5C" stroke-width="1.5"/><line x1="24" y1="11" x2="24" y2="21" stroke="#1A3A5C" stroke-width="1.5"/><line x1="11" y1="24" x2="21" y2="24" stroke="#1A3A5C" stroke-width="1.5"/><line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="#1A3A5C" stroke-width="1.5"/></svg>
-          </div>
-          <h3 class="eco-card__title">Bancos de Grafos</h3>
-          <p class="eco-card__body">Exportação direta para Neo4j e Memgraph. Relações de conhecimento são cidadãos de primeira classe.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="2" stroke="#1A3A5C" stroke-width="1.5"/><line x1="4" y1="11" x2="28" y2="11" stroke="#1A3A5C" stroke-width="1.5"/><rect x="8" y="15" width="6" height="4" rx="1" fill="#C8963A"/><rect x="18" y="15" width="6" height="4" rx="1" stroke="#1A3A5C" stroke-width="1.5"/></svg>
-          </div>
-          <h3 class="eco-card__title">Jupyter Lab</h3>
-          <p class="eco-card__body">Importe conhecimento compilado diretamente nos notebooks. Consulte seu grafo de declarações junto à análise de dados.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" rx="10" stroke="#1A3A5C" stroke-width="1.5"/><path d="M12 16h8M16 12v8" stroke="#1A3A5C" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="eco-card__title">Agentes de IA (MCP)</h3>
-          <p class="eco-card__body">Exponha sua base de conhecimento a agentes de IA compatíveis com MCP. Seus insights estruturados tornam-se inteligência legível por máquina.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="11" height="11" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><rect x="17" y="4" width="11" height="11" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><rect x="4" y="17" width="11" height="11" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><rect x="17" y="17" width="11" height="11" rx="1.5" stroke="#C8963A" stroke-width="1.5"/></svg>
-          </div>
-          <h3 class="eco-card__title">Formatos Padrão</h3>
-          <p class="eco-card__body">JSON, MS-Excel, CSV, REFI-QDA — Synesis fala a língua franca da troca de dados. Sem lock-in proprietário, nunca.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#1A3A5C" stroke-width="1.5"/><path d="M16 5c0 0-4 4-4 11s4 11 4 11" stroke="#1A3A5C" stroke-width="1.5"/><line x1="5" y1="16" x2="27" y2="16" stroke="#1A3A5C" stroke-width="1.5"/></svg>
-          </div>
-          <h3 class="eco-card__title">Git e Controle de Versão</h3>
-          <p class="eco-card__body">Arquivos de texto puro. Diff-friendly. Cada decisão analítica é rastreada, auditável e reversível. Ciência como deveria ser.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="14" height="18" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke="#1A3A5C" stroke-width="1.5"/><line x1="8" y1="12" x2="16" y2="12" stroke="#1A3A5C" stroke-width="1.5"/><line x1="8" y1="15" x2="13" y2="15" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="22" cy="22" r="6" stroke="#C8963A" stroke-width="1.5"/><line x1="19" y1="22" x2="25" y2="22" stroke="#C8963A" stroke-width="1.5"/><line x1="22" y1="19" x2="22" y2="25" stroke="#C8963A" stroke-width="1.5"/></svg>
-          </div>
-          <h3 class="eco-card__title">Plugin para Zotero</h3>
-          <p class="eco-card__body">Exporte anotações do Zotero diretamente como blocos SOURCE/ITEM em <code>.syn</code>. Sua biblioteca de referências vira alicerce de uma base de conhecimento estruturada.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="11" height="16" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><line x1="7" y1="9" x2="12" y2="9" stroke="#1A3A5C" stroke-width="1.5"/><line x1="7" y1="12" x2="12" y2="12" stroke="#1A3A5C" stroke-width="1.5"/><line x1="7" y1="15" x2="10" y2="15" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="23" cy="10" r="4" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="23" cy="24" r="4" stroke="#C8963A" stroke-width="1.5"/><line x1="23" y1="14" x2="23" y2="20" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="2 2"/><polyline points="21,19 23,21 25,19" stroke="#1A3A5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 class="eco-card__title">Textos Canônicos e Hermenêutica</h3>
-          <p class="eco-card__body">Concordâncias e índices temáticos dizem <em>onde</em> um conceito aparece. Synesis vai além: com <code>chain:</code>, pesquisadores e teólogos constroem mapas relacionais de passagens — onde Fé <code>→ PRESSUPÕE →</code> Graça, ou Revelação <code>→ HABILITA →</code> Compreensão — em texto puro, auditável e exportável como grafo.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><circle cx="7" cy="16" r="3" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="16" cy="7" r="3" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="25" cy="16" r="3" stroke="#1A3A5C" stroke-width="1.5"/><circle cx="16" cy="25" r="3" fill="#C8963A" stroke="#C8963A" stroke-width="1.5"/><line x1="10" y1="16" x2="22" y2="16" stroke="#1A3A5C" stroke-width="1.5"/><line x1="16" y1="10" x2="16" y2="22" stroke="#1A3A5C" stroke-width="1.5"/><line x1="9" y1="13.5" x2="13.5" y2="9" stroke="#1A3A5C" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="22.5" y1="13.5" x2="18.5" y2="9" stroke="#1A3A5C" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="9" y1="18.5" x2="13.5" y2="23" stroke="#1A3A5C" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="22.5" y1="18.5" x2="18.5" y2="23" stroke="#1A3A5C" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
-          </div>
-          <h3 class="eco-card__title">BigQual — Pesquisa Qualitativa em Escala</h3>
-          <p class="eco-card__body">Corpora anotados por múltiplos pesquisadores, parcialmente gerados por IA, verificáveis por design. Synesis torna a interpretação humana acumulável, comparável e consultável — sem abrir mão do rigor.</p>
-        </div>
-        <div class="eco-card">
-          <div class="eco-card__icon">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="5" width="15" height="20" rx="1.5" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="10" x2="14" y2="10" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="14" x2="14" y2="14" stroke="#1A3A5C" stroke-width="1.5"/><line x1="6" y1="18" x2="11" y2="18" stroke="#1A3A5C" stroke-width="1.5"/><path d="M20 15.5 L24 15.5" stroke="#C8963A" stroke-width="1.5" stroke-linecap="round"/><polyline points="22,13 24.5,15.5 22,18" stroke="#C8963A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="10" r="3" fill="#C8963A" fill-opacity="0.15" stroke="#C8963A" stroke-width="1.5"/><circle cx="28" cy="21" r="3" fill="#C8963A" fill-opacity="0.15" stroke="#C8963A" stroke-width="1.5"/><line x1="28" y1="13" x2="28" y2="18" stroke="#C8963A" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
-          </div>
-          <h3 class="eco-card__title">Fine-tuning de LLMs — Formato Alpaca</h3>
-          <p class="eco-card__body">Converte anotações Synesis em pares <code>instruction/output</code> no formato Alpaca (JSONL), prontos para fine-tuning de modelos como Qwen, Gemma e Llama. O <code>synesis-coder finetune</code> enriquece o dataset via LLM — variações de instrução, versões didáticas e contrafactuais — multiplicando o corpus sem perder rastreabilidade bibliográfica.</p>
-        </div>
-      </div>
+<!-- ================= FECHO ================= -->
+<section class="close on-red" aria-labelledby="t-close">
+  <div class="wrap">
+    <h2 id="t-close" class="d">Formalize o conhecimento.</h2>
+    <p>Modelos de IA mudam. Plataformas são substituídas. A Synesis preserva o conhecimento numa representação independente das tecnologias usadas para produzi-lo, armazená-lo ou explorá-lo. Código aberto, para pesquisadores, especialistas, organizações e desenvolvedores.</p>
+    <div class="acts">
+      <a class="btn main" href="../../pt/tutorials/getting-started.html">Comece agora <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="btn alt" href="https://github.com/synesis-lang">GitHub <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <section class="section section--cta">
-    <div class="section__inner section__inner--narrow">
-      <div class="cta-graph" aria-hidden="true">
-        <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="16" r="7" stroke="#F7F4EF" stroke-width="1.5"/>
-          <circle cx="28" cy="64" r="7" stroke="#F7F4EF" stroke-width="1.5"/>
-          <circle cx="92" cy="40" r="7" fill="#C8963A"/>
-          <line x1="35" y1="19" x2="85" y2="37" stroke="#F7F4EF" stroke-width="1.5"/>
-          <line x1="35" y1="61" x2="85" y2="43" stroke="#F7F4EF" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <h2 class="cta__headline">
-        Seus insights merecem<br />uma linguagem formal.
-      </h2>
-      <p class="cta__sub">
-        Synesis é código aberto e está atualmente em beta.
-        A documentação é o melhor lugar para começar.
-      </p>
-      <a href="../../pt/" class="btn btn--amber">
-        Ler a documentação
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
+<footer>
+  <div class="wrap">
+    <div class="gk"><span lang="el">σύνεσις</span><small>compreensão, síntese</small></div>
+    <div class="nav2">
+      <a href="../../pt/">Documentação</a>
+      <a href="synesis-cheatsheet.html">Guia rápido</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="https://github.com/synesis-lang">GitHub</a>
     </div>
-  </section>
+    <p class="lic">Código aberto. Compilador sob AGPL-3.0 com exceção para os dados de saída.</p>
+  </div>
+</footer>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__logo">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-          <circle cx="8"  cy="8"  r="3" fill="#6B6B70"/>
-          <circle cx="8"  cy="24" r="3" fill="#6B6B70"/>
-          <circle cx="24" cy="16" r="3" fill="#6B6B70"/>
-          <line x1="11" y1="9.5"  x2="21" y2="14.5" stroke="#6B6B70" stroke-width="1.5"/>
-          <line x1="11" y1="22.5" x2="21" y2="17.5" stroke="#6B6B70" stroke-width="1.5"/>
-        </svg>
-        <span>Synesis</span>
-      </div>
-      <nav class="footer__nav" aria-label="Navegação do rodapé">
-        <a href="#por-que">Por que Synesis</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#ecossistema">Ecossistema</a>
-      </nav>
-      <div class="footer__links">
-        <a href="https://github.com/synesis-lang">GitHub</a>
-        <a href="../../pt/">Documentação</a>
-        <a href="synesis-cheatsheet.html" target="_blank" rel="noopener">Cheat Sheet para impressão</a>
-        <a href="https://mit-license.org/">Licença (MIT)</a>
-        <a href="../">English</a>
-      </div>
-      <div class="footer__legal">
-        Uma linguagem de conhecimento baseada em texto puro, orientada ao compilador.
-      </div>
-    </div>
-  </footer>
-
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    var f=c.querySelector('.front'),b=c.querySelector('.back');
+    function set(back,focus){
+      c.classList.toggle('is-back',back);
+      f.toggleAttribute('inert',back);f.setAttribute('aria-hidden',back?'true':'false');
+      b.toggleAttribute('inert',!back);b.setAttribute('aria-hidden',back?'false':'true');
+      if(focus){var t=(back?b:f).querySelector('.card-act');requestAnimationFrame(function(){t.focus({preventScroll:true})})}
+    }
+    c.querySelectorAll('.card-act').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();set(!c.classList.contains('is-back'),true)})});
+    f.addEventListener('click',function(e){
+      if(e.target.closest('pre,table,a,button')||String(window.getSelection())!=='')return;
+      set(true,false);
+    });
+  });
+})();
+(function(){
+  var m=document.querySelector('.menu');
+  if(!m)return;
+  m.addEventListener('click',function(e){if(e.target.closest('a'))m.removeAttribute('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.hasAttribute('open')){m.removeAttribute('open');m.querySelector('summary').focus()}});
+})();
+</script>
 </body>
 </html>

@@ -64,6 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../../images/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -101,6 +102,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -111,6 +141,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/mark.svg" alt="Synesis" class="navbar-logo">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Synesis Language</span>
     </a>
@@ -277,7 +310,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#how-the-file-is-updated" id="toc-how-the-file-is-updated" class="nav-link" data-scroll-target="#how-the-file-is-updated"><span class="header-section-number">8.1</span> How the File Is Updated</a></li>
   <li><a href="#sec-rejeitados" id="toc-sec-rejeitados" class="nav-link" data-scroll-target="#sec-rejeitados"><span class="header-section-number">8.2</span> Rejected Blocks Do Not Contaminate the <code>.syno</code></a></li>
-  <li><a href="#sec-json-schema" id="toc-sec-json-schema" class="nav-link" data-scroll-target="#sec-json-schema"><span class="header-section-number">8.3</span> Structured Generation (JSON Schema)</a></li>
+  <li><a href="#sec-codebook" id="toc-sec-codebook" class="nav-link" data-scroll-target="#sec-codebook"><span class="header-section-number">8.3</span> Internal Codebook</a></li>
+  <li><a href="#sec-agentes" id="toc-sec-agentes" class="nav-link" data-scroll-target="#sec-agentes"><span class="header-section-number">8.4</span> Use by agents</a></li>
+  <li><a href="#sec-json-schema" id="toc-sec-json-schema" class="nav-link" data-scroll-target="#sec-json-schema"><span class="header-section-number">8.5</span> Structured Generation (JSON Schema)</a></li>
   </ul></li>
   <li><a href="#sec-fases" id="toc-sec-fases" class="nav-link" data-scroll-target="#sec-fases"><span class="header-section-number">9</span> Organizing Model Phases: <code>phase</code>, <code>review</code>, <code>consolidate</code></a></li>
   <li><a href="#sec-anchor" id="toc-sec-anchor" class="nav-link" data-scroll-target="#sec-anchor"><span class="header-section-number">10</span> Checking Quotations Without AI: <code>anchor</code></a></li>
@@ -800,8 +835,30 @@ Sizing the chunk
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-rejeitados"><span class="header-section-number">8.2</span> Rejected Blocks Do Not Contaminate the <code>.syno</code></h2>
 <p>A block that still fails validation after the correction attempts goes to a separate file (<code>ontology.syno.rejected</code>). The <code>.syno</code> stays compilable.</p>
 </section>
-<section id="sec-json-schema" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="sec-json-schema"><span class="header-section-number">8.3</span> Structured Generation (JSON Schema)</h2>
+<section id="sec-codebook" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-codebook"><span class="header-section-number">8.3</span> Internal Codebook</h2>
+<p>When coding by hand, a researcher keeps a codebook: each code with the sense in which it was used and examples. <code>synesis-coder</code> builds the equivalent on every run, from the annotations already saved in the project, and sends it to the model together with the concept list:</p>
+<ul>
+<li><strong>concept cards</strong>: for the most used concepts, the number of uses and sources and one excerpt where the concept was applied;</li>
+<li><strong>examples per value</strong>: for each <code>CHAIN</code> relation and each <code>ENUMERATED</code>/<code>ORDERED</code> value, the same number of examples, with no frequency, so the model is not pulled toward the most common value.</li>
+</ul>
+<p>Nothing is saved: the cards are rebuilt from the <code>.syn</code> files on every load. When you correct an annotation, the next run already uses the correction. A project with no annotations yet has no cards; only the template guides the model. The critic (<code>critique</code>, <code>refine</code>, <code>--verify</code>) does not receive the cards.</p>
+<p>In a test with one project and 20 references, the cards halved the number of new concepts and improved the choice of relation, without lowering fidelity to the text and to the <code>GUIDELINES</code>. To turn it off: <code>SYNESIS_CODER_CODEBOOK=0</code>.</p>
+</section>
+<section id="sec-agentes" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-agentes"><span class="header-section-number">8.4</span> Use by agents</h2>
+<p>An agent (or a script) drives <code>synesis-coder</code> without parsing text:</p>
+<ul>
+<li><strong>Summary and error in JSON.</strong> On batch commands, <code>--json file</code> writes the run summary. When the command fails, the file carries <code>error</code> with a code (<code>C002</code> file not found, <code>C003</code> invalid input, <code>C005</code> missing credential, <code>C010</code> inputs changed, <code>C040</code> budget reached, <code>C075</code> path outside the project…), a message and a hint. Exit codes: <code>0</code> done, <code>1</code> error, <code>2</code> usage, <code>3</code> pending, <code>4</code> conflict.</li>
+<li><strong>Published schemas.</strong> <code>synesis-coder schema summary</code> (also <code>unit</code>, <code>error</code>, <code>json-output</code>) prints the JSON Schema of each output.</li>
+<li><strong>Progress.</strong> The report <code>&lt;project&gt;.runs/&lt;run&gt;/units.jsonl</code> gets one line per task as soon as it finishes; reading it during the run is safe. <code>synesis-coder status project.synp --json</code> (or <code>--run-dir folder</code>) reports <code>in_progress</code>.</li>
+<li><strong>Spending cap.</strong> <code>--budget-tokens N</code> (input plus output of every call of the run) and <code>--budget-cost US$</code> (with <code>SYNESIS_CODER_PRICE_IN</code>/<code>_OUT</code>, US$ per million tokens). Once the cap is reached, no new call starts; the remaining tasks stay pending (exit 3) and can be resumed with <code>--resume</code>. Not to be confused with <code>--max-tokens</code>, the output limit of each call.</li>
+<li><strong>File queue (no API key).</strong> Through the Python API, <code>QueueClient(folder)</code> turns each model call into a request (<code>requests/&lt;id&gt;.md</code> and <code>.json</code>); another agent writes the answer to <code>responses/&lt;id&gt;.txt</code>, and the next run uses it. Repeat until nothing is pending.</li>
+<li><strong>MCP server.</strong> <code>pip install "synesis-coder[mcp]"</code> and <code>synesis-coder mcp</code>: tools <code>project_info</code>, <code>prompt</code>, <code>run_abstract</code>, <code>run_document</code>, <code>run_dataset</code>, <code>status</code> and <code>schema</code>. Every run requires <code>budget_tokens</code> and an output folder outside the project folder; accepting the annotations remains the researcher’s decision. Failures come back with <code>isError=true</code> and the error object as JSON; runs send progress notifications. <strong>Compatibility:</strong> MCP protocol <code>2025-11-25</code>, through the Python SDK <code>mcp</code> 1.27.x (<code>mcp&gt;=1.27,&lt;2</code>), stdio transport; the <code>2026-07-28</code> revision is not supported. In short: integration with agents over MCP/stdio, with versioned JSON contracts and tested behavior; not a claim of conformance with every protocol revision.</li>
+</ul>
+</section>
+<section id="sec-json-schema" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-json-schema"><span class="header-section-number">8.5</span> Structured Generation (JSON Schema)</h2>
 <p>When the model supports structured output, <code>synesis-coder</code> asks only for the field <strong>values</strong>, with a JSON Schema derived from the template, and assembles the block in code. This removes syntax errors by construction. Without support the tool uses free text; compiler validation is the same.</p>
 <p>The template needs at least one <code>SCOPE ONTOLOGY</code> field.</p>
 <hr>
@@ -855,7 +912,8 @@ Sizing the chunk
 </tr>
 </tbody>
 </table>
-<p>Sources are the <code>&lt;bibref&gt;.txt</code> or <code>.md</code> files of <code>--source-dir</code>, then the abstracts of the <code>.bib</code>. <code>--literal</code> compares without normalization; <code>--strict</code> exits with code 1 if any quotation is not found or unverifiable.</p>
+<p>Sources are the <code>&lt;bibref&gt;.txt</code> or <code>.md</code> files of <code>--source-dir</code>, then the abstracts of the <code>.bib</code>. <code>--literal</code> compares without normalization; <code>--strict</code> exits with code 3 if any quotation is not found or unverifiable.</p>
+<p>Exit codes (from version 0.16.0): 0 completed; 1 error; 2 wrong command usage; 3 completed with pending tasks (in batch commands, some task failed, was inconclusive or has no record; in <code>anchor --strict</code>, a quotation was not verified); 4 conflict (a project input changed during the run and nothing was written). The <code>item</code> command uses only 0 and 1. <code>synesis-coder status project.synp</code> lists the pending tasks of the last run.</p>
 <hr>
 </section>
 <section id="sec-act" class="level1" data-number="11">
@@ -1089,11 +1147,26 @@ Relation qualifiers
 <td>limits (Anthropic)</td>
 </tr>
 <tr class="odd">
+<td><code>SYNESIS_CODER_CODEBOOK</code></td>
+<td><code>200</code></td>
+<td>maximum number of concept cards; <code>0</code> turns the internal codebook off</td>
+</tr>
+<tr class="even">
+<td><code>SYNESIS_CODER_BUDGET_TOKENS</code></td>
+<td>—</td>
+<td>token cap of the run (input + output, all calls)</td>
+</tr>
+<tr class="odd">
+<td><code>SYNESIS_CODER_BUDGET_COST</code></td>
+<td>—</td>
+<td>cap in US<span class="math inline">\(; needs `SYNESIS_CODER_PRICE_IN` and `_OUT` (US\)</span> per million tokens)</td>
+</tr>
+<tr class="even">
 <td><code>SYNESIS_CODER_REQUIRE_GUIDELINES</code></td>
 <td>off</td>
 <td>requires <code>GUIDELINES</code> in every field</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>SYNESIS_CODER_ENV_FILE</code></td>
 <td>—</td>
 <td>shared defaults file</td>

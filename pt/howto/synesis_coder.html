@@ -64,6 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../../images/mark.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -101,6 +102,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -111,6 +141,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/mark.svg" alt="Synesis" class="navbar-logo">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Synesis Language</span>
     </a>
@@ -277,7 +310,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#como-o-arquivo-é-atualizado" id="toc-como-o-arquivo-é-atualizado" class="nav-link" data-scroll-target="#como-o-arquivo-é-atualizado"><span class="header-section-number">8.1</span> Como o arquivo é atualizado</a></li>
   <li><a href="#sec-rejeitados" id="toc-sec-rejeitados" class="nav-link" data-scroll-target="#sec-rejeitados"><span class="header-section-number">8.2</span> Blocos rejeitados não contaminam o <code>.syno</code></a></li>
-  <li><a href="#sec-json-schema" id="toc-sec-json-schema" class="nav-link" data-scroll-target="#sec-json-schema"><span class="header-section-number">8.3</span> Geração estruturada (JSON Schema)</a></li>
+  <li><a href="#sec-codebook" id="toc-sec-codebook" class="nav-link" data-scroll-target="#sec-codebook"><span class="header-section-number">8.3</span> Codebook interno</a></li>
+  <li><a href="#sec-agentes" id="toc-sec-agentes" class="nav-link" data-scroll-target="#sec-agentes"><span class="header-section-number">8.4</span> Uso por agentes</a></li>
+  <li><a href="#sec-json-schema" id="toc-sec-json-schema" class="nav-link" data-scroll-target="#sec-json-schema"><span class="header-section-number">8.5</span> Geração estruturada (JSON Schema)</a></li>
   </ul></li>
   <li><a href="#sec-fases" id="toc-sec-fases" class="nav-link" data-scroll-target="#sec-fases"><span class="header-section-number">9</span> Fases do modelo organizador: <code>phase</code>, <code>review</code>, <code>consolidate</code></a></li>
   <li><a href="#sec-anchor" id="toc-sec-anchor" class="nav-link" data-scroll-target="#sec-anchor"><span class="header-section-number">10</span> Conferir citações sem IA: <code>anchor</code></a></li>
@@ -800,8 +835,30 @@ Dimensionando o trecho
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-rejeitados"><span class="header-section-number">8.2</span> Blocos rejeitados não contaminam o <code>.syno</code></h2>
 <p>Um bloco que não passa na validação, depois das tentativas de correção, vai para um arquivo à parte (<code>ontologia.syno.rejected</code>). O <code>.syno</code> continua compilável.</p>
 </section>
-<section id="sec-json-schema" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="sec-json-schema"><span class="header-section-number">8.3</span> Geração estruturada (JSON Schema)</h2>
+<section id="sec-codebook" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-codebook"><span class="header-section-number">8.3</span> Codebook interno</h2>
+<p>Ao codificar à mão, o pesquisador mantém um codebook: cada código com o sentido em que foi usado e exemplos. O <code>synesis-coder</code> monta o equivalente a cada execução, a partir das anotações já gravadas no projeto, e o envia ao modelo junto com a lista de conceitos:</p>
+<ul>
+<li><strong>fichas de conceito</strong>: para os conceitos mais usados, o número de usos e de fontes e um trecho em que o conceito foi aplicado;</li>
+<li><strong>exemplos por valor</strong>: para cada relação de <code>CHAIN</code> e cada valor de <code>ENUMERATED</code>/<code>ORDERED</code>, o mesmo número de exemplos, sem frequência, para o modelo não puxar o valor mais comum.</li>
+</ul>
+<p>Nada é gravado: as fichas são recalculadas dos <code>.syn</code> a cada carregamento. Quando você corrige uma anotação, a próxima execução já usa a correção. Num projeto ainda sem anotações não há fichas; só o template orienta. O crítico (<code>critique</code>, <code>refine</code>, <code>--verify</code>) não recebe as fichas.</p>
+<p>Num teste com um projeto e 20 referências, as fichas reduziram à metade os conceitos novos e melhoraram a escolha da relação, sem piorar a fidelidade ao texto e às <code>GUIDELINES</code>. Para desligar: <code>SYNESIS_CODER_CODEBOOK=0</code>.</p>
+</section>
+<section id="sec-agentes" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-agentes"><span class="header-section-number">8.4</span> Uso por agentes</h2>
+<p>Um agente (ou um script) dirige o <code>synesis-coder</code> sem interpretar texto:</p>
+<ul>
+<li><strong>Resumo e erro em JSON.</strong> Nos comandos em lote, <code>--json arquivo</code> grava o resumo da execução. Se o comando falha, o arquivo traz <code>error</code> com código (<code>C002</code> arquivo não encontrado, <code>C003</code> entrada inválida, <code>C005</code> credencial ausente, <code>C010</code> entradas mudaram, <code>C040</code> teto atingido, <code>C075</code> caminho fora do projeto…), mensagem e dica. Códigos de saída: <code>0</code> concluído, <code>1</code> erro, <code>2</code> uso, <code>3</code> pendente, <code>4</code> conflito.</li>
+<li><strong>Esquemas publicados.</strong> <code>synesis-coder schema summary</code> (também <code>unit</code>, <code>error</code>, <code>json-output</code>) imprime o JSON Schema de cada saída.</li>
+<li><strong>Progresso.</strong> O relatório <code>&lt;projeto&gt;.runs/&lt;execução&gt;/units.jsonl</code> recebe uma linha por tarefa assim que ela termina; ler durante a execução é seguro. <code>synesis-coder status projeto.synp --json</code> (ou <code>--run-dir pasta</code>) informa <code>in_progress</code>.</li>
+<li><strong>Teto de gasto.</strong> <code>--budget-tokens N</code> (soma de entrada e saída de todas as chamadas da execução) e <code>--budget-cost US$</code> (com <code>SYNESIS_CODER_PRICE_IN</code>/<code>_OUT</code>, em US$ por milhão de tokens). Atingido o teto, nenhuma chamada nova começa; as tarefas restantes ficam pendentes (código 3) e podem ser retomadas com <code>--resume</code>. Não confundir com <code>--max-tokens</code>, o limite de saída de cada chamada.</li>
+<li><strong>Fila de arquivos (sem chave de API).</strong> Pela API Python, <code>QueueClient(pasta)</code> transforma cada chamada ao modelo num pedido (<code>requests/&lt;id&gt;.md</code> e <code>.json</code>); outro agente grava a resposta em <code>responses/&lt;id&gt;.txt</code>, e a execução seguinte a usa. Repita até não haver pendências.</li>
+<li><strong>Servidor MCP.</strong> <code>pip install "synesis-coder[mcp]"</code> e <code>synesis-coder mcp</code>: ferramentas <code>project_info</code>, <code>prompt</code>, <code>run_abstract</code>, <code>run_document</code>, <code>run_dataset</code>, <code>status</code> e <code>schema</code>. Toda execução exige <code>budget_tokens</code> e uma pasta de saída fora da pasta do projeto; aceitar as anotações continua sendo decisão do pesquisador. Falhas voltam com <code>isError=true</code> e o objeto de erro em JSON; execuções notificam o progresso. <strong>Compatibilidade:</strong> protocolo MCP <code>2025-11-25</code>, pelo SDK Python <code>mcp</code> 1.27.x (<code>mcp&gt;=1.27,&lt;2</code>), transporte stdio; a revisão <code>2026-07-28</code> não é suportada. Em resumo: integração com agentes por MCP/stdio, com contratos JSON versionados e comportamento testado; não é uma declaração de conformidade com todas as revisões do protocolo.</li>
+</ul>
+</section>
+<section id="sec-json-schema" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-json-schema"><span class="header-section-number">8.5</span> Geração estruturada (JSON Schema)</h2>
 <p>Quando o modelo suporta saída estruturada, o <code>synesis-coder</code> pede apenas os <strong>valores</strong> dos campos, com um JSON Schema derivado do template, e monta o bloco em código. Isso elimina por construção os erros de sintaxe. Sem suporte, a ferramenta usa texto livre; a validação pelo compilador é a mesma.</p>
 <p>O template precisa ter ao menos um campo <code>SCOPE ONTOLOGY</code>.</p>
 <hr>
@@ -855,7 +912,8 @@ Dimensionando o trecho
 </tr>
 </tbody>
 </table>
-<p>As fontes são os arquivos <code>&lt;bibref&gt;.txt</code> ou <code>.md</code> de <code>--source-dir</code> e, em seguida, os resumos do <code>.bib</code>. <code>--literal</code> compara sem normalização; <code>--strict</code> sai com código 1 se alguma citação não for encontrada ou verificável.</p>
+<p>As fontes são os arquivos <code>&lt;bibref&gt;.txt</code> ou <code>.md</code> de <code>--source-dir</code> e, em seguida, os resumos do <code>.bib</code>. <code>--literal</code> compara sem normalização; <code>--strict</code> sai com código 3 se alguma citação não for encontrada ou verificável.</p>
+<p>Códigos de saída (a partir da versão 0.16.0): 0 concluído; 1 erro; 2 uso incorreto do comando; 3 concluído com pendências (nos comandos em lote, alguma tarefa falhou, ficou inconclusiva ou sem registro; no <code>anchor --strict</code>, citação não verificada); 4 conflito (uma entrada do projeto mudou durante a execução e nada foi gravado). O comando <code>item</code> usa só 0 e 1. <code>synesis-coder status projeto.synp</code> mostra as pendências da última execução.</p>
 <hr>
 </section>
 <section id="sec-act" class="level1" data-number="11">
@@ -1089,11 +1147,26 @@ Qualificadores das relações
 <td>limites (Anthropic)</td>
 </tr>
 <tr class="odd">
+<td><code>SYNESIS_CODER_CODEBOOK</code></td>
+<td><code>200</code></td>
+<td>número máximo de fichas de conceito; <code>0</code> desliga o codebook interno</td>
+</tr>
+<tr class="even">
+<td><code>SYNESIS_CODER_BUDGET_TOKENS</code></td>
+<td>—</td>
+<td>teto de tokens da execução (entrada + saída, todas as chamadas)</td>
+</tr>
+<tr class="odd">
+<td><code>SYNESIS_CODER_BUDGET_COST</code></td>
+<td>—</td>
+<td>teto em US<span class="math inline">\(; exige `SYNESIS_CODER_PRICE_IN` e `_OUT` (US\)</span> por milhão de tokens)</td>
+</tr>
+<tr class="even">
 <td><code>SYNESIS_CODER_REQUIRE_GUIDELINES</code></td>
 <td>desligado</td>
 <td>exige <code>GUIDELINES</code> em todo campo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>SYNESIS_CODER_ENV_FILE</code></td>
 <td>—</td>
 <td>arquivo de padrões compartilhado</td>
