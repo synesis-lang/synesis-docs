@@ -405,6 +405,41 @@ footer .lic{grid-column:9/13}
 footer a{color:var(--tile);text-underline-offset:3px}
 footer a:hover{color:var(--red)}
 @media (max-width:900px){footer .gk,footer .nav2,footer .lic{grid-column:1/-1}}
+
+/* ---------- assistente (OpenCode e Claude) ---------- */
+.assist h2{max-width:19ch}
+.assist .lede{margin-top:1.3rem;max-width:56ch;font:500 1.15rem/1.55 var(--disp)}
+.apps{margin-top:clamp(2.2rem,4.5vw,3.8rem);border-top:2px solid var(--tile)}
+.app{padding-top:1.5rem;display:flex;flex-direction:column}
+.app-oc{grid-column:1/8;padding-right:clamp(1rem,3vw,3rem);border-right:2px solid var(--tile)}
+.app-cl{grid-column:8/13}
+.app h3{font:900 clamp(1.9rem,3.6vw,3.1rem)/1 var(--disp);font-stretch:125%}
+.app-oc h3{color:var(--red)}
+.app .tag{margin-top:.85rem;max-width:46ch;font-size:1.05rem;line-height:1.5}
+.how3{list-style:none;padding:0;margin:1.5rem 0 1.6rem;counter-reset:s;border-top:1px solid #3a3a3d}
+.how3 li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.5rem;padding:.85rem 0;border-bottom:1px solid #3a3a3d;font-size:1.02rem;line-height:1.45}
+.how3 li::before{content:counter(s);font:900 1.35rem/1.05 var(--disp);font-stretch:125%;color:var(--red)}
+.how3 b{font-family:var(--disp);font-stretch:112%;font-weight:700}
+.assist code,.assist kbd{font:600 .9em var(--mono);white-space:nowrap}
+.assist kbd{border:1px solid var(--tile);padding:.02em .4em}
+.app .acts{display:flex;flex-wrap:wrap;gap:.7rem}
+.app .acts .btn{flex:1 1 14rem}
+.btn.inv{background:var(--tile);color:var(--ink);border-color:var(--tile)}
+.btn.inv:hover{background:var(--red);border-color:var(--red);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--tile);border-color:var(--tile)}
+.btn.ghost:hover{background:var(--tile);color:var(--ink)}
+.on-ink .btn:focus-visible{outline-color:var(--red)}
+.app .note{margin-top:.9rem;font:500 .92rem/1.45 var(--disp);color:#c8c8c3}
+.assist .same{margin-top:clamp(2rem,4vw,3rem);padding-top:1rem;border-top:2px solid var(--tile);font:700 1.05rem/1.4 var(--disp);font-stretch:112%;max-width:60ch}
+@media (max-width:900px){.app-oc,.app-cl{grid-column:1/-1;border-right:0;padding-right:0}.app-cl{margin-top:2rem;border-top:2px solid var(--tile)}}
+/* universidades nos painéis */
+.panel{align-items:center}
+.panel .inst{display:flex;align-items:center;gap:1rem;font:700 1rem/1.25 var(--disp);font-stretch:112%}
+.panel .logo{flex:none;width:7rem;height:44px;display:flex;align-items:center}
+.panel .logo img{height:44px;width:auto;max-width:100%;filter:brightness(0);opacity:.8}
+.panel .name{font-size:clamp(1.6rem,3.2vw,2.8rem)}
+@media (min-width:901px){.panel .inst{grid-column:1/5}.panel .name{grid-column:5/9}.panel .what{grid-column:9/12}}
+@media (max-width:900px){.panel .logo{width:5.5rem;height:36px}.panel .logo img{height:36px}}
 </style>
 </head>
 <body>
@@ -418,6 +453,7 @@ footer a:hover{color:var(--red)}
   </a>
   <nav aria-label="Principal" class="mainnav">
     <ul>
+      <li><a class="l" href="#assistente">Assistente</a></li>
       <li><a class="l" href="#aplicacoes">Aplicações</a></li>
       <li><a class="l" href="#metodo">Método</a></li>
       <li><a class="l" href="#como">Como funciona</a></li>
@@ -428,7 +464,7 @@ footer a:hover{color:var(--red)}
     </ul>
   </nav>
   <details class="menu"><summary>Menu</summary><ul>
-    <li><a href="#aplicacoes">Aplicações</a></li><li><a href="#metodo">Método</a></li><li><a href="#como">Como funciona</a></li><li><a href="#agentes">Agentes</a></li><li><a href="#ecossistema">Ecossistema</a></li>
+    <li><a href="#assistente">Assistente</a></li><li><a href="#aplicacoes">Aplicações</a></li><li><a href="#metodo">Método</a></li><li><a href="#como">Como funciona</a></li><li><a href="#agentes">Agentes</a></li><li><a href="#ecossistema">Ecossistema</a></li>
     <li><a href="../../pt/">Documentação</a></li><li><a href="../" lang="en" hreflang="en">English</a></li>
   </ul></details>
 </header>
@@ -445,8 +481,8 @@ footer a:hover{color:var(--red)}
         <p class="def">Synesis é uma linguagem declarativa para o conhecimento produzido por pessoas ou por IA.</p>
       </div>
       <div class="act">
-        <a class="btn main" href="../../pt/tutorials/getting-started.html">Comece agora <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <a class="btn alt" href="https://github.com/synesis-lang">GitHub <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn main" href="#assistente">Instale o assistente <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn alt" href="../../pt/">Documentação <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       </div>
     </div>
 
@@ -485,41 +521,6 @@ footer a:hover{color:var(--red)}
   </div>
 </section>
 
-<!-- ================= DEMONSTRAÇÃO CURTA ================= -->
-<section class="peek" id="exemplo" aria-labelledby="t-peek">
-  <div class="wrap">
-    <h2 id="t-peek" class="d">Do trecho à saída rastreável.</h2>
-    <ol class="flow">
-      <li>
-        <h3><span class="n" aria-hidden="true">1</span>Trecho</h3>
-        <div class="body"><blockquote>“O custo inicial é proibitivo para nossa escala de operação.”</blockquote><small>Entrevista fictícia</small></div>
-      </li>
-      <li class="code">
-        <h3><span class="n" aria-hidden="true">2</span>Anotação</h3>
-        <div class="body"><pre><span class="lb">quote:</span> <span class="st">"O custo inicial é proibitivo…"</span>
-<span class="lb">code:</span> custo, adocao_de_ia
-<span class="lb">chain:</span> custo <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> adocao_de_ia</pre></div>
-      </li>
-      <li class="red">
-        <h3><span class="n" aria-hidden="true">3</span>Relação</h3>
-        <div class="body"><svg viewBox="0 0 260 150" role="img" aria-label="custo inibe adoção de IA" focusable="false"><g stroke="#0B0B0C" stroke-opacity=".16"><path d="M0 30H260M0 75H260M0 120H260M65 0V150M130 0V150M195 0V150"/></g><rect x="6" y="52" width="72" height="46" fill="#0B0B0C"/><rect x="148" y="52" width="106" height="46" fill="#0B0B0C"/><path d="M78 75H130" stroke="#0B0B0C" stroke-width="8"/><path d="M148 75L128 63V87Z" fill="#0B0B0C"/><rect x="76" y="24" width="68" height="26" fill="#F6F6F3" stroke="#0B0B0C" stroke-width="2"/><g font-family="Archivo,sans-serif" font-weight="800" text-anchor="middle"><text x="110" y="42" font-size="13" fill="#0B0B0C">INIBE</text><text x="42" y="80" font-size="13" fill="#F6F6F3">custo</text><text x="201" y="80" font-size="12.5" fill="#F6F6F3">adocao_de_ia</text></g></svg></div>
-      </li>
-      <li class="code">
-        <h3><span class="n" aria-hidden="true">4</span>Saída rastreável</h3>
-        <div class="body"><pre>{ <span class="lb">"from"</span>: <span class="st">"custo"</span>,
-  <span class="lb">"relation"</span>: <span class="cs">"INIBE"</span>,
-  <span class="lb">"to"</span>: <span class="st">"adocao_de_ia"</span>,
-  <span class="lb">"location"</span>: {
-    <span class="lb">"file"</span>: <span class="st">"annotations.syn"</span>,
-    <span class="lb">"line"</span>: 8 } }</pre><small>Cada relação aponta para o arquivo e a linha de origem (aqui, a linha da relação).</small></div>
-      </li>
-    </ol>
-    <div class="more">
-      <a class="btn alt" href="#saidas">Explore o exemplo completo <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      <p>Exemplo ilustrativo; a saída é um recorte real de um projeto compilado.</p>
-    </div>
-  </div>
-</section>
 
 <!-- ================= APLICAÇÕES / PORTFÓLIO ================= -->
 <section class="work" id="aplicacoes" aria-labelledby="t-work">
@@ -528,18 +529,56 @@ footer a:hover{color:var(--red)}
     <p class="sub read">Painéis públicos construídos sobre bases Synesis, com a trilha de cada afirmação até a fonte. Abra um e navegue pelos conceitos.</p>
     <div class="panels">
       <a class="panel" href="https://face85-web.srv1940185.hstgr.cloud">
-        <span class="inst">UFMG</span><span class="name">Face85</span>
+        <span class="inst"><span class="logo"><img src="../assets/logos/ufmg.svg" alt="" height="44"></span><span>Universidade Federal de Minas Gerais</span></span><span class="name">Face85</span>
         <span class="what">Base de conhecimento do projeto Face85, da FACE/UFMG.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </a>
       <a class="panel" href="https://onto-dash.daurora.inf.ufg.br/">
-        <span class="inst">UFG</span><span class="name">Fraudes digitais</span>
+        <span class="inst"><span class="logo"><img src="../assets/logos/ufg.svg" alt="" height="44"></span><span>Universidade Federal de Goiás</span></span><span class="name">Fraudes digitais</span>
         <span class="what">Literatura sobre phishing e fraudes digitais, organizada em conceitos e relações.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </a>
       <a class="panel" href="https://social-acceptance.srv1940185.hstgr.cloud">
-        <span class="inst">USP</span><span class="name">Social Acceptance</span>
+        <span class="inst"><span class="logo"><img src="../assets/logos/usp.svg" alt="" height="44"></span><span>Universidade de São Paulo</span></span><span class="name">Social Acceptance</span>
         <span class="what">Aceitação social de tecnologias de transição energética, com evidência empírica.</span><svg class="go" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- ================= ASSISTENTE (OPENCODE E CLAUDE) ================= -->
+<section class="assist on-ink" id="assistente" aria-labelledby="t-assist">
+  <div class="wrap">
+    <h2 id="t-assist" class="d">Um assistente conduz o projeto com você.</h2>
+    <p class="lede">Você conta o que quer investigar, em português. O assistente instala as ferramentas, monta com você o template do projeto, codifica as fontes, confere se cada trecho existe na fonte e abre o projeto em páginas de leitura. Nada acontece sem a sua aprovação.</p>
+    <div class="apps g">
+      <article class="app app-oc" aria-labelledby="t-oc">
+        <h3 id="t-oc">OpenCode Desktop</h3>
+        <p class="tag">Código aberto. Use o modelo de IA que preferir: os gratuitos que o próprio OpenCode oferece, um serviço pago na nuvem, um servidor do seu laboratório ou o Ollama no seu computador.</p>
+        <ol class="how3">
+          <li><span><b>Baixe o instalador</b> e dê dois cliques. Ele instala o OpenCode, o assistente e as ferramentas Synesis.</span></li>
+          <li><span><b>Escolha o modelo de IA</b> que o assistente vai usar.</span></li>
+          <li><span><b>Abra a pasta da pesquisa</b> e digite <kbd>/synesis</kbd>.</span></li>
+        </ol>
+        <div class="acts">
+          <a class="btn inv" href="https://github.com/synesis-lang/synesis-skill/releases/latest/download/instalar-synesis-windows.cmd" download>Baixar para Windows <svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1v10M3 7l5 5 5-5M2 15h12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn ghost" href="../../pt/tutorials/synesis_opencode.html">Passo a passo <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+        <p class="note">macOS e Linux: instalação manual, explicada no passo a passo. Para atualizar, rode o instalador de novo.</p>
+      </article>
+      <article class="app app-cl" aria-labelledby="t-cl">
+        <h3 id="t-cl">Claude</h3>
+        <p class="tag">Para quem já usa o Claude Desktop (aba Code) ou o Claude Code. O assistente usa o seu plano do Claude.</p>
+        <ol class="how3">
+          <li><span>Em <b>Customize → Plugins</b>, adicione <code>synesis-lang/synesis-skill</code>.</span></li>
+          <li><span><b>Abra a pasta da pesquisa</b> na aba Code.</span></li>
+          <li><span>Peça: “Quero usar o Synesis neste projeto”.</span></li>
+        </ol>
+        <div class="acts">
+          <a class="btn ghost" href="https://github.com/synesis-lang/synesis-skill/releases/latest/download/synesis-plugin.zip" download>Baixar o plugin <svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1v10M3 7l5 5 5-5M2 15h12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn ghost" href="../../pt/tutorials/synesis_claude_desktop.html">Tutorial <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p class="same">Os dois usam os mesmos arquivos de projeto: uma pesquisa pode passar de um para o outro.</p>
   </div>
 </section>
 
@@ -579,6 +618,42 @@ footer a:hover{color:var(--red)}
         <tr class="dash" role="row"><th scope="row" role="rowheader"><span class="ac">OWL</span></th><td role="cell">Web Ontology Language: a linguagem de ontologias formais da web semântica.</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!-- ================= DEMONSTRAÇÃO CURTA ================= -->
+<section class="peek" id="exemplo" aria-labelledby="t-peek">
+  <div class="wrap">
+    <h2 id="t-peek" class="d">Do trecho à saída rastreável.</h2>
+    <ol class="flow">
+      <li>
+        <h3><span class="n" aria-hidden="true">1</span>Trecho</h3>
+        <div class="body"><blockquote>“O custo inicial é proibitivo para nossa escala de operação.”</blockquote><small>Entrevista fictícia</small></div>
+      </li>
+      <li class="code">
+        <h3><span class="n" aria-hidden="true">2</span>Anotação</h3>
+        <div class="body"><pre><span class="lb">quote:</span> <span class="st">"O custo inicial é proibitivo…"</span>
+<span class="lb">code:</span> custo, adocao_de_ia
+<span class="lb">chain:</span> custo <span class="op">-&gt;</span> <span class="cs">INIBE</span> <span class="op">-&gt;</span> adocao_de_ia</pre></div>
+      </li>
+      <li class="red">
+        <h3><span class="n" aria-hidden="true">3</span>Relação</h3>
+        <div class="body"><svg viewBox="0 0 260 150" role="img" aria-label="custo inibe adoção de IA" focusable="false"><g stroke="#0B0B0C" stroke-opacity=".16"><path d="M0 30H260M0 75H260M0 120H260M65 0V150M130 0V150M195 0V150"/></g><rect x="6" y="52" width="72" height="46" fill="#0B0B0C"/><rect x="148" y="52" width="106" height="46" fill="#0B0B0C"/><path d="M78 75H130" stroke="#0B0B0C" stroke-width="8"/><path d="M148 75L128 63V87Z" fill="#0B0B0C"/><rect x="76" y="24" width="68" height="26" fill="#F6F6F3" stroke="#0B0B0C" stroke-width="2"/><g font-family="Archivo,sans-serif" font-weight="800" text-anchor="middle"><text x="110" y="42" font-size="13" fill="#0B0B0C">INIBE</text><text x="42" y="80" font-size="13" fill="#F6F6F3">custo</text><text x="201" y="80" font-size="12.5" fill="#F6F6F3">adocao_de_ia</text></g></svg></div>
+      </li>
+      <li class="code">
+        <h3><span class="n" aria-hidden="true">4</span>Saída rastreável</h3>
+        <div class="body"><pre>{ <span class="lb">"from"</span>: <span class="st">"custo"</span>,
+  <span class="lb">"relation"</span>: <span class="cs">"INIBE"</span>,
+  <span class="lb">"to"</span>: <span class="st">"adocao_de_ia"</span>,
+  <span class="lb">"location"</span>: {
+    <span class="lb">"file"</span>: <span class="st">"annotations.syn"</span>,
+    <span class="lb">"line"</span>: 8 } }</pre><small>Cada relação aponta para o arquivo e a linha de origem (aqui, a linha da relação).</small></div>
+      </li>
+    </ol>
+    <div class="more">
+      <a class="btn alt" href="#saidas">Explore o exemplo completo <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <p>Exemplo ilustrativo; a saída é um recorte real de um projeto compilado.</p>
+    </div>
   </div>
 </section>
 
@@ -864,7 +939,7 @@ footer a:hover{color:var(--red)}
       <ul>
         <li><b>Compiler</b><p>Interpretação, validação e transformação. Exporta JSON, CSV, Excel, Alpaca, OKF e SKOS.</p></li>
         <li><b>Coder</b><p>Processamento documental assistido por IA, orientado pelos templates.</p></li>
-        <li><b>Skill</b><p>Ensina a linguagem e conduz a conferência do projeto, dentro do Claude.</p></li>
+        <li><b>Skill</b><p>O assistente: ensina a linguagem e conduz o projeto, no Claude ou no OpenCode.</p></li>
         <li><b>Graph</b><p>Materializa o conhecimento em bancos de grafos para consulta e análise de redes.</p></li>
         <li><b>Explorer</b><p>Edição, validação, navegação conceitual e visualização de relações.</p></li>
         <li><b>Zotero</b><p>Fontes, destaques e anotações entram no fluxo de formalização.</p></li>
@@ -896,8 +971,8 @@ footer a:hover{color:var(--red)}
     <h2 id="t-close" class="d">Formalize o conhecimento.</h2>
     <p>Modelos de IA mudam. Plataformas são substituídas. A Synesis preserva o conhecimento numa representação independente das tecnologias usadas para produzi-lo, armazená-lo ou explorá-lo. Código aberto, para pesquisadores, especialistas, organizações e desenvolvedores.</p>
     <div class="acts">
-      <a class="btn main" href="../../pt/tutorials/getting-started.html">Comece agora <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      <a class="btn alt" href="https://github.com/synesis-lang">GitHub <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="btn main" href="#assistente">Instale o assistente <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="btn alt" href="../../pt/tutorials/getting-started.html">Comece agora <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
   </div>
 </section>
