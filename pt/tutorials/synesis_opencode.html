@@ -240,6 +240,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#passo-4" id="toc-passo-4" class="nav-link" data-scroll-target="#passo-4">Passo 4 · Digite <code>/synesis</code></a></li>
   <li><a href="#passo-5" id="toc-passo-5" class="nav-link" data-scroll-target="#passo-5">Passo 5 · Aprove cada passo</a></li>
   <li><a href="#depois" id="toc-depois" class="nav-link" data-scroll-target="#depois">Depois da instalação</a></li>
+  <li><a href="#paginas" id="toc-paginas" class="nav-link" data-scroll-target="#paginas">As páginas que o assistente cria</a>
+  <ul class="collapse">
+  <li><a href="#visao-do-projeto" id="toc-visao-do-projeto" class="nav-link" data-scroll-target="#visao-do-projeto">Visão do projeto: conhecer e ler o projeto</a></li>
+  <li><a href="#conferencia" id="toc-conferencia" class="nav-link" data-scroll-target="#conferencia">Conferência: julgar uma amostra</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados: o que o projeto encontrou</a></li>
+  <li><a href="#exemplo" id="toc-exemplo" class="nav-link" data-scroll-target="#exemplo">Experimente com o exemplo</a></li>
+  </ul></li>
   <li><a href="#atualizar" id="toc-atualizar" class="nav-link" data-scroll-target="#atualizar">Atualizar</a></li>
   <li><a href="#macos-e-linux" id="toc-macos-e-linux" class="nav-link" data-scroll-target="#macos-e-linux">macOS e Linux</a></li>
   <li><a href="#problemas" id="toc-problemas" class="nav-link" data-scroll-target="#problemas">Se algo der errado</a></li>
@@ -444,15 +451,62 @@ Type 1, 2 or 3:</code></pre>
 <li><strong>“Quero começar um projeto com estas entrevistas.”</strong> Ele monta com você o template, com as regras de codificação de cada campo.</li>
 <li><strong>“Codifique a primeira entrevista.”</strong> O modelo de IA codifica; você lê e aceita.</li>
 <li><strong>“Confira as citações.”</strong> Ele verifica se cada trecho citado existe de fato na fonte.</li>
-<li><strong>“Quero ver o projeto.”</strong> Ele gera a <strong>Visão do projeto</strong>, uma página que abre no navegador. Na aba <strong>Leitura</strong>, cada fonte aparece com os trechos anotados destacados e as anotações ao lado; na aba <strong>Navegar</strong>, você vai de uma referência às suas anotações, de uma relação às cadeias que a usam, de um tópico aos seus conceitos.</li>
+<li><strong>“Quero ver o projeto.”</strong> Ele gera as páginas descritas abaixo.</li>
 </ul>
+<p><strong>Grafos de pesquisa.</strong> Alguns projetos oferecem acesso a um banco de grafos (ArcadeDB, Neo4j) por um arquivo <code>.mcpb</code>, enviado pela coordenação. Para usá-lo, escreva <code>/synesis grafo</code> e o nome do arquivo. Uma janela do Windows pede o usuário e a senha; a senha fica guardada no cofre de senhas do Windows, nunca num arquivo ou na conversa. Depois, feche o OpenCode e abra de novo pelo atalho <strong>Synesis</strong>.</p>
+</section>
+<section id="paginas" class="level2">
+<h2 class="anchored" data-anchor-id="paginas">As páginas que o assistente cria</h2>
+<p>Você não precisa ler código: o assistente transforma o projeto em três páginas que abrem com dois cliques, no navegador, sem internet. As imagens abaixo vêm de um projeto de exemplo com três entrevistas fictícias sobre telemedicina rural, e cada página pode ser aberta aqui mesmo.</p>
+<section id="visao-do-projeto" class="level3">
+<h3 class="anchored" data-anchor-id="visao-do-projeto">Visão do projeto: conhecer e ler o projeto</h3>
+<p>Arquivo <code>view/index.html</code>. Fica sempre atualizada: o assistente a refaz a cada etapa. <a href="../../downloads/exemplo-telemedicina/resultado/view/index.html">Abra a visão do projeto de exemplo</a>.</p>
+<p>O <strong>Resumo</strong> mostra as questões de pesquisa, os números do corpus, a conferência dos trechos (aqui, 12 de 12 localizados na fonte) e a matriz de conceitos por fonte. Clique num conceito para ver em que fontes ele aparece.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../images/opencode/07-leitura.png" class="img-fluid figure-img" alt="Página da Visão do projeto: o texto de uma fonte com os trechos destacados e, ao lado, as anotações com códigos e cadeias"></p>
-<figcaption>A aba Leitura da Visão do projeto</figcaption>
+<p><img src="../../images/opencode/08-visao-resumo.png" class="img-fluid figure-img" alt="Resumo da visão do projeto: questões de pesquisa, números do corpus, validação e matriz de conceitos por fonte"></p>
+<figcaption>O Resumo da visão do projeto</figcaption>
 </figure>
 </div>
-<p><strong>Grafos de pesquisa.</strong> Alguns projetos oferecem acesso a um banco de grafos (ArcadeDB, Neo4j) por um arquivo <code>.mcpb</code>, enviado pela coordenação. Para usá-lo, escreva <code>/synesis grafo</code> e o nome do arquivo. Uma janela do Windows pede o usuário e a senha; a senha fica guardada no cofre de senhas do Windows, nunca num arquivo ou na conversa. Depois, feche o OpenCode e abra de novo pelo atalho <strong>Synesis</strong>.</p>
+<p>Na aba <strong>Leitura</strong>, cada entrevista aparece inteira, com os trechos anotados destacados, e as anotações ao lado: o trecho, os códigos e as cadeias. Clique num destaque para ir à anotação; em <strong>achar no texto</strong>, para voltar ao trecho.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/opencode/09-visao-leitura.png" class="img-fluid figure-img" alt="Aba Leitura: o texto da entrevista com os trechos destacados e, ao lado, as anotações com códigos e cadeias"></p>
+<figcaption>A aba Leitura</figcaption>
+</figure>
+</div>
+<p>Na aba <strong>Navegar</strong>, você vai de uma referência às suas anotações, de uma relação (por exemplo, RESTRINGE) às cadeias que a usam, e de um tópico da ontologia aos seus conceitos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/opencode/10-visao-navegar.png" class="img-fluid figure-img" alt="Aba Navegar: referências com o número de anotações, relações com o número de cadeias e os tópicos da ontologia"></p>
+<figcaption>A aba Navegar</figcaption>
+</figure>
+</div>
+</section>
+<section id="conferencia" class="level3">
+<h3 class="anchored" data-anchor-id="conferencia">Conferência: julgar uma amostra</h3>
+<p>Arquivo <code>review/index.html</code>. O modelo de IA erra, e é você quem decide se o resultado serve. Peça <strong>“Quero conferir uma amostra das anotações”</strong>: o assistente sorteia uma amostra e monta esta página, em que cada anotação recebe <strong>Aprovada</strong>, <strong>Reprovada</strong> ou <strong>Dúvida</strong>, com o seu motivo. Em equipe, cada pessoa julga no próprio computador e envia o arquivo exportado à coordenação. <a href="../../downloads/exemplo-telemedicina/resultado/review/index.html">Abra a conferência de exemplo</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/opencode/11-conferencia.png" class="img-fluid figure-img" alt="Página de conferência: a lista da amostra, uma anotação com o trecho, a nota e os códigos, e os botões Aprovada, Reprovada e Dúvida"></p>
+<figcaption>A página de conferência</figcaption>
+</figure>
+</div>
+</section>
+<section id="resultados" class="level3">
+<h3 class="anchored" data-anchor-id="resultados">Resultados: o que o projeto encontrou</h3>
+<p>Arquivo <code>dashboard/dashboard.html</code>. Mostra se o projeto está pronto (sem erros, citações conferidas) e organiza os achados por fonte, código, relação e questão de pesquisa, com o resumo das conferências. <a href="../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html">Abra os resultados de exemplo</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/opencode/12-resultados.png" class="img-fluid figure-img" alt="Página de resultados: o selo de pronto, as abas Fontes, Códigos, Relações, Questões, Conferência e Qualidade, e as anotações de cada fonte"></p>
+<figcaption>A página de resultados</figcaption>
+</figure>
+</div>
+</section>
+<section id="exemplo" class="level3">
+<h3 class="anchored" data-anchor-id="exemplo">Experimente com o exemplo</h3>
+<p>Baixe a <a href="../../downloads/exemplo-telemedicina.zip">pasta de exemplo</a>: ela traz as três entrevistas e, em <code>resultado/</code>, o que o assistente gerou com elas. Descompacte, abra a pasta no OpenCode e digite <code>/synesis</code>, para ver o assistente trabalhar sem usar as suas fontes.</p>
+</section>
 </section>
 <section id="atualizar" class="level2">
 <h2 class="anchored" data-anchor-id="atualizar">Atualizar</h2>
