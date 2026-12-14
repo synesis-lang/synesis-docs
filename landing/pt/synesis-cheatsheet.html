@@ -1035,5 +1035,16 @@ code: Conceito_B               <span class="cmt">    separadas</span></div>
 </div>
 
 </div>
+<!-- Contagem de visitas sem cookies (GoatCounter) -->
+<script>
+(function(){
+  var r=null;
+  /* origem guardada pela página raiz antes do redirecionamento */
+  try{r=sessionStorage.getItem('synesis-ref');sessionStorage.removeItem('synesis-ref')}catch(e){}
+  window.goatcounter={path:function(p){return p.split('?')[0].replace(/index\.html$/,'')}};
+  if(r!==null)window.goatcounter.referrer=function(){return r};
+})();
+</script>
+<script data-goatcounter="https://synesis-lang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

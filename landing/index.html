@@ -440,6 +440,20 @@ footer a:hover{color:var(--red)}
 .panel .name{font-size:clamp(1.6rem,3.2vw,2.8rem)}
 @media (min-width:901px){.panel .inst{grid-column:1/5}.panel .name{grid-column:5/9}.panel .what{grid-column:9/12}}
 @media (max-width:900px){.panel .logo{width:5.5rem;height:36px}.panel .logo img{height:36px}}
+
+/* ---------- vídeo de apresentação (janela) ---------- */
+.watch{align-self:flex-start;display:inline-flex;align-items:center;gap:.65rem;min-height:2.75rem;font:700 1rem var(--disp);font-stretch:112%;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.watch svg{flex:none}
+.watch:hover{text-decoration-thickness:4px}
+.vid{--bar:3.25rem;width:min(94vw,calc((94vh - var(--bar))*9/16));width:min(94vw,calc((94dvh - var(--bar))*9/16));max-width:none;max-height:none;margin:auto;padding:0;border:var(--rule);background:var(--ink);color:var(--tile);overflow:hidden}
+.vid::backdrop{background:rgb(11 11 12/.82)}
+.vid-bar{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-left:1rem;font:700 1rem var(--disp);font-stretch:112%}
+.vid-bar button{height:100%;padding:0 1rem;border:0;border-left:2px solid var(--tile);background:transparent;color:inherit;font:inherit;font-stretch:inherit;cursor:pointer}
+.vid-bar button:hover{background:var(--tile);color:var(--ink)}
+.vid :focus-visible{outline-color:var(--tile);outline-offset:-5px}
+.vid-bar button:hover:focus-visible{outline-color:var(--ink)}
+@media (max-height:520px){.vid{--bar:2.75rem}.vid-bar{padding-left:0}.vid-bar span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.vid-bar button{width:100%;border-left:0}}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ink)}
 </style>
 </head>
 <body>
@@ -483,6 +497,7 @@ footer a:hover{color:var(--red)}
       <div class="act">
         <a class="btn main" href="#assistente">Install the assistant <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <a class="btn alt" href="../en/">Documentation <svg class="ar" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="watch" href="assets/video/synesis-en.mp4"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="#0B0B0C"/><path d="M8.5 6v12l9.5-6z" fill="#F6F6F3"/></svg>Watch in 45 seconds</a>
       </div>
     </div>
 
@@ -986,11 +1001,47 @@ footer a:hover{color:var(--red)}
       <a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a>
       <a href="https://github.com/synesis-lang">GitHub</a>
     </div>
-    <p class="lic">Open source. Compiler under AGPL-3.0 with an exception for output data.</p>
+    <p class="lic">Open source. Compiler under AGPL-3.0 with an exception for output data.<br>We count visits and video views without cookies, using <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>.</p>
   </div>
 </footer>
 
+
+<!-- ================= VÍDEO DE APRESENTAÇÃO ================= -->
+<dialog class="vid" id="video" aria-labelledby="t-video">
+  <div class="vid-bar"><span id="t-video">Synesis in 45 seconds</span><button type="button">Close</button></div>
+  <video controls playsinline preload="none" width="720" height="1280" data-poster="assets/video/synesis-en.jpg">
+    <source src="assets/video/synesis-en.mp4" type="video/mp4">
+    <track kind="captions" src="assets/video/synesis-en.vtt" srclang="en" label="English" default>
+  </video>
+</dialog>
+
 <script>
+(function(){
+  var a=document.querySelector('.watch'),d=document.getElementById('video');
+  if(!a||!d||!d.showModal)return; /* sem <dialog>, o link abre o arquivo do vídeo */
+  var v=d.querySelector('video');
+  a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    conta('0-abriu');
+    e.preventDefault();v.poster=v.dataset.poster;d.showModal();
+    var p=v.play();if(p)p.catch(function(){});
+  });
+  /* cada etapa conta uma vez por visita à página */
+  var feito={};
+  function conta(etapa){
+    if(feito[etapa]||!window.goatcounter||!window.goatcounter.count)return;
+    feito[etapa]=1;window.goatcounter.count({path:'video-en-'+etapa,title:'Vídeo EN: '+etapa,event:true});
+  }
+  v.addEventListener('playing',function(){conta('1-iniciou')});
+  v.addEventListener('timeupdate',function(){
+    var p=v.currentTime/v.duration;
+    if(p>=.25)conta('2-25');if(p>=.5)conta('3-50');if(p>=.75)conta('4-75');
+  });
+  v.addEventListener('ended',function(){conta('5-terminou')});
+  d.querySelector('button').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){v.pause();v.currentTime=0});
+})();
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.card'));
   cards.forEach(function(c){
@@ -1015,5 +1066,16 @@ footer a:hover{color:var(--red)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.hasAttribute('open')){m.removeAttribute('open');m.querySelector('summary').focus()}});
 })();
 </script>
+<!-- Contagem de visitas sem cookies (GoatCounter) -->
+<script>
+(function(){
+  var r=null;
+  /* origem guardada pela página raiz antes do redirecionamento */
+  try{r=sessionStorage.getItem('synesis-ref');sessionStorage.removeItem('synesis-ref')}catch(e){}
+  window.goatcounter={path:function(p){return p.split('?')[0].replace(/index\.html$/,'')}};
+  if(r!==null)window.goatcounter.referrer=function(){return r};
+})();
+</script>
+<script data-goatcounter="https://synesis-lang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

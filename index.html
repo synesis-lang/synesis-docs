@@ -108,6 +108,7 @@ ul.task-list li input[type="checkbox"] {
       "en";
     language = language.toLowerCase();
     var target = language.indexOf("pt") === 0 ? "./landing/pt/" : "./landing/";
+    try { sessionStorage.setItem("synesis-ref", document.referrer); } catch (e) {}
     window.location.replace(target);
   })();
 </script>
