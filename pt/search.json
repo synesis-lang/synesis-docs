@@ -3980,7 +3980,7 @@
     "href": "tutorials/synesis_claude_desktop.html#passo-1.-instalar-a-skill-uma-vez",
     "title": "Synesis no Claude Desktop",
     "section": "Passo 1. Instalar a Skill (uma vez)",
-    "text": "Passo 1. Instalar a Skill (uma vez)\n\nBaixe o arquivo da Skill: synesis-skill.zip (versão 0.4.0).\nNo Claude Desktop, abra Customize → Plugins e use Add para enviar o arquivo.\nO Desktop avisa para instalar apenas plugins em que você confia. Este é o plugin do projeto Synesis.\n\nSe a sua organização não permite enviar plugins, peça ao administrador.\n\n\n\n\n\n\nJá instalou uma versão anterior?\n\n\n\nRemova o plugin Synesis em Customize → Plugins e envie o arquivo novo. Os seus projetos não mudam."
+    "text": "Passo 1. Instalar a Skill (uma vez)\n\nBaixe o arquivo da Skill: synesis-skill.zip (versão 0.6.3).\nNo Claude Desktop, abra Customize → Plugins e use Add para enviar o arquivo.\nO Desktop avisa para instalar apenas plugins em que você confia. Este é o plugin do projeto Synesis.\n\nSe a sua organização não permite enviar plugins, peça ao administrador.\n\n\n\n\n\n\nJá instalou uma versão anterior?\n\n\n\nRemova o plugin Synesis em Customize → Plugins e envie o arquivo novo. Os seus projetos não mudam."
   },
   {
     "objectID": "tutorials/synesis_claude_desktop.html#passo-2.-abrir-a-primeira-sessão",
