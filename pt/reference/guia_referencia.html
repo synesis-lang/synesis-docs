@@ -823,7 +823,7 @@ END SOURCE FIELDS | END ITEM FIELDS | END ONTOLOGY FIELDS</code></pre>
 <span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DESCRIPTION</span> Tópico ou domínio temático do conceito</span>
 <span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">FIELD</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Todo campo definido precisa estar listado em um bloco <code>FIELDS</code> (<a href="../reference/guia_erros.html#sec-e042">E042</a>), e todo campo listado precisa de um <code>FIELD</code> (<a href="../reference/guia_erros.html#sec-e039">E039</a>) com o mesmo escopo (<a href="../reference/guia_erros.html#sec-e006">E006</a>).</p>
-<p>Comentários começam com <code>#</code>. <strong>Dentro</strong> de um bloco <code>GUIDELINES</code> o <code>#</code> não é comentário: a linha faz parte da instrução enviada à IA.</p>
+<p>Comentários começam com <code>#</code>, numa linha própria. No fim de uma linha de valor, o <code>#</code> faz parte do valor (<code>nota: texto # revisar</code> mantém <code># revisar</code>); num campo CODE ele torna o nome inválido (<a href="../reference/guia_erros.html#sec-e033">E033</a>). <strong>Dentro</strong> de um bloco <code>GUIDELINES</code> o <code>#</code> não é comentário: a linha faz parte da instrução enviada à IA.</p>
 <hr>
 </section>
 </section>

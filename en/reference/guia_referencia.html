@@ -823,7 +823,7 @@ END SOURCE FIELDS | END ITEM FIELDS | END ONTOLOGY FIELDS</code></pre>
 <span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">DESCRIPTION</span> Topic or thematic domain of the concept</span>
 <span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="kw">END</span> <span class="kw">FIELD</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Every defined field must be listed in a <code>FIELDS</code> block (<a href="../reference/guia_erros.html#sec-e042">E042</a>), and every listed field needs a <code>FIELD</code> (<a href="../reference/guia_erros.html#sec-e039">E039</a>) with the same scope (<a href="../reference/guia_erros.html#sec-e006">E006</a>).</p>
-<p>Comments start with <code>#</code>. <strong>Inside</strong> a <code>GUIDELINES</code> block <code>#</code> is not a comment: the line is part of the instruction sent to the AI.</p>
+<p>Comments start with <code>#</code>, on a line of its own. At the end of a value line, <code>#</code> is part of the value (<code>nota: texto # revisar</code> keeps <code># revisar</code>); in a CODE field it makes the name invalid (<a href="../reference/guia_erros.html#sec-e033">E033</a>). <strong>Inside</strong> a <code>GUIDELINES</code> block <code>#</code> is not a comment: the line is part of the instruction sent to the AI.</p>
 <hr>
 </section>
 </section>

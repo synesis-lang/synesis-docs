@@ -589,10 +589,12 @@ concept_name: CONCEPT_NAME</code></pre>
 <h3 data-number="6.2" class="anchored" data-anchor-id="value-types"><span class="header-section-number">6.2</span> Value Types</h3>
 <pre class="lark"><code>value: STRING
      | NUMBER TEXT_LINE
+     | NUMBER COLON_TEXT
      | NUMBER
      | chain_expr
      | code_list
-     | TEXT_LINE</code></pre>
+     | TEXT_LINE
+     | COLON_TEXT</code></pre>
 <p>Token priorities (<code>.2</code>, <code>.3</code>, <code>.4</code>) resolve ambiguities. The final interpretation of a value depends on the <strong>type declared in the template</strong>: a <code>TEXT</code> containing <code>-&gt;</code> is still text.</p>
 </section>
 <section id="code-lists-and-chain-expressions" class="level3" data-number="6.3">
@@ -607,7 +609,7 @@ chain_expr: CHAIN_ELEMENT ("-&gt;" CHAIN_ELEMENT)+</code></pre>
 <section id="multi-line-text" class="level3" data-number="6.4">
 <h3 data-number="6.4" class="anchored" data-anchor-id="multi-line-text"><span class="header-section-number">6.4</span> Multi-line Text</h3>
 <pre class="lark"><code>continuation_block: _INDENT text_block _DEDENT
-text_block: TEXT_LINE (NEWLINE TEXT_LINE)* NEWLINE?</code></pre>
+text_block: (TEXT_LINE | COLON_TEXT) (NEWLINE (TEXT_LINE | COLON_TEXT))* NEWLINE?</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ITEM</span> <span class="fu">@smith2024</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">note:</span> Participant describes spontaneous collective action as a</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        primary resilience mechanism, bypassing formal institutions.</span>
@@ -839,8 +841,14 @@ CODE_ELEMENT.2: /[\p{L}_](?:(?!,)[\p{L}\p{N}_\- ])*/u</code></pre>
 <pre class="lark"><code>STRING: /"[^"]*"/
 NUMBER.4: /[0-9]+(\.[0-9]+)?/
 COMPARATOR: "&gt;=" | "&lt;=" | "=" | "&gt;" | "&lt;"
-TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/</code></pre>
+TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
+COLON_TEXT.3: /:[^\n\r]*/</code></pre>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Token</th>
@@ -869,9 +877,15 @@ TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/</code></pre>
 <td>text not starting with a space or <code>:</code></td>
 <td><code>.3</code></td>
 </tr>
+<tr class="odd">
+<td><code>COLON_TEXT</code></td>
+<td>value text that starts with <code>:</code> (<code>12:30</code>, <code>: text</code>)</td>
+<td><code>.3</code></td>
+</tr>
 </tbody>
 </table>
 <p><code>TEXT_LINE</code> captures whatever more specific tokens do not. It allows scientific symbols (<code>n=2383</code>, <code>p&lt;0.05</code>).</p>
+<p>A value that starts with a digit or a <code>:</code> keeps the text exactly as written: <code>2.000 entrevistados</code>, <code>0800-025-9666</code>, <code>01/02/2026</code> and <code>12:30 horas</code> reach the compiled output unchanged. A number is read as a number only where the field’s declared type asks for one (<code>SCALE</code>, <code>ORDERED</code>).</p>
 </section>
 <section id="special-tokens" class="level3" data-number="8.4">
 <h3 data-number="8.4" class="anchored" data-anchor-id="special-tokens"><span class="header-section-number">8.4</span> Special Tokens</h3>
@@ -881,7 +895,7 @@ NEWLINE: /(\r?\n[ \t]*)+/
 %ignore /[ \t]+/
 %ignore COMMENT</code></pre>
 <ul>
-<li><strong>Comments</strong> (<code>#</code>) are ignored by the parser, except inside <code>GUIDELINES</code>.</li>
+<li><strong>Comments</strong> (<code>#</code>) are ignored by the parser, except inside <code>GUIDELINES</code>. A <code>#</code> opens a comment only on a line of its own; at the end of a value line it is part of the value.</li>
 <li><strong><code>NEWLINE</code></strong> captures the line break and the following indentation, which feeds the <code>SynesisIndenter</code>.</li>
 <li><strong>Spaces and tabs</strong> outside that context are ignored.</li>
 </ul>

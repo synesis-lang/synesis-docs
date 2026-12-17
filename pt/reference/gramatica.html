@@ -589,10 +589,12 @@ concept_name: CONCEPT_NAME</code></pre>
 <h3 data-number="6.2" class="anchored" data-anchor-id="tipos-de-valor"><span class="header-section-number">6.2</span> Tipos de valor</h3>
 <pre class="lark"><code>value: STRING
      | NUMBER TEXT_LINE
+     | NUMBER COLON_TEXT
      | NUMBER
      | chain_expr
      | code_list
-     | TEXT_LINE</code></pre>
+     | TEXT_LINE
+     | COLON_TEXT</code></pre>
 <p>As prioridades dos tokens (<code>.2</code>, <code>.3</code>, <code>.4</code>) resolvem ambiguidades. A interpretação final do valor depende do <strong>tipo declarado no template</strong>: um <code>TEXT</code> com <code>-&gt;</code> continua sendo texto.</p>
 </section>
 <section id="listas-de-código-e-expressões-de-cadeia" class="level3" data-number="6.3">
@@ -607,7 +609,7 @@ chain_expr: CHAIN_ELEMENT ("-&gt;" CHAIN_ELEMENT)+</code></pre>
 <section id="texto-multilinha" class="level3" data-number="6.4">
 <h3 data-number="6.4" class="anchored" data-anchor-id="texto-multilinha"><span class="header-section-number">6.4</span> Texto multilinha</h3>
 <pre class="lark"><code>continuation_block: _INDENT text_block _DEDENT
-text_block: TEXT_LINE (NEWLINE TEXT_LINE)* NEWLINE?</code></pre>
+text_block: (TEXT_LINE | COLON_TEXT) (NEWLINE (TEXT_LINE | COLON_TEXT))* NEWLINE?</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode synesis code-with-copy"><code class="sourceCode synesis"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ITEM</span> <span class="fu">@smith2024</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">note:</span> Participant describes spontaneous collective action as a</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        primary resilience mechanism, bypassing formal institutions.</span>
@@ -839,8 +841,14 @@ CODE_ELEMENT.2: /[\p{L}_](?:(?!,)[\p{L}\p{N}_\- ])*/u</code></pre>
 <pre class="lark"><code>STRING: /"[^"]*"/
 NUMBER.4: /[0-9]+(\.[0-9]+)?/
 COMPARATOR: "&gt;=" | "&lt;=" | "=" | "&gt;" | "&lt;"
-TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/</code></pre>
+TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
+COLON_TEXT.3: /:[^\n\r]*/</code></pre>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Token</th>
@@ -869,9 +877,15 @@ TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/</code></pre>
 <td>texto que não começa com espaço ou <code>:</code></td>
 <td><code>.3</code></td>
 </tr>
+<tr class="odd">
+<td><code>COLON_TEXT</code></td>
+<td>texto de valor que começa com <code>:</code> (<code>12:30</code>, <code>: texto</code>)</td>
+<td><code>.3</code></td>
+</tr>
 </tbody>
 </table>
 <p><code>TEXT_LINE</code> captura o que os tokens mais específicos não capturam. Permite símbolos científicos (<code>n=2383</code>, <code>p&lt;0.05</code>).</p>
+<p>Um valor que começa com algarismo ou <code>:</code> mantém o texto exatamente como foi escrito: <code>2.000 entrevistados</code>, <code>0800-025-9666</code>, <code>01/02/2026</code> e <code>12:30 horas</code> chegam inalterados à saída compilada. Um número só é lido como número onde o tipo declarado do campo pede (<code>SCALE</code>, <code>ORDERED</code>).</p>
 </section>
 <section id="tokens-especiais" class="level3" data-number="8.4">
 <h3 data-number="8.4" class="anchored" data-anchor-id="tokens-especiais"><span class="header-section-number">8.4</span> Tokens especiais</h3>
@@ -881,7 +895,7 @@ NEWLINE: /(\r?\n[ \t]*)+/
 %ignore /[ \t]+/
 %ignore COMMENT</code></pre>
 <ul>
-<li><strong>Comentários</strong> (<code>#</code>) são ignorados pelo parser, salvo dentro de <code>GUIDELINES</code>.</li>
+<li><strong>Comentários</strong> (<code>#</code>) são ignorados pelo parser, salvo dentro de <code>GUIDELINES</code>. O <code>#</code> abre comentário só numa linha própria; no fim de uma linha de valor ele faz parte do valor.</li>
 <li><strong><code>NEWLINE</code></strong> captura a quebra de linha e o recuo seguinte, o que alimenta o <code>SynesisIndenter</code>.</li>
 <li><strong>Espaços e tabs</strong> fora desse contexto são ignorados.</li>
 </ul>
