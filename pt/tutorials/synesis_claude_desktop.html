@@ -336,7 +336,7 @@ Versão 0.8.0 · em testes com pesquisadores
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Esta versão instala o synesis 0.18.0 e o synesis-coder 0.17.0: os trechos são conferidos com a fonte durante a codificação. O seu retorno ajuda a melhorá-la (veja <a href="#se-algo-der-errado">Se algo der errado</a>).</p>
+<p>A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Esta versão instala o synesis 0.19.0 e o synesis-coder 0.17.0: os trechos são conferidos com a fonte durante a codificação. O seu retorno ajuda a melhorá-la (veja <a href="#se-algo-der-errado">Se algo der errado</a>).</p>
 </div>
 </div>
 <section id="o-synesis-em-um-minuto" class="level2">
@@ -1022,16 +1022,27 @@ Chaves de API
 
 </main> <!-- /main -->
 <!-- Contagem de visitas sem cookies (GoatCounter) -->
+
 <script>
+
 (function(){
+
   var r=null;
+
   /* origem guardada pela página raiz antes do redirecionamento */
+
   try{r=sessionStorage.getItem('synesis-ref');sessionStorage.removeItem('synesis-ref')}catch(e){}
+
   window.goatcounter={path:function(p){return p.split('?')[0].replace(/index\.html$/,'')}};
+
   if(r!==null)window.goatcounter.referrer=function(){return r};
+
 })();
+
 </script>
+
 <script data-goatcounter="https://synesis-lang.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {

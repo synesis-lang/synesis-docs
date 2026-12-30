@@ -1334,7 +1334,7 @@ END FIELD</code></pre>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">year</span>      = {2026},</span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">lattes_id</span> = {3474000000000167}</span>
 <span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O sufixo só é válido em cláusula de <strong>campo único</strong>: <code>REQUIRED a, b ON BIBLIOGRAPHY</code> é erro de sintaxe. Esses campos não são cobrados no bloco SOURCE; se o valor faltar no <code>.bib</code>, o erro é <a href="../reference/guia_erros.html#sec-e079">E079</a>.</p>
+<p>O sufixo só é válido em cláusula de <strong>campo único</strong>: <code>REQUIRED a, b ON BIBLIOGRAPHY</code> é erro de sintaxe. Esses campos não se escrevem no bloco SOURCE: uma linha para eles ali é o erro <a href="../reference/guia_erros.html#sec-e300">E300</a>, mesmo com o valor igual ao do <code>.bib</code>. Se o valor faltar no <code>.bib</code>, o erro é <a href="../reference/guia_erros.html#sec-e079">E079</a>.</p>
 </section>
 <section id="compilação-isolada" class="level3" data-number="1.13.4">
 <h3 data-number="1.13.4" class="anchored" data-anchor-id="compilação-isolada"><span class="header-section-number">1.13.4</span> Compilação isolada</h3>
@@ -1470,6 +1470,7 @@ O editor nunca carrega o agregado
 <li>O sufixo só vale em cláusula de <strong>campo único</strong>.</li>
 <li>No JSON compilado, os valores ficam na seção <code>dataset</code>, indexados pelo bibref.</li>
 <li>Um campo <code>REQUIRED … ON DATASET</code> sem valor no registro produz <a href="../reference/guia_erros.html#sec-e085">E085</a>.</li>
+<li>O campo não se escreve no bloco SOURCE: uma linha para ele ali produz <a href="../reference/guia_erros.html#sec-e300">E300</a>. Para mudar o valor, edite o registro.</li>
 </ul>
 </section>
 <section id="contexto-para-a-codificação-context-from-dataset" class="level3" data-number="1.15.3">
@@ -1920,16 +1921,27 @@ a.syn:4:1  [ERROR]  Bundle (note, chain) with unequal counts: note=2, chain=1</c
 
 </main> <!-- /main -->
 <!-- Contagem de visitas sem cookies (GoatCounter) -->
+
 <script>
+
 (function(){
+
   var r=null;
+
   /* origem guardada pela página raiz antes do redirecionamento */
+
   try{r=sessionStorage.getItem('synesis-ref');sessionStorage.removeItem('synesis-ref')}catch(e){}
+
   window.goatcounter={path:function(p){return p.split('?')[0].replace(/index\.html$/,'')}};
+
   if(r!==null)window.goatcounter.referrer=function(){return r};
+
 })();
+
 </script>
+
 <script data-goatcounter="https://synesis-lang.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
